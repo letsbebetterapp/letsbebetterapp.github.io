@@ -167,6 +167,34 @@ function header(title, sub, backTo){
   '</div>';
 }
 
+/* ---------- صورة الحساب ---------- */
+function avatarData(){
+  var a = S.avatar || '';
+  return /^data:image\//.test(a) ? a : '';
+}
+function avatarHtml(size){
+  var a = avatarData();
+  var nm = (S.name || '').replace(/^\s+|\s+$/g, '');
+  var st = 'width:'+size+'px;height:'+size+'px;border-radius:50%;line-height:'+size+'px;font-size:'+Math.round(size*0.38)+'px;';
+  if(a) return '<img src="'+a+'" style="'+st+'object-fit:cover;display:block;border:1px solid rgba(212,175,55,.5)" alt="">';
+  return '<div style="'+st+'background:linear-gradient(150deg,#F3DA95,#CFA648);color:#0A1526;font-weight:700;text-align:center;border:1px solid rgba(212,175,55,.5)">'+(nm?esc(nm.charAt(0)):'؟')+'</div>';
+}
+function pickAvatar(){
+  try{
+    if(window.Android && window.Android.pickAvatar){ window.Android.pickAvatar(); return; }
+    toast('تغيير الصورة على الموبايل بس');
+  }catch(e){}
+}
+window.__avatarResult = function(d){
+  try{
+    if(!d || String(d).indexOf('data:image/') !== 0) return;
+    S.avatar = d;
+    save();
+    render();
+    toast('اتغيرت الصورة');
+  }catch(e){}
+};
+
 /* ---------- القائمة الجانبية ---------- */
 var DRAWER_IC = {
   gear:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>',
@@ -196,13 +224,13 @@ function drawerHtml(){
   var nm = (S.name || '').replace(/^\s+|\s+$/g, '');
   var h = '<div class="drw-ov" id="drwOv" data-act="drawerclose"></div>'+
     '<div class="drw" id="drw">'+
-    '<div class="drw-head"><div class="drw-av">'+(nm ? esc(nm.charAt(0)) : '؟')+'</div>'+
+    '<div class="drw-head"><div class="tap" data-act="avatar" style="margin-left:11px">'+avatarHtml(46)+'</div>'+
       '<div class="grow"><div class="drw-name">'+esc(nm || t('من غير اسم لسه'))+'</div>'+
       '<div class="drw-sub">'+t('مستوى')+' '+esc(lv)+' · '+esc(t(syncLabel()))+'</div></div></div>'+
     '<div class="drw-item tap" data-go="#/settings" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.gear+'</span> '+t('الإعدادات')+'</div>'+
     '<div class="drw-item tap" data-go="#/me" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.user+'</span> '+t('بياناتى')+'</div>';
 
-  h += '<div class="drw-grp">'+t('التعلّم')+'</div>'+
+  h += '<div class="drw-card"><div class="drw-grp">'+t('التعلّم')+'</div>'+
     '<div class="drw-item tap" data-go="#/home" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.home+'</span> '+t('الرئيسية')+'</div>'+
     '<div class="drw-item tap" data-go="#/levels" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.layers+'</span> '+t('الدروس والمستويات')+'</div>'+
     '<div class="drw-item tap" data-go="#/today" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.sun+'</span> '+t('النهارده')+'</div>'+
@@ -210,22 +238,22 @@ function drawerHtml(){
     '<div class="drw-item tap" data-go="#/review" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.repeat+'</span> '+t('المراجعة')+'<span class="badge">'+srsDue().length+'</span></div>'+
     '<div class="drw-item tap" data-go="#/placement" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.target+'</span> '+t('تحديد المستوى')+'</div>'+
     '<div class="drw-item tap" data-act="examstart" data-lv="'+esc(lv)+'" data-close="1"><span class="drw-ic">'+DRAWER_IC.clipboard+'</span> '+t('امتحان')+' '+esc(lv)+'</div>'+
-    '<div class="drw-item tap" data-go="#/stats" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('إحصائياتى')+'</div>';
+    '<div class="drw-item tap" data-go="#/stats" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('إحصائياتى')+'</div></div>';
 
-  h += '<div class="drw-grp">'+t('المحتوى')+'</div>'+
+  h += '<div class="drw-card"><div class="drw-grp">'+t('المحتوى')+'</div>'+
     '<div class="drw-item tap" data-go="#/dict" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.book+'</span> '+t('القاموس الطبى')+'<span class="badge">'+dictAll().length+'</span></div>'+
     '<div class="drw-item tap" data-go="#/phrases" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.quote+'</span> '+t('جمل جاهزة')+'</div>'+
     '<div class="drw-item tap" data-go="#/dialogues" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.headphones+'</span> '+t('حوارات الوردية')+'</div>'+
     '<div class="drw-item tap" data-go="#/writing" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.pen+'</span> '+t('اكتب بالألمانى')+'</div>'+
-    '<div class="drw-item tap" data-go="#/situations" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.briefcase+'</span> '+t('مواقف الشغل')+'</div>';
+    '<div class="drw-item tap" data-go="#/situations" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.briefcase+'</span> '+t('مواقف الشغل')+'</div></div>';
 
-  h += '<div class="drw-grp">'+t('حاجاتى')+'</div>'+
+  h += '<div class="drw-card"><div class="drw-grp">'+t('حاجاتى')+'</div>'+
     '<div class="drw-item tap" data-go="#/shifts" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.clock+'</span> '+t('وردياتى')+'</div>'+
     '<div class="drw-item tap" data-go="#/cert" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.medal+'</span> '+t('شهاداتى')+'</div>'+
     '<div class="drw-item tap" data-go="#/travel" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.plane+'</span> '+t('السفر لألمانيا')+'</div>'+
     '<div class="drw-item tap" data-go="#/money" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.wallet+'</span> '+t('الفلوس')+'</div>'+
     '<div class="drw-item tap" data-go="#/messages" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.mail+'</span> '+t('الرسائل')+'</div>'+
-    '<div class="drw-item tap" data-go="#/search" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.search+'</span> '+t('بحث')+'</div>';
+    '<div class="drw-item tap" data-go="#/search" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.search+'</span> '+t('بحث')+'</div></div>';
   return h+'</div>';
 }
 
@@ -289,43 +317,67 @@ function viewHome(){
   var st = S.streak || {cur:0, best:0};
   var nm = (S.name || '').replace(/^\s+|\s+$/g, '');
   var h = header(nm ? ('أهلاً '+nm.split(' ')[0]) : 'أهلاً بيك', 'PFLEGE · '+t('مستوى')+' '+lv);
-  h += '<div style="margin:-2px 0 4px">'+syncChipHtml()+'</div>';
+  h += '<div style="margin:-2px 0 2px">'+syncChipHtml()+'</div>';
 
-  /* الدرس الجاى — الإجراء الأساسى */
-  h += '<div class="card gold">'+
-    '<div class="label">الدرس الجاى</div>'+
-    '<div style="font-size:15px;font-weight:700;color:#FBF5E6;margin-top:4px">'+esc(lv)+' · الدرس '+nl.n+' — '+esc(nl.t_ar)+'</div>'+
-    '<div class="de" style="font-size:13px;color:#C3CEDF;margin-top:6px">'+esc(nl.s_de)+'</div>'+
-    '<div style="margin-top:12px"><div class="btn tap" data-go="#/lesson/'+lv+'/'+nl.n+'">كمّل الدرس</div></div>'+
+  /* كارتين كبار: المستوى + السلسلة */
+  var done = doneCount(lv), tot = levelTotal(lv);
+  h += '<div class="grid2">'+
+    '<div class="card big tap" data-go="#/levels">'+
+      '<div class="lbl">'+t('مستواك')+'</div>'+
+      '<div><div class="vbig">'+esc(lv)+'</div>'+
+      '<div class="cap">'+done+' من '+tot+' '+t('درس')+'</div></div>'+
+      '<div class="bar" style="margin-top:8px"><i style="width:'+Math.round(done*100/Math.max(1,tot))+'%"></i></div>'+
+    '</div>'+
+    '<div class="card big tap" data-go="#/stats">'+
+      '<div class="lbl">'+t('السلسلة')+'</div>'+
+      '<div><div class="vbig">'+st.cur+'</div>'+
+      '<div class="cap">'+t('يوم ورا بعض')+'</div></div>'+
+      '<div class="cap" style="color:'+(st.last===dayKey()?'#8FE3C0':'#C9AE73')+'">'+(st.last===dayKey()?t('النهارده اتحسب ✓'):t('لسه النهارده'))+'</div>'+
+    '</div>'+
   '</div>';
 
-  /* خطة النهارده — سطر واحد */
+  /* الدرس الجاى — كارت كبير */
+  h += '<div class="card gold" style="margin-top:10px;padding:16px 15px">'+
+    '<div class="label">'+t('الدرس الجاى')+'</div>'+
+    '<div style="font-size:16px;font-weight:700;color:#FBF5E6;margin-top:6px">'+esc(lv)+' · '+t('الدرس')+' '+nl.n+' — '+esc(nl.t_ar)+'</div>'+
+    '<div class="de" style="font-size:13px;color:#C3CEDF;margin-top:7px;text-align:right">'+esc(nl.s_de)+'</div>'+
+    '<div style="margin-top:13px"><div class="btn tap" data-go="#/lesson/'+lv+'/'+nl.n+'">'+t('كمّل الدرس')+'</div></div>'+
+  '</div>';
+
+  /* كارتين: كلمة النهارده + المراجعة */
+  var wd = wordOfDay(), due = 0;
+  try{ due = srsDue().length; }catch(e){}
+  h += '<div class="grid2">'+
+    '<div class="card big tap" data-go="#/today">'+
+      '<div class="lbl">'+t('كلمة النهارده')+'</div>'+
+      '<div><div dir="ltr" style="text-align:right;font-size:17px;font-weight:800;color:#FBF5E6;line-height:1.2">'+esc(wd?wd.de:'')+'</div>'+
+      '<div class="cap">'+esc(wd?wd.ar:'')+'</div></div>'+
+      '<div class="cap" style="color:#C9AE73">'+t('شوف النهارده')+'</div>'+
+    '</div>'+
+    '<div class="card big tap" data-go="#/review">'+
+      '<div class="lbl">'+t('المراجعة')+'</div>'+
+      '<div><div class="vbig">'+due+'</div>'+
+      '<div class="cap">'+t('كلمة مستنية تراجعها')+'</div></div>'+
+      '<div class="cap" style="color:#C9AE73">'+t('ابدأ المراجعة')+'</div>'+
+    '</div>'+
+  '</div>';
+
+  /* الخطة اليومية — كارت كبير */
   var pi = planInfo();
   if(pi){
-    h += '<div class="card tap" data-go="#/plan" style="margin-top:10px">'+
+    h += '<div class="card tap" data-go="#/plan" style="margin-top:10px;padding:15px">'+
       '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
-        '<div class="grow"><div class="v" style="font-size:13px;color:#F4EDDD">النهارده: '+pi.perDay+' درس</div>'+
-        '<div class="small" style="margin-top:3px">فاضل '+pi.left+' درس على '+pi.studyDays+' يوم</div></div>'+
-        '<div style="color:#C9AE73">›</div></div></div>';
-  }
-
-  /* كلمة النهارده — سطر واحد */
-  var wd = wordOfDay();
-  if(wd){
-    h += '<div class="card tap" data-go="#/today" style="margin-top:10px">'+
+        '<div class="grow"><div class="lbl">'+t('الخطة اليومية')+'</div>'+
+        '<div style="font-size:14px;font-weight:700;color:#F4EDDD;margin-top:5px">'+t('النهارده')+': '+pi.perDay+' '+t('درس')+'</div>'+
+        '<div class="cap">'+t('فاضل')+' '+pi.left+' '+t('درس')+' · '+pi.studyDays+' '+t('يوم')+'</div></div>'+
+        '<div style="color:#C9AE73;font-size:17px">›</div></div></div>';
+  } else {
+    h += '<div class="card tap" data-go="#/plan" style="margin-top:10px;padding:15px">'+
       '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
-        '<div class="grow"><div class="small">'+t('كلمة النهارده')+'</div>'+
-        '<div dir="ltr" style="text-align:right;font-size:14px;font-weight:700;color:#FBF5E6;margin-top:3px">'+esc(wd.de)+'</div>'+
-        '<div style="font-size:12px;color:#C3CEDF;margin-top:2px">'+esc(wd.ar)+'</div></div>'+
-        '<div style="color:#C9AE73">›</div></div></div>';
+        '<div class="grow"><div class="lbl">'+t('الخطة اليومية')+'</div>'+
+        '<div class="cap" style="margin-top:5px">'+t('حدد هدفك واعرف كل يوم تذاكر كام')+'</div></div>'+
+        '<div style="color:#C9AE73;font-size:17px">›</div></div></div>';
   }
-
-  /* السلسلة — سطر واحد */
-  h += '<div class="card" style="margin-top:10px"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:baseline">'+
-    '<div style="font-size:22px;font-weight:700;color:#F3DA95">'+st.cur+'</div>'+
-    '<div style="font-size:12px;color:#C9AE73;margin-right:7px">'+t('يوم ورا بعض')+'</div>'+
-    '<div class="grow"></div>'+
-    '<div class="small">'+(st.last===dayKey()?t('النهارده اتحسب ✓'):t('لسه النهارده'))+'</div></div></div>';
 
   return shell(h, 'home');
 }

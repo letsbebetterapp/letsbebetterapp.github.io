@@ -293,4 +293,19 @@ h1{font-size:19px;margin:8px 0 2px;color:#FBF5E6;font-weight:700}
 .drw-item{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:10px;padding:11px 10px;border-radius:12px;font-size:13px;color:#E9E2D2}
 .drw-item:active{background:rgba(212,175,55,.10)}
 .drw-ic{width:26px;height:26px;border-radius:9px;background:rgba(212,175,55,.13);color:#F3DA95;display:-webkit-flex;display:flex;-webkit-align-items:center;justify-content:center;align-items:center;flex:0 0 26px}
-.drw-item .badge{background:rgba(212,175,55,.2);color:#F3DA95;font-size:10px;padding:2px 7px;border-radius:9px}
+.drw-item .badge{margin-right:auto;background:rgba(212,175,55,.2);color:#F3DA95;font-size:10px;padding:2px 7px;border-radius:9px}
+
+/* ---------- شبكة كارتين جنب بعض + شيت الأرقام + كروت القائمة ---------- */
+.grid2{display:-webkit-flex;display:flex;gap:10px;margin-top:10px}
+.grid2>*{-webkit-flex:1;flex:1;min-width:0}
+.card.big{padding:16px 15px;min-height:118px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:space-between;justify-content:space-between}
+.card.big .vbig{font-size:30px;font-weight:800;color:#F3DA95;line-height:1.05;margin-top:6px}
+.card.big .cap{font-size:11px;color:#8FA0BC;margin-top:4px}
+.card.big .lbl{font-size:12px;color:#E9E2D2}
+.sheet-ov{position:fixed;inset:0;background:rgba(3,7,14,.68);z-index:90;display:-webkit-flex;display:flex;-webkit-align-items:flex-end;align-items:flex-end}
+.sheet{width:100%;background:linear-gradient(170deg,#0d2145,#050b16);border-top:1px solid rgba(212,175,55,.3);border-radius:22px 22px 0 0;padding:18px 16px 24px}
+.sheet-t{font-size:14px;font-weight:700;color:#FBF5E6;text-align:center}
+.sheet-b{display:-webkit-flex;display:flex;gap:10px;margin-top:14px}
+.sheet-b>div{-webkit-flex:1;flex:1}
+.drw-card{background:rgba(255,255,255,.035);border:1px solid rgba(212,175,55,.16);border-radius:16px;padding:6px 6px 8px;margin-top:10px}
+.drw-card .drw-grp{margin:6px 10px 4px}

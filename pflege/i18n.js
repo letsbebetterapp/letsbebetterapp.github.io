@@ -339,6 +339,26 @@ function applyI18n(root){
     'لسه مطلبتش إذن الإشعارات — دوس «اسمح بالإشعارات».':{en:'Permission not asked yet — tap "Allow notifications".',de:'Noch keine Erlaubnis — tippe auf "Benachrichtigungen erlauben".'},
     'التذكيرات بتوصل على الموبايل حتى لو البرنامج مقفول.':{en:'Reminders arrive even when the app is closed.',de:'Erinnerungen kommen auch, wenn die App geschlossen ist.'}
   };
+  var add7 = {
+    'صورة الحساب':{en:'Profile picture',de:'Profilbild'},
+    'من معرض الموبايل · بتتخزن على الجهاز بس':{en:'From your gallery · stays on this phone only',de:'Aus der Galerie · bleibt nur auf diesem Gerät'},
+    'اختار صورة':{en:'Choose picture',de:'Bild wählen'},
+    'غيّر':{en:'Change',de:'Ändern'}
+  };
+  for(var k7 in add7){ I18N[k7] = add7[k7]; }
+  var add6 = {
+    'مستواك':{en:'Your level',de:'Dein Niveau'},
+    'السلسلة':{en:'Streak',de:'Serie'},
+    'درس':{en:'lessons',de:'Lektionen'},
+    'يوم':{en:'days',de:'Tage'},
+    'شوف النهارده':{en:'Open today',de:'Heute öffnen'},
+    'كلمة مستنية تراجعها':{en:'words waiting for review',de:'Wörter zur Wiederholung'},
+    'ابدأ المراجعة':{en:'Start review',de:'Wiederholung starten'},
+    'فاضل':{en:'left',de:'übrig'},
+    'حدد هدفك واعرف كل يوم تذاكر كام':{en:'Set your goal and see how much to study daily',de:'Ziel setzen und sehen, wie viel täglich'},
+    'الدرس':{en:'Lesson',de:'Lektion'}
+  };
+  for(var k6 in add6){ I18N[k6] = add6[k6]; }
   var add5 = {
     'النهارده':{en:'Today',de:'Heute'},
     'المراجعة':{en:'Review',de:'Wiederholung'},

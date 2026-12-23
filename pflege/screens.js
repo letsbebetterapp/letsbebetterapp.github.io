@@ -163,6 +163,38 @@ function viewTravel(){
   return shell(h,'travel');
 }
 
+
+/* ---------- شيت إدخال رقم — بديل prompt لأن الويب فيو مش بيعرضه ---------- */
+function askNum(label, cur, cb){
+  try{
+    var old = document.getElementById('numSheet');
+    if(old && old.parentNode) old.parentNode.removeChild(old);
+    var d = document.createElement('div');
+    d.id = 'numSheet';
+    d.className = 'sheet-ov';
+    d.innerHTML = '<div class="sheet">'+
+      '<div class="sheet-t">'+esc(label)+'</div>'+
+      '<input class="inp" id="numIn" dir="ltr" inputmode="decimal" autocomplete="off" style="text-align:center;font-size:20px;margin-top:14px" value="'+esc(String(cur==null?'':cur))+'">'+
+      '<div class="sheet-b">'+
+        '<div class="btn ghost tap" id="numCancel">إلغاء</div>'+
+        '<div class="btn tap" id="numOk">احفظ</div>'+
+      '</div></div>';
+    document.body.appendChild(d);
+    var inp = document.getElementById('numIn');
+    function close(){ if(d.parentNode) d.parentNode.removeChild(d); }
+    function ok(){
+      var v = parseFloat(String(inp.value||'').replace(/[^\d.]/g,''));
+      close();
+      if(!isNaN(v)) cb(v);
+    }
+    document.getElementById('numCancel').addEventListener('click', close, false);
+    document.getElementById('numOk').addEventListener('click', ok, false);
+    d.addEventListener('click', function(e){ if(e.target === d) close(); }, false);
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') ok(); }, false);
+    setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 80);
+  }catch(e){}
+}
+
 function viewMoney(){
   var m = window.DATA.meta.money;
   var r = rateInfo();
@@ -246,11 +278,14 @@ function viewMe(){
   var m = window.DATA.meta.money;
   var lv = currentLevel(), nl = nextLesson(lv);
   var h = '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:6px 0 12px">'+
-    '<div style="width:52px;height:52px;border-radius:18px;background:-webkit-linear-gradient(150deg,#F3DA95,#CFA648);background:linear-gradient(150deg,#F3DA95,#CFA648);margin-left:12px;position:relative"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A1526" stroke-width="1.9" stroke-linecap="round" style="position:absolute;top:13px;right:13px"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c1.6-3.4 4.2-5 7.5-5s5.9 1.6 7.5 5"/></svg></div>'+
+    '<div class="tap" data-act="avatar" style="margin-left:12px">'+avatarHtml(56)+'</div>'+
     '<div class="grow"><div style="font-size:15px;font-weight:700;color:#F8F2E3">'+esc(S.name || 'من غير اسم لسه')+'</div>'+
     (S.jobline ? '<div class="small" style="margin-top:2px">'+esc(S.jobline)+'</div>' : '')+'</div>'+
     '<div class="back tap" data-go="#/settings" style="margin-left:8px">⚙</div>'+
     '<div class="back tap" data-go="#/profile">‹</div></div>';
+  h += '<div class="card tap" data-act="avatar" style="padding:12px 14px"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+    '<div class="grow"><div class="v">صورة الحساب</div><div class="k">من معرض الموبايل · بتتخزن على الجهاز بس</div></div>'+
+    '<div style="color:#C9AE73;font-size:11.5px">'+(avatarData()?'غيّر':'اختار صورة')+'</div></div></div>';
   h += '<div class="card gold"><div class="label">مستواك</div>'+
     '<div style="display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline;margin-top:4px">'+
     '<div class="big">'+lv+'</div><div class="num" style="color:#C9AE73;font-size:12px;margin-right:6px">'+doneCount(lv)+' / '+levelTotal(lv)+'</div>'+
@@ -544,6 +579,7 @@ function onClick(e){
     if(ov2) ov2.classList.remove('on');
     return;
   }
+  if(act==='avatar'){ pickAvatar(); return; }
   if(act==='authmode'){ window.__authMode = node.getAttribute('data-m') || 'signup'; render(); return; }
   if(act==='showpass'){
     var pw = $('inPass');
@@ -645,13 +681,11 @@ function onClick(e){
     var f=node.getAttribute('data-f');
     var lbl=(f==='debt')?'الديون بالجنيه؟':'مدخراتك للسفر بالجنيه؟';
     var cur=(f==='debt')?S.debt:S.savings;
-    var vv=prompt(lbl, String(cur));
-    if(vv!==null){ var nn=parseFloat(String(vv).replace(/[^\d.]/g,'')); if(!isNaN(nn)){ S[f]=nn; touch('money'); render(); } }
+    askNum(lbl, cur, function(nn){ S[f]=nn; touch('money'); save(); render(); });
     return;
   }
   if(act==='savings'){
-    var v=prompt('مدخراتك للسفر بالجنيه؟', String(S.savings));
-    if(v!==null && v!==''){ var num=parseFloat(String(v).replace(/[^\d.]/g,'')); if(!isNaN(num)){ S.savings=num; touch('money'); render(); } }
+    askNum('مدخراتك للسفر بالجنيه؟', S.savings, function(num){ S.savings=num; touch('money'); save(); render(); });
     return;
   }
   if(act==='fx'){ refreshRate(true); return; }
