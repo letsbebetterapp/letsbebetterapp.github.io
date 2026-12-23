@@ -467,3 +467,151 @@ try{
     }catch(e){}
   }, 10000);
 }catch(e){}
+
+
+/* ================= كويز ٥ دقايق ================= */
+function quizAll(){
+  var out = [];
+  var L = window.DATA.levels;
+  for(var i=0;i<L.length;i++){
+    var lv = L[i].level, ls = L[i].lessons;
+    for(var j=0;j<ls.length;j++){
+      var qs = ls[j].q || [];
+      for(var k=0;k<qs.length;k++){
+        out.push({lv:lv, n:ls[j].n, t:ls[j].t_ar, q:qs[k]});
+      }
+    }
+  }
+  return out;
+}
+function quizState(){ return window.__quiz || null; }
+function quizStart(){
+  var pool = quizAll();
+  if(!pool.length){ toast('مفيش أسئلة لسه'); return; }
+  pool = shuffle(pool.slice(0));
+  var n = Math.min(12, pool.length);
+  window.__quiz = {qs: pool.slice(0, n), i: 0, sel: -1, ok: 0, wrong: [], left: 300, done: false, started: nowMs()};
+  quizTick(true);
+  go('#/quiz');
+  render();
+}
+function quizTick(force){
+  try{
+    if(window.__quizTimer){ clearInterval(window.__quizTimer); window.__quizTimer = null; }
+  }catch(e){}
+  var st = quizState();
+  if(!st || st.done) return;
+  window.__quizTimer = setInterval(function(){
+    var q = quizState();
+    if(!q || q.done){ try{ clearInterval(window.__quizTimer); }catch(e){} return; }
+    q.left = Math.max(0, q.left - 1);
+    var el = document.getElementById('qtime');
+    if(el) el.textContent = quizClock(q.left);
+    if(q.left <= 0){ quizFinish(true); }
+  }, 1000);
+}
+function quizClock(sec){
+  var m = Math.floor(sec/60), s = sec % 60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function quizAnswer(idx){
+  var st = quizState();
+  if(!st || st.done || st.sel >= 0) return;
+  var cur = st.qs[st.i];
+  if(!cur) return;
+  st.sel = idx;
+  if(idx === cur.q.a){ st.ok++; try{ sfx('correct'); }catch(e){} }
+  else { st.wrong.push({lv:cur.lv, n:cur.n, q:cur.q.q, o:cur.q.o, a:cur.q.a}); try{ sfx('wrong'); }catch(e){} }
+  render();
+  setTimeout(function(){
+    var s2 = quizState();
+    if(!s2 || s2.done) return;
+    s2.i++;
+    s2.sel = -1;
+    if(s2.i >= s2.qs.length){ quizFinish(false); return; }
+    render();
+  }, 850);
+}
+function quizFinish(byTime){
+  var st = quizState();
+  if(!st || st.done) return;
+  st.done = true;
+  st.byTime = !!byTime;
+  try{ if(window.__quizTimer){ clearInterval(window.__quizTimer); window.__quizTimer = null; } }catch(e){}
+  var total = st.qs.length, pct = Math.round(st.ok * 100 / Math.max(1, total));
+  st.pct = pct;
+  try{
+    S.quizLast = {ok: st.ok, total: total, pct: pct, at: nowMs(), secs: 300 - st.left};
+    if(!S.quizMist) S.quizMist = [];
+    for(var i=0;i<st.wrong.length;i++){
+      var w = st.wrong[i];
+      S.quizMist.unshift({lv:w.lv, n:w.n, q:w.q, o:w.o, a:w.a, at: nowMs()});
+    }
+    if(S.quizMist.length > 200) S.quizMist = S.quizMist.slice(0, 200);
+    if(typeof touch === 'function') touch('progress');
+    save();
+  }catch(e){}
+  render();
+}
+function viewQuiz(){
+  var st = quizState();
+  if(!st){
+    var last = S.quizLast;
+    var h = header('كويز ٥ دقايق', 'أسئلة من كل المستويات · الوقت ٥ دقايق', '#/home');
+    h += '<div class="card gold" style="padding:16px 15px">'+
+      '<div class="label">'+t('كويز سريع')+'</div>'+
+      '<div style="font-size:13px;color:#F4EDDD;margin-top:7px;line-height:1.9">'+
+        t('١٢ سؤال من كل اللى خدته')+'<br>'+t('٥ دقايق بس — والنتيجة فى الآخر')+'</div>'+
+      '<div style="margin-top:13px"><div class="btn tap" data-act="quizstart">'+t('ابدأ الكويز')+'</div></div></div>';
+    if(last){
+      h += '<div class="grid2">'+
+        '<div class="card big"><div class="lbl">'+t('آخر نتيجة')+'</div>'+
+          '<div><div class="vbig">'+last.pct+'%</div><div class="cap">'+last.ok+' '+t('من')+' '+last.total+'</div></div></div>'+
+        '<div class="card big"><div class="lbl">'+t('أخطاء محفوظة')+'</div>'+
+          '<div><div class="vbig">'+(S.quizMist?S.quizMist.length:0)+'</div><div class="cap">'+t('هتراجعها بعدين')+'</div></div></div>'+
+      '</div>';
+    }
+    return shell(h, 'home');
+  }
+  if(st.done){
+    var pct = st.pct || 0;
+    var h2 = header('نتيجة الكويز', st.byTime ? 'خلص الوقت' : 'خلصت الأسئلة', '#/home');
+    h2 += '<div class="card gold" style="padding:18px 15px;text-align:center">'+
+      '<div style="font-size:44px;font-weight:800;color:'+(pct>=70?'#8FE3C0':'#F3DA95')+'">'+pct+'%</div>'+
+      '<div class="small" style="margin-top:4px">'+st.ok+' '+t('صح')+' '+t('من')+' '+st.qs.length+'</div>'+
+      '<div class="small" style="margin-top:6px">'+t('الوقت')+': '+quizClock(300 - st.left)+'</div></div>';
+    if(st.wrong.length){
+      h2 += '<div class="sec"><h2>'+t('الأخطاء')+'</h2><span>'+st.wrong.length+'</span></div>';
+      for(var i=0;i<st.wrong.length && i<6;i++){
+        var w = st.wrong[i];
+        h2 += '<div class="card" style="padding:12px 14px">'+
+          '<div class="small">'+esc(w.lv)+' · '+t('الدرس')+' '+esc(String(w.n))+'</div>'+
+          '<div style="font-size:12.5px;color:#FBF5E6;margin-top:5px;line-height:1.8">'+esc(w.q)+'</div>'+
+          '<div style="font-size:12px;color:#8FE3C0;margin-top:5px">'+t('الصح')+': '+esc(w.o[w.a])+'</div></div>';
+      }
+    } else {
+      h2 += '<div class="card" style="margin-top:10px"><div class="small">'+t('مفيش ولا غلطة — تمام')+'</div></div>';
+    }
+    h2 += '<div class="grid2" style="margin-top:10px">'+
+      '<div class="btn ghost tap" data-act="quizstart">'+t('كويز تانى')+'</div>'+
+      '<div class="btn tap" data-go="#/home">'+t('ارجع للرئيسية')+'</div></div>';
+    return shell(h2, 'home');
+  }
+  var cur = st.qs[st.i];
+  var h3 = header('كويز ٥ دقايق', 'سؤال '+(st.i+1)+' من '+st.qs.length, '#/home');
+  h3 += '<div class="card"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+    '<div class="grow"><div class="small">'+esc(cur.lv)+' · '+t('الدرس')+' '+esc(String(cur.n))+'</div></div>'+
+    '<div id="qtime" style="font-size:15px;font-weight:800;color:#F3DA95">'+quizClock(st.left)+'</div></div>'+
+    '<div class="bar" style="margin-top:10px"><i style="width:'+Math.round((300-st.left)*100/300)+'%"></i></div></div>';
+  h3 += '<div class="card" style="margin-top:10px"><div style="font-size:13.5px;color:#FBF5E6;line-height:1.9">'+esc(cur.q.q)+'</div></div>';
+  for(var j=0;j<cur.q.o.length;j++){
+    var cls = 'opt tap';
+    if(st.sel >= 0){
+      if(j === cur.q.a) cls += ' ok';
+      else if(j === st.sel) cls += ' no';
+    }
+    h3 += '<div class="'+cls+'" data-act="quizans" data-i="'+j+'"><div class="n">'+(j+1)+'</div>'+
+      '<div class="grow" style="font-size:12.5px;color:#EDE4CE">'+esc(cur.q.o[j])+'</div></div>';
+  }
+  return shell(h3, 'home');
+}

@@ -339,6 +339,35 @@ function applyI18n(root){
     'لسه مطلبتش إذن الإشعارات — دوس «اسمح بالإشعارات».':{en:'Permission not asked yet — tap "Allow notifications".',de:'Noch keine Erlaubnis — tippe auf "Benachrichtigungen erlauben".'},
     'التذكيرات بتوصل على الموبايل حتى لو البرنامج مقفول.':{en:'Reminders arrive even when the app is closed.',de:'Erinnerungen kommen auch, wenn die App geschlossen ist.'}
   };
+  var add10 = {
+    'كل حاجة فى القسم ده':{en:'Everything in this section',de:'Alles in diesem Bereich'},
+    'أقسام':{en:'items',de:'Einträge'}
+  };
+  for(var k10 in add10){ I18N[k10] = add10[k10]; }
+  var add9 = {
+    'كويز ٥ دقايق':{en:'5-minute quiz',de:'5-Minuten-Quiz'},
+    'كويز سريع':{en:'Quick quiz',de:'Schnelles Quiz'},
+    'أسئلة من كل المستويات · الوقت ٥ دقايق':{en:'Questions from every level · 5 minutes',de:'Fragen aus allen Niveaus · 5 Minuten'},
+    '١٢ سؤال من كل اللى خدته':{en:'12 questions from everything you have done',de:'12 Fragen aus allem, was du gemacht hast'},
+    '٥ دقايق بس — والنتيجة فى الآخر':{en:'5 minutes only — result at the end',de:'Nur 5 Minuten — Ergebnis am Ende'},
+    'ابدأ الكويز':{en:'Start the quiz',de:'Quiz starten'},
+    'آخر نتيجة':{en:'Last result',de:'Letztes Ergebnis'},
+    'أخطاء محفوظة':{en:'Saved mistakes',de:'Gespeicherte Fehler'},
+    'هتراجعها بعدين':{en:'to review later',de:'später wiederholen'},
+    'صح':{en:'correct',de:'richtig'},
+    'الأخطاء':{en:'Mistakes',de:'Fehler'},
+    'الصح':{en:'Correct',de:'Richtig'},
+    'الوقت':{en:'Time',de:'Zeit'},
+    'مفيش ولا غلطة — تمام':{en:'No mistakes at all — nice',de:'Kein einziger Fehler — super'},
+    'كويز تانى':{en:'Another quiz',de:'Noch ein Quiz'},
+    'ارجع للرئيسية':{en:'Back home',de:'Zur Startseite'}
+  };
+  for(var k9 in add9){ I18N[k9] = add9[k9]; }
+  var add8 = {
+    'خلصت':{en:'Finished',de:'Geschafft'},
+    'من':{en:'of',de:'von'}
+  };
+  for(var k8 in add8){ I18N[k8] = add8[k8]; }
   var add7 = {
     'صورة الحساب':{en:'Profile picture',de:'Profilbild'},
     'من معرض الموبايل · بتتخزن على الجهاز بس':{en:'From your gallery · stays on this phone only',de:'Aus der Galerie · bleibt nur auf diesem Gerät'},

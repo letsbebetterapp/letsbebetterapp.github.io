@@ -217,8 +217,76 @@ var DRAWER_IC = {
   plane:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 13.5 20 6l-4.5 12-3-5-5-1z"/><path d="m9.5 13 3-2.5"/></svg>',
   wallet:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="6.5" width="17" height="12" rx="3"/><path d="M3.5 10.5h17"/><circle cx="16.5" cy="14.5" r="1.1"/></svg>',
   mail:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/></svg>',
+  timer:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5"/><path d="M9.5 3.5h5"/></svg>',
   search:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>'
 };
+
+/* ---------- مجموعات القائمة: نفس العناصر، صفحة لكل مجموعة ---------- */
+function groupDefs(){
+  var lv = currentLevel();
+  return {
+    learn: {name:'التعلّم', ic:'layers', items:[
+      {go:'#/home', ic:'home', label:'الرئيسية'},
+      {go:'#/levels', ic:'layers', label:'الدروس والمستويات'},
+      {go:'#/today', ic:'sun', label:'النهارده'},
+      {go:'#/plan', ic:'cal', label:'الخطة اليومية'},
+      {go:'#/review', ic:'repeat', label:'المراجعة', badge:function(){ return srsDue().length; }},
+      {go:'#/quiz', ic:'timer', label:'كويز ٥ دقايق'},
+      {go:'#/placement', ic:'target', label:'تحديد المستوى'},
+      {act:'examstart', lv:lv, ic:'clipboard', label:'امتحان '+lv},
+      {go:'#/stats', ic:'chart', label:'إحصائياتى'}
+    ]},
+    content: {name:'المحتوى', ic:'book', items:[
+      {go:'#/dict', ic:'book', label:'القاموس الطبى', badge:function(){ return dictAll().length; }},
+      {go:'#/phrases', ic:'quote', label:'جمل جاهزة'},
+      {go:'#/dialogues', ic:'headphones', label:'حوارات الوردية'},
+      {go:'#/writing', ic:'pen', label:'اكتب بالألمانى'},
+      {go:'#/situations', ic:'briefcase', label:'مواقف الشغل'}
+    ]},
+    mine: {name:'حاجاتى', ic:'medal', items:[
+      {go:'#/shifts', ic:'clock', label:'وردياتى'},
+      {go:'#/cert', ic:'medal', label:'شهاداتى'},
+      {go:'#/travel', ic:'plane', label:'السفر لألمانيا'},
+      {go:'#/money', ic:'wallet', label:'الفلوس'},
+      {go:'#/messages', ic:'mail', label:'الرسائل'},
+      {go:'#/search', ic:'search', label:'بحث'}
+    ]}
+  };
+}
+function groupCounts(){
+  var g = groupDefs();
+  return {learn: g.learn.items.length, content: g.content.items.length, mine: g.mine.items.length};
+}
+function viewGroup(id){
+  var g = groupDefs()[id];
+  if(!g) return shell(header('مش موجود', '', '#/home'), 'home');
+  var h = header(t(g.name), t('كل حاجة فى القسم ده'), '#/home');
+  h += '<div class="drw-card" style="margin-top:4px">';
+  for(var i=0;i<g.items.length;i++){
+    var it = g.items[i];
+    var badge = it.badge ? it.badge() : '';
+    h += '<div class="drw-item tap" '+(it.act ? ('data-act="'+it.act+'" data-lv="'+esc(it.lv||'')+'"') : ('data-go="'+it.go+'"'))+'>'+
+      '<span class="drw-ic">'+(DRAWER_IC[it.ic]||DRAWER_IC.grid)+'</span> '+t(it.label)+
+      (badge ? '<span class="badge">'+badge+'</span>' : '')+'</div>';
+  }
+  h += '</div>';
+  return shell(h, 'home');
+}
+function groupCards(){
+  var g = groupDefs();
+  var order = [['learn', g.learn], ['content', g.content], ['mine', g.mine]];
+  var h = '<div class="grid3">';
+  for(var i=0;i<order.length;i++){
+    var id = order[i][0], gr = order[i][1];
+    h += '<div class="card gcard tap" data-go="#/group/'+id+'">'+
+      '<div class="gic">'+(DRAWER_IC[gr.ic]||DRAWER_IC.grid)+'</div>'+
+      '<div class="gnm">'+t(gr.name)+'</div>'+
+      '<div class="gct">'+gr.items.length+' '+t('أقسام')+'</div>'+
+    '</div>';
+  }
+  return h + '</div>';
+}
+
 function drawerHtml(){
   var lv = currentLevel();
   var nm = (S.name || '').replace(/^\s+|\s+$/g, '');
@@ -238,7 +306,8 @@ function drawerHtml(){
     '<div class="drw-item tap" data-go="#/review" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.repeat+'</span> '+t('المراجعة')+'<span class="badge">'+srsDue().length+'</span></div>'+
     '<div class="drw-item tap" data-go="#/placement" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.target+'</span> '+t('تحديد المستوى')+'</div>'+
     '<div class="drw-item tap" data-act="examstart" data-lv="'+esc(lv)+'" data-close="1"><span class="drw-ic">'+DRAWER_IC.clipboard+'</span> '+t('امتحان')+' '+esc(lv)+'</div>'+
-    '<div class="drw-item tap" data-go="#/stats" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('إحصائياتى')+'</div></div>';
+    '<div class="drw-item tap" data-go="#/stats" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('إحصائياتى')+'</div>'+
+    '<div class="drw-item tap" data-go="#/quiz" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.timer+'</span> '+t('كويز ٥ دقايق')+'</div></div>';
 
   h += '<div class="drw-card"><div class="drw-grp">'+t('المحتوى')+'</div>'+
     '<div class="drw-item tap" data-go="#/dict" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.book+'</span> '+t('القاموس الطبى')+'<span class="badge">'+dictAll().length+'</span></div>'+
@@ -325,7 +394,7 @@ function viewHome(){
     '<div class="card big tap" data-go="#/levels">'+
       '<div class="lbl">'+t('مستواك')+'</div>'+
       '<div><div class="vbig">'+esc(lv)+'</div>'+
-      '<div class="cap">'+done+' من '+tot+' '+t('درس')+'</div></div>'+
+      '<div class="cap">'+t('خلصت')+' '+done+' '+t('من')+' '+tot+' '+t('درس')+'</div></div>'+
       '<div class="bar" style="margin-top:8px"><i style="width:'+Math.round(done*100/Math.max(1,tot))+'%"></i></div>'+
     '</div>'+
     '<div class="card big tap" data-go="#/stats">'+
@@ -343,6 +412,9 @@ function viewHome(){
     '<div class="de" style="font-size:13px;color:#C3CEDF;margin-top:7px;text-align:right">'+esc(nl.s_de)+'</div>'+
     '<div style="margin-top:13px"><div class="btn tap" data-go="#/lesson/'+lv+'/'+nl.n+'">'+t('كمّل الدرس')+'</div></div>'+
   '</div>';
+
+  /* المجموعات التلاتة — كروت مربعة تحت الدرس */
+  h += groupCards();
 
   /* كارتين: كلمة النهارده + المراجعة */
   var wd = wordOfDay(), due = 0;

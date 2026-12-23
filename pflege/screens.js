@@ -318,7 +318,8 @@ var THEMES = [
   {id:'navy', name:'كحلى ودهبى', c1:'#F3DA95', c2:'#0D2450'},
   {id:'emerald', name:'زمردى', c1:'#A8F0D2', c2:'#0B3A24'},
   {id:'violet', name:'بنفسجى', c1:'#D3BEFF', c2:'#241A4E'},
-  {id:'charcoal', name:'فحمى دافى', c1:'#F0C98A', c2:'#2A2118'}
+  {id:'charcoal', name:'فحمى دافى', c1:'#F0C98A', c2:'#2A2118'},
+  {id:'graphite', name:'جرافيت', c1:'#DCD6C7', c2:'#23262B'}
 ];
 var LANGS = [['ar','عربى'],['en','إنجليزى'],['de','ألمانى']];
 function langName(){
@@ -469,12 +470,15 @@ function field(label, key, val){
 
 /* ---------- الرسم والتوجيه ---------- */
 function render(){
+  if(route.name!=='quiz'){ try{ if(window.__quizTimer){ clearInterval(window.__quizTimer); window.__quizTimer = null; } }catch(e){} }
   if(!S.logged && route.name!=='login'){ location.hash='#/login'; return; }
   var v='';
   if(route.name==='login') v=viewLogin();
   else if(route.name==='welcome') v=viewWelcome();
   else if(route.name==='home') v=viewHome();
   else if(route.name==='today') v=viewToday();
+  else if(route.name==='quiz') v=viewQuiz();
+  else if(route.name==='group') v=viewGroup(route.a);
   else if(route.name==='levels') v=viewLevels();
   else if(route.name==='level') v=viewLevel(route.a);
   else if(route.name==='lesson') v=viewLesson(route.a, route.b);
@@ -580,6 +584,8 @@ function onClick(e){
     return;
   }
   if(act==='avatar'){ pickAvatar(); return; }
+  if(act==='quizstart'){ quizStart(); return; }
+  if(act==='quizans'){ quizAnswer(parseInt(node.getAttribute('data-i'),10)); return; }
   if(act==='authmode'){ window.__authMode = node.getAttribute('data-m') || 'signup'; render(); return; }
   if(act==='showpass'){
     var pw = $('inPass');

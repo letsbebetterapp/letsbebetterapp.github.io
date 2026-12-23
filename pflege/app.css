@@ -309,3 +309,33 @@ h1{font-size:19px;margin:8px 0 2px;color:#FBF5E6;font-weight:700}
 .sheet-b>div{-webkit-flex:1;flex:1}
 .drw-card{background:rgba(255,255,255,.035);border:1px solid rgba(212,175,55,.16);border-radius:16px;padding:6px 6px 8px;margin-top:10px}
 .drw-card .drw-grp{margin:6px 10px 4px}
+
+/* ---------- ثيم جرافيت: هادى ومحايد ---------- */
+#app[data-theme="graphite"][data-scr="welcome"],#app[data-theme="graphite"][data-scr="login"],#app[data-theme="graphite"][data-scr="home"],#app[data-theme="graphite"][data-scr="lesson"],#app[data-theme="graphite"][data-scr="settings"]{background:linear-gradient(180deg,#23262B 0%,#15171B 55%,#0B0D10 100%)}
+#app[data-theme="graphite"][data-scr="levels"],#app[data-theme="graphite"][data-scr="level"],#app[data-theme="graphite"][data-scr="situations"],#app[data-theme="graphite"][data-scr="situation"],#app[data-theme="graphite"][data-scr="messages"]{background:linear-gradient(180deg,#1E2126 0%,#121418 55%,#0A0C0E 100%)}
+#app[data-theme="graphite"][data-scr="travel"],#app[data-theme="graphite"][data-scr="money"]{background:linear-gradient(180deg,#1C2024 0%,#111316 55%,#090B0D 100%)}
+#app[data-theme="graphite"][data-scr="me"],#app[data-theme="graphite"][data-scr="profile"]{background:linear-gradient(180deg,#262A30 0%,#14171B 55%,#0B0D10 100%)}
+#app[data-theme="graphite"] .btn{background:-webkit-linear-gradient(135deg,#DCD6C7,#8A8578);background:linear-gradient(135deg,#DCD6C7,#8A8578);color:#17191C}
+#app[data-theme="graphite"] .btn.ghost{background:transparent;border:1px solid rgba(220,214,199,.36);color:#DCD6C7}
+#app[data-theme="graphite"] .wbtn{background:-webkit-linear-gradient(135deg,#DCD6C7,#8A8578);background:linear-gradient(135deg,#DCD6C7,#8A8578);color:#17191C}
+#app[data-theme="graphite"] .wlogo{background:-webkit-linear-gradient(150deg,#DCD6C7,#8A8578);background:linear-gradient(150deg,#DCD6C7,#8A8578);color:#17191C}
+#app[data-theme="graphite"] .chip{background:rgba(220,214,199,.18);color:#DCD6C7;border-color:rgba(220,214,199,.36)}
+#app[data-theme="graphite"] .bar i{background:-webkit-linear-gradient(90deg,#DCD6C7,#8A8578);background:linear-gradient(90deg,#DCD6C7,#8A8578)}
+#app[data-theme="graphite"] .nav .t.on{color:#DCD6C7}
+#app[data-theme="graphite"] .label{color:#DCD6C7}
+#app[data-theme="graphite"] .back{color:#DCD6C7}
+#app[data-theme="graphite"] .card.gold{border-color:rgba(220,214,199,.36)}
+#app[data-theme="graphite"] .tick.on{background:-webkit-linear-gradient(150deg,#DCD6C7,#8A8578);background:linear-gradient(150deg,#DCD6C7,#8A8578)}
+#app[data-theme="graphite"] .wline{background:-webkit-linear-gradient(90deg,#DCD6C7,#6E6A5F);background:linear-gradient(90deg,#DCD6C7,#6E6A5F)}
+#app[data-theme="graphite"] .celeb-ring{background:-webkit-linear-gradient(150deg,#DCD6C7,#8A8578);background:linear-gradient(150deg,#DCD6C7,#8A8578)}
+#app[data-theme="graphite"] .nav{background:rgba(12,13,16,.96);border-top-color:rgba(220,214,199,.20)}
+
+/* ---------- كروت المجموعات المربعة ---------- */
+.grid3{display:-webkit-flex;display:flex;gap:9px;margin-top:10px}
+.grid3>*{-webkit-flex:1;flex:1;min-width:0}
+.card.gcard{padding:13px 8px 11px;text-align:center;border-radius:18px;min-height:104px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid rgba(212,175,55,.18);position:relative;overflow:hidden}
+.card.gcard:after{content:'';position:absolute;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.18),rgba(212,175,55,0) 70%);top:-26px;left:-22px}
+.card.gcard .gic{width:34px;height:34px;border-radius:12px;background:rgba(212,175,55,.14);color:#F3DA95;display:-webkit-flex;display:flex;-webkit-align-items:center;justify-content:center;align-items:center}
+.card.gcard .gic svg{width:18px;height:18px}
+.card.gcard .gnm{font-size:12.5px;font-weight:700;color:#FBF5E6;margin-top:7px}
+.card.gcard .gct{font-size:10px;color:#8FA0BC;margin-top:2px}
