@@ -248,6 +248,14 @@ function viewMessages(){
   var h = header('الرسائل','تحديثات البرنامج ورسايل من عزت');
   /* كارت التحديث بيظهر بس لما يكون فيه حاجة جديدة فعلاً */
   var upd = (typeof pendingUpdate === 'function') ? pendingUpdate() : null;
+  var appUpd = (typeof updInfo === 'function') ? updInfo() : null;
+  if(appUpd){
+    h += '<div class="card gold"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+      '<div class="chip">'+(appUpd.versionName ? esc(appUpd.versionName) : t('جديد'))+'</div><div class="grow"></div><div class="small">'+t('نسخة جديدة')+'</div></div>'+
+      '<div style="font-size:14px;font-weight:700;color:#FBF5E6;margin-top:9px">'+t('نزّل التحديث من جوه البرنامج')+'</div>'+
+      (appUpd.notes ? '<div class="small" style="margin-top:7px;line-height:1.8">'+esc(appUpd.notes)+'</div>' : '')+
+      '<div style="margin-top:12px"><div class="btn tap" data-act="update">'+t('نزّل وثبّت')+'</div></div></div>';
+  }
   if(upd){
     h += '<div class="card gold"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
       '<div class="chip">'+esc(upd.badge)+'</div><div class="grow"></div><div class="small">'+esc(upd.when)+'</div></div>'+
@@ -416,6 +424,28 @@ function viewSettings(){
                   : (nstate === 'denied' ? 'الإشعارات مرفوضة من إعدادات الموبايل — لازم تسمح بيها الأول.'
                                           : 'لسه مطلبتش إذن الإشعارات — دوس «اسمح بالإشعارات».'))+'</div>'+
       (ngranted?'':'<div style="margin-top:10px"><div class="btn ghost tap" data-act="notif" style="height:38px;font-size:12px">اسمح بالإشعارات</div></div>')+
+      (function(){
+        var ex = exactState(), bt = battState();
+        var out = '';
+        out += '<div style="border-top:1px dashed rgba(212,175,55,.22);margin-top:11px;padding-top:10px">'+
+          '<div class="k">'+window.t('منبه دقيق — عشان التذكير يجى فى نفس الدقيقة')+'</div>'+
+          '<div class="small" style="margin-top:4px;color:'+(ex==='granted'?'#8FE3C0':'#F0B4B4')+'">'+
+            (ex==='granted' ? window.t('مفعّل') : window.t('مقفول — النظام بيسمح بمنبه تقريبى، التذكير ممكن يتأخر'))+'</div>'+
+          (ex==='granted' ? '' : '<div style="margin-top:8px"><div class="btn ghost tap" data-act="exactask" style="height:34px;font-size:11.5px">'+window.t('اسمح بالمنبه الدقيق')+'</div></div>')+
+        '</div>';
+        out += '<div style="border-top:1px dashed rgba(212,175,55,.22);margin-top:10px;padding-top:10px">'+
+          '<div class="k">'+window.t('تحسين البطارية')+'</div>'+
+          '<div class="small" style="margin-top:4px;color:'+(bt==='granted'?'#8FE3C0':'#F3DA95')+'">'+
+            (bt==='granted' ? window.t('البرنامج مستثنى — التذكيرات مش هتتأخر') : window.t('لسه مش مستثنى — ممكن النظام يأجل التذكير والبرنامج مقفول'))+'</div>'+
+          (bt==='granted' ? '' : '<div style="margin-top:8px"><div class="btn ghost tap" data-act="battask" style="height:34px;font-size:11.5px">'+window.t('استثنى البرنامج')+'</div></div>')+
+        '</div>';
+        out += '<div style="border-top:1px dashed rgba(212,175,55,.22);margin-top:10px;padding-top:10px">'+
+          '<div class="k">'+window.t('جرّب التذكير بنفسك')+'</div>'+
+          '<div class="small" style="margin-top:4px">'+window.t('هيتشغل بعد دقيقتين — اقفل البرنامج واستنى')+'</div>'+
+          '<div style="margin-top:8px"><div class="btn ghost tap" data-act="remtest" style="height:34px;font-size:11.5px">'+window.t('جرّب بعد دقيقتين')+'</div></div>'+
+        '</div>';
+        return out;
+      })()+
     '</div>';
   var REM = [['review','تذكير المراجعة','فاضلك كام كلمة تراجعها'],
              ['daily','سؤال اليوم','سؤال واحد كل يوم'],
@@ -436,6 +466,19 @@ function viewSettings(){
     '<div class="btn ghost tap" style="height:38px;font-size:12px" data-act="remall">شغّل الكل</div>'+
     '<div class="btn ghost tap" style="height:38px;font-size:12px" data-act="remnone">اقفل الكل</div>'+
   '</div>';
+
+  /* الإشعارات عن بعد — الحالة الحقيقية (بس لو النسخة فيها الجسر) */
+  var pt = (window.Android && window.Android.pushState) ? pushText() : null;
+  if(pt){
+  h += '<div class="sec"><h2>الإشعارات عن بعد</h2><span>'+(pt.on?'جاهزة':'مش جاهزة')+'</span></div>';
+  h += '<div class="card"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+    '<div class="grow"><div class="v">'+window.t('رسايل من السيرفر')+'</div>'+
+    '<div class="k" style="margin-top:3px">'+esc(pt.k)+'</div>'+
+    ((pushInfo().token) ? '<div class="small" style="margin-top:5px;direction:ltr;text-align:right;color:#8FA0BC">'+esc(String(pushInfo().token).slice(0,22))+'…</div>' : '')+
+    '</div>'+
+    '<div class="btn ghost tap" style="width:74px;height:32px;font-size:11px;-webkit-flex-shrink:0;flex-shrink:0" data-act="pushstate">'+window.t('حدّث')+'</div></div>'+
+    '<div class="small" style="margin-top:8px">'+window.t('التذكيرات المحلية مش متأثرة بده — شغالة لوحدها')+'</div></div>';
+  }
 
   h += '<div class="sec"><h2>الصوت</h2><span>زي ما تحب</span></div>'+
     '<div class="card" style="padding:4px 15px">'+
@@ -470,14 +513,24 @@ function field(label, key, val){
 
 /* ---------- الرسم والتوجيه ---------- */
 function render(){
+  try{ clearToasts(); }catch(e){}
   if(route.name!=='quiz'){ try{ if(window.__quizTimer){ clearInterval(window.__quizTimer); window.__quizTimer = null; } }catch(e){} }
-  if(!S.logged && route.name!=='login'){ location.hash='#/login'; return; }
+  if(!S.logged && route.name!=='login' && route.name!=='welcome'){ location.hash='#/login'; return; }
   var v='';
   if(route.name==='login') v=viewLogin();
   else if(route.name==='welcome') v=viewWelcome();
   else if(route.name==='home') v=viewHome();
   else if(route.name==='today') v=viewToday();
   else if(route.name==='quiz') v=viewQuiz();
+  else if(route.name==='mistakes') v=viewMistakes();
+  else if(route.name==='med') v=route.a ? viewMedGroup(route.a) : viewMed();
+  else if(route.name==='grammar') v=route.a ? viewGrammarOne(route.a) : viewGrammar();
+  else if(route.name==='listen') v=route.a ? viewListenOne(route.a) : viewListen();
+  else if(route.name==='stories') v=viewStories();
+  else if(route.name==='story') v=viewStoryOne(route.a);
+  else if(route.name==='report') v=viewReport();
+  else if(route.name==='say') v=viewSay();
+  else if(route.name==='interview') v=route.a ? viewInterviewOne(route.a) : viewInterview();
   else if(route.name==='group') v=viewGroup(route.a);
   else if(route.name==='levels') v=viewLevels();
   else if(route.name==='level') v=viewLevel(route.a);
@@ -584,7 +637,106 @@ function onClick(e){
     return;
   }
   if(act==='avatar'){ pickAvatar(); return; }
+  if(act==='pushstate'){ pushRefresh(); return; }
+  if(act==='update'){ updInstall(); return; }
   if(act==='quizstart'){ quizStart(); return; }
+  if(act==='miststart'){ quizStartMode('mist'); return; }
+  if(act==='remtest'){
+    try{
+      if(window.Android && window.Android.testReminder){
+        var r = String(window.Android.testReminder(120));
+        toast(r === 'ok' ? 'هيوصل بعد دقيقتين — اقفل البرنامج دلوقتى' : 'مش قادر أجدول الاختبار');
+      } else { toast('الاختبار على الموبايل بس'); }
+    }catch(e){}
+    return;
+  }
+  if(act==='exactask'){ askExact(); return; }
+  if(act==='battask'){ askBattery(); return; }
+  if(act==='micask'){ try{ if(window.Android && window.Android.askMic) window.Android.askMic(); }catch(e){} return; }
+  if(act==='micstart'){ window.__recId = node.getAttribute('data-id'); micStart(); return; }
+  if(act==='micstop'){ micStop(); return; }
+  if(act==='micplay'){ micPlay(); return; }
+  if(act==='sayok'){
+    var sid2 = node.getAttribute('data-id'), sv = node.getAttribute('data-v') === '1';
+    if(!S.say) S.say = {};
+    S.say[sid2] = {ok: sv, at: nowMs()};
+    if(sv){ try{ sfx('correct'); }catch(e){} }
+    save(); render();
+    return;
+  }
+  if(act==='reptmpl'){
+    var rf = node.getAttribute('data-f'), rt = node.getAttribute('data-t') || '';
+    var D = reportData();
+    D[rf] = (D[rf] ? (D[rf].replace(/\s+$/, '') + ' ') : '') + rt;
+    save(); render();
+    return;
+  }
+  if(act==='reportcheck'){ reportCheck(); return; }
+  if(act==='reportshare'){
+    var txt = reportText();
+    if(!txt){ toast('اكتب حاجة الأول'); return; }
+    try{
+      if(window.Android && window.Android.copyText){ window.Android.copyText(txt); toast('اتنسخ'); return; }
+    }catch(e){}
+    try{ navigator.clipboard.writeText(txt); toast('اتنسخ'); }catch(e){ toast('مش قادر أنسخ هنا'); }
+    return;
+  }
+  if(act==='intsay'){
+    var iid = node.getAttribute('data-id');
+    if(!S.interview) S.interview = {};
+    S.interview[iid] = {at: nowMs()};
+    save(); render();
+    return;
+  }
+  if(act==='listenans'){
+    var lid = node.getAttribute('data-id'), li = parseInt(node.getAttribute('data-i'), 10);
+    var LL = window.LISTEN || [], lit = null;
+    for(var q3=0;q3<LL.length;q3++){ if(LL[q3].id === lid) lit = LL[q3]; }
+    if(lit){
+      if(!S.listen) S.listen = {};
+      S.listen[lid] = {sel: li, ok: li === lit.q.a, at: nowMs()};
+      if(li === lit.q.a){ try{ sfx('correct'); }catch(e){} } else { try{ sfx('wrong'); }catch(e){} }
+      save(); render();
+    }
+    return;
+  }
+  if(act==='listentext'){ window.__listenText = !window.__listenText; render(); return; }
+  if(act==='storyans'){
+    var sid = node.getAttribute('data-id'), qi = parseInt(node.getAttribute('data-q'), 10), oi = parseInt(node.getAttribute('data-i'), 10);
+    if(!S.story) S.story = {};
+    if(!S.story[sid]) S.story[sid] = {};
+    S.story[sid][qi] = oi;
+    try{ sfx('tap'); }catch(e){}
+    save(); render();
+    return;
+  }
+  if(act==='meddone'){
+    var mk = node.getAttribute('data-k') || '';
+    if(!S.med) S.med = {};
+    S.med[mk] = !S.med[mk];
+    save(); render();
+    return;
+  }
+  if(act==='gramans'){
+    var gid = node.getAttribute('data-g');
+    var gi = parseInt(node.getAttribute('data-i'), 10);
+    var GG = window.GRAMMAR || [], gg = null;
+    for(var q1=0;q1<GG.length;q1++){ if(GG[q1].id === gid) gg = GG[q1]; }
+    if(gg){
+      if(!S.gram) S.gram = {};
+      S.gram[gid] = {ok: gi === gg.q.a, at: nowMs()};
+      if(gi === gg.q.a){ try{ sfx('correct'); }catch(e){} } else { try{ sfx('wrong'); }catch(e){} }
+      save(); render();
+    }
+    return;
+  }
+  if(act==='mistdel'){
+    var mi = parseInt(node.getAttribute('data-i'), 10);
+    var ml = mistList();
+    if(ml[mi]) mistRemove(ml[mi].q);
+    render();
+    return;
+  }
   if(act==='quizans'){ quizAnswer(parseInt(node.getAttribute('data-i'),10)); return; }
   if(act==='authmode'){ window.__authMode = node.getAttribute('data-m') || 'signup'; render(); return; }
   if(act==='showpass'){
@@ -631,7 +783,9 @@ function onClick(e){
     return;
   }
   if(act==='start'){
-    S.logged=true; save(); go('#/home'); return;
+    if(S.logged){ go('#/home'); }
+    else { go('#/login'); }
+    return;
   }
   if(act==='tab'){ lessonTab=parseInt(node.getAttribute('data-i'),10); render(); return; }
   if(act==='say'){ speak(node.getAttribute('data-t')); return; }
@@ -868,8 +1022,14 @@ function syncContent(showMsg){
     }catch(e){ if(showMsg) toast('المانيفست مش سليم'); }
   });
 }
+function clearToasts(){
+  var old = document.querySelectorAll('.toastbar');
+  for(var i=0;i<old.length;i++){ if(old[i].parentNode) old[i].parentNode.removeChild(old[i]); }
+}
 function toast(msg){
+  clearToasts();
   var d=document.createElement('div');
+  d.className='toastbar';
   d.innerHTML=esc(msg);
   d.style.cssText='position:fixed;left:14px;right:14px;bottom:76px;background:rgba(10,21,38,.96);border:1px solid rgba(212,175,55,.4);color:#F3DA95;font-size:12px;padding:10px 14px;border-radius:12px;text-align:center;z-index:99';
   document.body.appendChild(d);
@@ -889,6 +1049,16 @@ function init(){
   route = parseHash();
   window.addEventListener('hashchange', function(){ route=parseHash(); lessonTab=(route.name==='lesson')?lessonTab:0; render(); });
   document.addEventListener('click', onClick, false);
+  document.addEventListener('input', function(e){
+    try{
+      var t2 = e.target;
+      if(t2 && t2.getAttribute && t2.getAttribute('data-rep')){
+        var D = reportData();
+        D[t2.getAttribute('data-rep')] = t2.value;
+        save();
+      }
+    }catch(err){}
+  }, false);
   render();
   /* حالة الإشعارات الحقيقية من الموبايل + إعادة جدولة التذكيرات */
   try{
@@ -899,6 +1069,6 @@ function init(){
     }
   }catch(e){}
   try{ if(typeof syncReminders === 'function') syncReminders(); }catch(e){}
-  if(S.logged){ refreshRate(false); syncContent(false); try{ fetchPack(false); }catch(e){} }
+  if(S.logged){ refreshRate(false); syncContent(false); try{ fetchPack(false); }catch(e){} try{ updCheck(function(u){ if(u) render(); }); }catch(e){} }
 }
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }

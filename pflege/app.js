@@ -232,15 +232,23 @@ function groupDefs(){
       {go:'#/plan', ic:'cal', label:'الخطة اليومية'},
       {go:'#/review', ic:'repeat', label:'المراجعة', badge:function(){ return srsDue().length; }},
       {go:'#/quiz', ic:'timer', label:'كويز ٥ دقايق'},
+      {go:'#/mistakes', ic:'repeat', label:'مراجعة الأخطاء', badge:function(){ return (S.quizMist||[]).length; }},
       {go:'#/placement', ic:'target', label:'تحديد المستوى'},
       {act:'examstart', lv:lv, ic:'clipboard', label:'امتحان '+lv},
       {go:'#/stats', ic:'chart', label:'إحصائياتى'}
     ]},
     content: {name:'المحتوى', ic:'book', items:[
+      {go:'#/listen', ic:'headphones', label:'تدريب السمع', badge:function(){ return (window.LISTEN||[]).length; }},
+      {go:'#/stories', ic:'book', label:'حكايات بالألمانى', badge:function(){ return (window.STORIES||[]).length; }},
+      {go:'#/med', ic:'briefcase', label:'مفردات المستشفى', badge:function(){ return medCount(); }},
+      {go:'#/grammar', ic:'layers', label:'القواعد', badge:function(){ return (window.GRAMMAR||[]).length; }},
       {go:'#/dict', ic:'book', label:'القاموس الطبى', badge:function(){ return dictAll().length; }},
       {go:'#/phrases', ic:'quote', label:'جمل جاهزة'},
       {go:'#/dialogues', ic:'headphones', label:'حوارات الوردية'},
       {go:'#/writing', ic:'pen', label:'اكتب بالألمانى'},
+      {go:'#/say', ic:'headphones', label:'انطق وصحّح'},
+      {go:'#/report', ic:'clipboard', label:'تقرير المريض'},
+      {go:'#/interview', ic:'quote', label:'مقابلة الشغل', badge:function(){ return (window.INTERVIEW||[]).length; }},
       {go:'#/situations', ic:'briefcase', label:'مواقف الشغل'}
     ]},
     mine: {name:'حاجاتى', ic:'medal', items:[
@@ -307,12 +315,20 @@ function drawerHtml(){
     '<div class="drw-item tap" data-go="#/placement" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.target+'</span> '+t('تحديد المستوى')+'</div>'+
     '<div class="drw-item tap" data-act="examstart" data-lv="'+esc(lv)+'" data-close="1"><span class="drw-ic">'+DRAWER_IC.clipboard+'</span> '+t('امتحان')+' '+esc(lv)+'</div>'+
     '<div class="drw-item tap" data-go="#/stats" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('إحصائياتى')+'</div>'+
-    '<div class="drw-item tap" data-go="#/quiz" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.timer+'</span> '+t('كويز ٥ دقايق')+'</div></div>';
+    '<div class="drw-item tap" data-go="#/quiz" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.timer+'</span> '+t('كويز ٥ دقايق')+'</div>'+
+    '<div class="drw-item tap" data-go="#/mistakes" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.repeat+'</span> '+t('مراجعة الأخطاء')+'<span class="badge">'+((S.quizMist||[]).length)+'</span></div></div>';
 
   h += '<div class="drw-card"><div class="drw-grp">'+t('المحتوى')+'</div>'+
+    '<div class="drw-item tap" data-go="#/listen" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.headphones+'</span> '+t('تدريب السمع')+'<span class="badge">'+((window.LISTEN||[]).length)+'</span></div>'+
+    '<div class="drw-item tap" data-go="#/stories" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.book+'</span> '+t('حكايات بالألمانى')+'<span class="badge">'+((window.STORIES||[]).length)+'</span></div>'+
+    '<div class="drw-item tap" data-go="#/med" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.briefcase+'</span> '+t('مفردات المستشفى')+'<span class="badge">'+medCount()+'</span></div>'+
+    '<div class="drw-item tap" data-go="#/grammar" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.layers+'</span> '+t('القواعد')+'<span class="badge">'+((window.GRAMMAR||[]).length)+'</span></div>'+
     '<div class="drw-item tap" data-go="#/dict" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.book+'</span> '+t('القاموس الطبى')+'<span class="badge">'+dictAll().length+'</span></div>'+
     '<div class="drw-item tap" data-go="#/phrases" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.quote+'</span> '+t('جمل جاهزة')+'</div>'+
     '<div class="drw-item tap" data-go="#/dialogues" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.headphones+'</span> '+t('حوارات الوردية')+'</div>'+
+    '<div class="drw-item tap" data-go="#/say" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.headphones+'</span> '+t('انطق وصحّح')+'</div>'+
+    '<div class="drw-item tap" data-go="#/report" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.clipboard+'</span> '+t('تقرير المريض')+'</div>'+
+    '<div class="drw-item tap" data-go="#/interview" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.quote+'</span> '+t('مقابلة الشغل')+'<span class="badge">'+((window.INTERVIEW||[]).length)+'</span></div>'+
     '<div class="drw-item tap" data-go="#/writing" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.pen+'</span> '+t('اكتب بالألمانى')+'</div>'+
     '<div class="drw-item tap" data-go="#/situations" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.briefcase+'</span> '+t('مواقف الشغل')+'</div></div>';
 
@@ -362,22 +378,21 @@ function viewLogin(){
 
 /* ---------- 1. صفحة الترحيب ---------- */
 function viewWelcome(){
-  return '<div class="welcome">'+
-    '<div class="wtop">'+
-      '<div class="wlogo">PF</div>'+
-      '<div class="wline"></div>'+
-      '<div class="wname" style="letter-spacing:4px">PFLEGE</div>'+
-      '<div class="wsub">DEUTSCH FÜR PFLEGE</div>'+
-      '<div class="wtag">من التمريض فى مصر<br>لشغل فى ألمانيا</div>'+
-      '<div class="wchips"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>'+
+  return '<div class="welcome2 tap" data-act="start">'+
+    '<div class="w2-top">'+
+      '<div class="w2-mark">PF</div>'+
+      '<div class="w2-name">PFLEGE</div>'+
+      '<div class="w2-sub">DEUTSCH FÜR PFLEGE</div>'+
+      '<div class="w2-tag">من التمريض فى مصر<br>لشغل فى ألمانيا</div>'+
+      '<div class="w2-chips"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>'+
+      '<div class="w2-cap">'+t('المستويات من A1 لـ B2 · كل حاجة على الموبايل من غير نت')+'</div>'+
+      '<div class="w2-hint"><span class="w2-dot"></span>'+t('دوس فى أى مكان عشان تبدأ')+'</div>'+
+      '<div class="w2-share tap" data-act="shareweb">'+t('شارك نسخة الويب')+'</div>'+
     '</div>'+
-    '<div class="wbottom">'+
-      '<div class="wbtn tap" data-act="start">ابدأ<span class="warw">›</span></div>'+
-      '<div class="center" style="margin-top:14px"><div class="tap" data-act="shareweb" style="display:inline-block;font-size:12px;color:#C9AE73;border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:8px 14px">شارك نسخة الويب</div></div>'+
-      '<div class="wcredit">صُنع بكل فخر بواسطة أحمد عزت</div>'+
-    '</div>'+
+    '<div class="w2-foot">صُنع بكل فخر بواسطة أحمد عزت</div>'+
   '</div>';
 }
+
 
 /* ---------- 2. الرئيسية ---------- */
 function viewHome(){

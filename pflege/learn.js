@@ -873,3 +873,91 @@ document.addEventListener('input', function(e){
   }catch(err){}
 }, false);
 
+
+/* ================= الإشعارات عن بعد (Firebase) ================= */
+function pushInfo(){
+  return window.__push || {state:'new'};
+}
+function pushRefresh(){
+  try{
+    if(window.Android && window.Android.pushState){
+      var raw = String(window.Android.pushState());
+      try{ window.__push = JSON.parse(raw); }catch(e){ window.__push = {state:'new'}; }
+      render();
+      return;
+    }
+    window.__push = {state:'web'};
+  }catch(e){ window.__push = {state:'off', err:'bridge'}; }
+  render();
+}
+window.__pushState = function(o){ window.__push = o || {state:'new'}; try{ render(); }catch(e){} };
+window.__pushMessage = function(t, b){ try{ toast((t || 'PFLEGE') + (b ? (': ' + b) : '')); }catch(e){} };
+function pushText(){
+  var p = pushInfo();
+  if(p.state === 'ready') return {on:true, t:'جاهز', k:'التوكن محفوظ على الموبايل'};
+  if(p.state === 'web') return {on:false, t:'مش متاح', k:'الإشعارات عن بعد على الموبايل بس'};
+  if(p.state === 'off'){
+    if(p.err === 'no-config') return {on:false, t:'مش متاح', k:'محتاج تسجيل تطبيق أندرويد فى مشروع Firebase'};
+    return {on:false, t:'مش متاح', k:'التذكيرات المحلية شغالة عادى'};
+  }
+  return {on:false, t:'بيتجهز…', k:'دوس «حدّث» بعد شوية'};
+}
+
+/* ================= التحديث من جوه البرنامج ================= */
+function updUrl(){
+  try{ return (window.APP_CONFIG && window.APP_CONFIG.updateUrl) || 'https://letsbebetterapp.github.io/pflege/update.json'; }catch(e){ return ''; }
+}
+function myCode(){
+  try{ return parseInt(window.DATA.meta.app.code || 0, 10) || 0; }catch(e){ return 0; }
+}
+function updCheck(cb){
+  try{
+    if(!updUrl()){ if(cb) cb(null); return; }
+    xhr(updUrl() + '?t=' + nowMs(), function(err, txt){
+      if(err){ if(cb) cb(null); return; }
+      try{
+        var o = JSON.parse(txt);
+        var code = parseInt(o.versionCode, 10) || 0;
+        if(code > myCode()){
+          window.__upd = {versionCode: code, versionName: String(o.versionName || ''), apk: String(o.apk || ''), notes: String(o.notes || '')};
+        } else {
+          window.__upd = null;
+        }
+      }catch(e){ window.__upd = null; }
+      if(cb) cb(window.__upd);
+    });
+  }catch(e){ if(cb) cb(null); }
+}
+function updInfo(){ return window.__upd || null; }
+function updInstall(){
+  var u = updInfo();
+  if(!u || !u.apk){ toast('مفيش تحديث'); return; }
+  try{
+    if(window.Android && window.Android.installUpdate){
+      var r = String(window.Android.installUpdate(u.apk));
+      if(r === 'ok'){ toast('بينزّل التحديث… هيفتح المُثبِّت لوحده'); return; }
+      toast('مش قادر أنزّل التحديث');
+      return;
+    }
+    toast('التحديث من جوه البرنامج على الموبايل بس');
+  }catch(e){}
+}
+window.__updState = function(o){
+  try{ window.__upd = (o && o.versionCode) ? o : null; render(); }catch(e){}
+};
+
+/* ================= حالة أذونات التذكير الحقيقية ================= */
+function exactState(){
+  try{ if(window.Android && window.Android.exactAlarmState) return String(window.Android.exactAlarmState()); }catch(e){}
+  return 'granted';
+}
+function battState(){
+  try{ if(window.Android && window.Android.batteryState) return String(window.Android.batteryState()); }catch(e){}
+  return 'granted';
+}
+function askExact(){
+  try{ if(window.Android && window.Android.askExactAlarm) window.Android.askExactAlarm(); }catch(e){}
+}
+function askBattery(){
+  try{ if(window.Android && window.Android.askBattery) window.Android.askBattery(); }catch(e){}
+}

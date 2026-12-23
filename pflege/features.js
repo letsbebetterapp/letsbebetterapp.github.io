@@ -470,12 +470,22 @@ try{
 
 
 /* ================= كويز ٥ دقايق ================= */
+function lessonDone(lv, n){
+  try{
+    if(typeof isDone === 'function' && isDone(lv, n)) return true;
+    var arr = (S.done && S.done[lv]) || [];
+    for(var i=0;i<arr.length;i++){ if(String(arr[i]) === String(n)) return true; }
+  }catch(e){}
+  return false;
+}
+/* الأسئلة بتيجى من الدروس اللى خلّصها بس — وبتتحدّث لوحدها أول ما يخلص درس جديد */
 function quizAll(){
   var out = [];
   var L = window.DATA.levels;
   for(var i=0;i<L.length;i++){
     var lv = L[i].level, ls = L[i].lessons;
     for(var j=0;j<ls.length;j++){
+      if(!lessonDone(lv, ls[j].n)) continue;
       var qs = ls[j].q || [];
       for(var k=0;k<qs.length;k++){
         out.push({lv:lv, n:ls[j].n, t:ls[j].t_ar, q:qs[k]});
@@ -484,10 +494,44 @@ function quizAll(){
   }
   return out;
 }
+function quizDoneLessons(){
+  var c = 0, L = window.DATA.levels;
+  for(var i=0;i<L.length;i++){
+    var ls = L[i].lessons;
+    for(var j=0;j<ls.length;j++){ if(lessonDone(L[i].level, ls[j].n)) c++; }
+  }
+  return c;
+}
 function quizState(){ return window.__quiz || null; }
+function mistList(){
+  try{ return (S.quizMist || []).slice(0); }catch(e){ return []; }
+}
+function mistRemove(qText){
+  try{
+    if(!S.quizMist) return;
+    for(var i=S.quizMist.length-1;i>=0;i--){
+      if(String(S.quizMist[i].q) === String(qText)) S.quizMist.splice(i,1);
+    }
+    save();
+  }catch(e){}
+}
 function quizStart(){
+  quizStartMode('all');
+}
+function quizStartMode(mode){
+  var pool = (mode === 'mist')
+    ? mistList().map(function(m){ return {lv:m.lv, n:m.n, q:{q:m.q, o:m.o, a:m.a}}; })
+    : quizAll();
+  if(mode === 'mist' && !pool.length){ toast('مفيش أخطاء محفوظة'); return; }
+  if(!pool.length){ toast('خلّص درس الأول عشان الكويز يشتغل'); return; }
+  window.__quiz = {mode: mode, qs: shuffle(pool.slice(0)).slice(0, 12), i: 0, sel: -1, ok: 0, wrong: [], left: 300, done: false, started: nowMs()};
+  quizTick(true);
+  go('#/quiz');
+  render();
+}
+function quizStartOld(){
   var pool = quizAll();
-  if(!pool.length){ toast('مفيش أسئلة لسه'); return; }
+  if(!pool.length){ toast('خلّص درس الأول عشان الكويز يشتغل'); return; }
   pool = shuffle(pool.slice(0));
   var n = Math.min(12, pool.length);
   window.__quiz = {qs: pool.slice(0, n), i: 0, sel: -1, ok: 0, wrong: [], left: 300, done: false, started: nowMs()};
@@ -520,7 +564,11 @@ function quizAnswer(idx){
   var cur = st.qs[st.i];
   if(!cur) return;
   st.sel = idx;
-  if(idx === cur.q.a){ st.ok++; try{ sfx('correct'); }catch(e){} }
+  if(idx === cur.q.a){
+    st.ok++;
+    try{ sfx('correct'); }catch(e){}
+    if(st.mode === 'mist') mistRemove(cur.q.q);
+  }
   else { st.wrong.push({lv:cur.lv, n:cur.n, q:cur.q.q, o:cur.q.o, a:cur.q.a}); try{ sfx('wrong'); }catch(e){} }
   render();
   setTimeout(function(){
@@ -558,11 +606,18 @@ function viewQuiz(){
   if(!st){
     var last = S.quizLast;
     var h = header('كويز ٥ دقايق', 'أسئلة من كل المستويات · الوقت ٥ دقايق', '#/home');
+    var poolN = quizAll().length, dl = quizDoneLessons(), take = Math.min(12, poolN);
     h += '<div class="card gold" style="padding:16px 15px">'+
       '<div class="label">'+t('كويز سريع')+'</div>'+
       '<div style="font-size:13px;color:#F4EDDD;margin-top:7px;line-height:1.9">'+
-        t('١٢ سؤال من كل اللى خدته')+'<br>'+t('٥ دقايق بس — والنتيجة فى الآخر')+'</div>'+
-      '<div style="margin-top:13px"><div class="btn tap" data-act="quizstart">'+t('ابدأ الكويز')+'</div></div></div>';
+        (poolN
+          ? (take + ' ' + t('سؤال') + ' ' + t('من') + ' ' + dl + ' ' + t('درس خلصته'))
+          : t('لسه مفيش دروس خلصانة — خلّص درس الأول والكويز هيشتغل لوحده'))+
+        '<br>'+t('٥ دقايق بس — والنتيجة فى الآخر')+'</div>'+
+      (poolN && poolN < 12 ? '<div class="small" style="margin-top:6px">'+t('مفيش أسئلة من دروس لسه مأخدتهاش — الكويز بيكبر لوحده مع كل درس')+'</div>' : '')+
+      '<div style="margin-top:13px">'+(poolN
+        ? '<div class="btn tap" data-act="quizstart">'+t('ابدأ الكويز')+'</div>'
+        : '<div class="btn tap" data-go="#/levels">'+t('افتح الدروس')+'</div>')+'</div></div>';
     if(last){
       h += '<div class="grid2">'+
         '<div class="card big"><div class="lbl">'+t('آخر نتيجة')+'</div>'+
@@ -598,7 +653,7 @@ function viewQuiz(){
     return shell(h2, 'home');
   }
   var cur = st.qs[st.i];
-  var h3 = header('كويز ٥ دقايق', 'سؤال '+(st.i+1)+' من '+st.qs.length, '#/home');
+  var h3 = header('كويز ٥ دقايق', t('سؤال')+' '+(st.i+1)+' '+t('من')+' '+st.qs.length, '#/home');
   h3 += '<div class="card"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
     '<div class="grow"><div class="small">'+esc(cur.lv)+' · '+t('الدرس')+' '+esc(String(cur.n))+'</div></div>'+
     '<div id="qtime" style="font-size:15px;font-weight:800;color:#F3DA95">'+quizClock(st.left)+'</div></div>'+
@@ -614,4 +669,391 @@ function viewQuiz(){
       '<div class="grow" style="font-size:12.5px;color:#EDE4CE">'+esc(cur.q.o[j])+'</div></div>';
   }
   return shell(h3, 'home');
+}
+
+function viewMistakes(){
+  var list = mistList();
+  var h = header('مراجعة الأخطاء', 'الأسئلة اللى غلطت فيها فى الكويز', '#/home');
+  if(!list.length){
+    h += '<div class="card" style="padding:16px 15px"><div style="font-size:13px;color:#F4EDDD;line-height:1.9">'+
+      t('مفيش أخطاء محفوظة — تمام')+'<br>'+t('أى غلطة فى الكويز بتيجى هنا لوحدها')+'</div>'+
+      '<div style="margin-top:12px"><div class="btn tap" data-act="quizstart">'+t('ابدأ الكويز')+'</div></div></div>';
+    return shell(h, 'home');
+  }
+  h += '<div class="card gold" style="padding:15px"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+    '<div class="grow"><div class="label">'+t('عندك')+' '+list.length+' '+t('سؤال غلط فيهم')+'</div>'+
+    '<div class="small" style="margin-top:4px">'+t('جاوبهم صح وهيتشالوا من هنا')+'</div></div></div>'+
+    '<div style="margin-top:12px"><div class="btn tap" data-act="miststart">'+t('اسألنى فيهم')+'</div></div></div>';
+  for(var i=0;i<list.length && i<20;i++){
+    var m = list[i];
+    h += '<div class="card" style="padding:12px 14px">'+
+      '<div class="small">'+esc(m.lv)+' · '+t('الدرس')+' '+esc(String(m.n))+'</div>'+
+      '<div style="font-size:12.5px;color:#FBF5E6;margin-top:5px;line-height:1.8">'+esc(m.q)+'</div>'+
+      '<div style="font-size:12px;color:#8FE3C0;margin-top:5px">'+t('الصح')+': '+esc(m.o[m.a])+'</div>'+
+      '<div class="small tap" data-act="mistdel" data-i="'+i+'" style="margin-top:7px;color:#C9AE73">'+t('شيلها — عرفتها')+'</div></div>';
+  }
+  return shell(h, 'home');
+}
+
+/* ================= مفردات المستشفى ================= */
+function medGroup(id){
+  var G = window.MED_GROUPS || [];
+  for(var i=0;i<G.length;i++){ if(G[i].id === id) return G[i]; }
+  return null;
+}
+function medLearned(){ if(!S.med) S.med = {}; return S.med; }
+function medCount(){
+  var G = window.MED_GROUPS || [], n = 0;
+  for(var i=0;i<G.length;i++) n += G[i].terms.length;
+  return n;
+}
+function viewMed(){
+  var G = window.MED_GROUPS || [];
+  var h = header('مفردات المستشفى', medCount()+' مصطلح · من غير نت', '#/home');
+  var L = medLearned(), got = 0;
+  for(var k in L){ if(L[k]) got++; }
+  h += '<div class="card gold" style="padding:15px"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+    '<div class="grow"><div class="label">'+t('حفظت')+'</div>'+
+    '<div style="font-size:22px;font-weight:800;color:#F3DA95;margin-top:3px">'+got+' / '+medCount()+'</div></div>'+
+    '<div class="small">'+t('دوس على الكلمة تسمعها')+'</div></div></div>';
+  for(var i=0;i<G.length;i++){
+    var g = G[i], done = 0;
+    for(var j=0;j<g.terms.length;j++){ if(L[g.id+'|'+j]) done++; }
+    h += '<div class="card tap" data-go="#/med/'+g.id+'" style="margin-top:10px;padding:14px 15px">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+      '<div class="grow"><div style="font-size:13.5px;font-weight:700;color:#FBF5E6">'+esc(g.ar)+'</div>'+
+      '<div class="de" style="font-size:11.5px;color:#C3CEDF;margin-top:3px;text-align:right">'+esc(g.de)+'</div></div>'+
+      '<div class="small">'+done+' / '+g.terms.length+'</div>'+
+      '<div style="color:#C9AE73;margin-right:8px">›</div></div></div>';
+  }
+  return shell(h, 'home');
+}
+function viewMedGroup(id){
+  var g = medGroup(id);
+  if(!g) return shell(header('مش موجود', '', '#/med'), 'home');
+  var L = medLearned();
+  var h = header(g.ar, g.de + ' · ' + g.terms.length + ' ' + t('مصطلح'), '#/med');
+  h += '<div class="drw-card" style="margin-top:4px">';
+  for(var i=0;i<g.terms.length;i++){
+    var w = g.terms[i], key = g.id+'|'+i, on = !!L[key];
+    h += '<div class="drw-item">'+
+      '<span class="drw-ic tap" data-act="say" data-t="'+esc(w.de)+'">'+I.sound+'</span>'+
+      '<div class="grow" style="margin-right:8px">'+
+        '<div dir="ltr" style="text-align:right;font-size:13px;font-weight:700;color:#FBF5E6">'+esc(w.de)+'</div>'+
+        '<div style="font-size:11.5px;color:#C3CEDF;margin-top:2px">'+esc(w.ar)+'</div>'+
+        (w.pr ? '<div class="small" style="margin-top:2px">'+esc(w.pr)+'</div>' : '')+
+      '</div>'+
+      '<div class="tap" data-act="meddone" data-k="'+esc(key)+'" style="font-size:11px;padding:6px 8px;border-radius:9px;'+(on?'background:rgba(143,227,192,.16);color:#8FE3C0':'background:rgba(255,255,255,.06);color:#8FA0BC')+'">'+(on?'✓':t('حفظتها'))+'</div>'+
+    '</div>';
+  }
+  h += '</div>';
+  return shell(h, 'home');
+}
+
+/* ================= القواعد ================= */
+function viewGrammar(){
+  var G = window.GRAMMAR || [];
+  var h = header('القواعد', G.length+' قاعدة بالألمانى البسيط', '#/home');
+  for(var i=0;i<G.length;i++){
+    var g = G[i];
+    h += '<div class="card tap" data-go="#/grammar/'+g.id+'" style="margin-top:10px;padding:14px 15px">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+      '<div class="grow"><div style="font-size:13.5px;font-weight:700;color:#FBF5E6">'+esc(g.t)+'</div>'+
+      '<div class="small" style="margin-top:3px">'+esc(g.sub)+'</div></div>'+
+      '<div style="color:#C9AE73;margin-right:8px">›</div></div></div>';
+  }
+  return shell(h, 'home');
+}
+function viewGrammarOne(id){
+  var G = window.GRAMMAR || [], g = null;
+  for(var i=0;i<G.length;i++){ if(G[i].id === id) g = G[i]; }
+  if(!g) return shell(header('مش موجود', '', '#/grammar'), 'home');
+  var h = header(g.t, g.sub, '#/grammar');
+  h += '<div class="card" style="padding:15px">';
+  for(var b=0;b<g.body.length;b++){
+    h += '<div style="font-size:12.5px;color:#EDE4CE;line-height:1.95;margin-bottom:8px">'+esc(g.body[b])+'</div>';
+  }
+  h += '</div>';
+  h += '<div class="sec"><h2>'+t('أمثلة')+'</h2><span>'+g.ex.length+'</span></div>';
+  for(var e=0;e<g.ex.length;e++){
+    h += '<div class="card" style="padding:12px 14px;margin-top:8px">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+      '<div class="grow"><div dir="ltr" style="text-align:right;font-size:12.5px;color:#FBF5E6;font-weight:700">'+esc(g.ex[e].de)+'</div>'+
+      '<div style="font-size:11.5px;color:#C3CEDF;margin-top:4px">'+esc(g.ex[e].ar)+'</div></div>'+
+      '<div class="tap" data-act="say" data-t="'+esc(g.ex[e].de)+'" style="color:#C9AE73;padding:8px">'+I.sound+'</div></div></div>';
+  }
+  h += '<div class="sec"><h2>'+t('جرّب نفسك')+'</h2><span>'+t('سؤال واحد')+'</span></div>';
+  h += '<div class="card"><div style="font-size:12.5px;color:#FBF5E6;line-height:1.9">'+esc(g.q.q)+'</div>';
+  for(var o=0;o<g.q.o.length;o++){
+    h += '<div class="opt tap" data-act="gramans" data-g="'+g.id+'" data-i="'+o+'"><div class="n">'+(o+1)+'</div>'+
+      '<div class="grow" style="font-size:12.5px;color:#EDE4CE">'+esc(g.q.o[o])+'</div></div>';
+  }
+  var st = (S.gram || {})[g.id];
+  if(st) h += '<div class="small" style="margin-top:8px;color:'+(st.ok?'#8FE3C0':'#F0B4B4')+'">'+(st.ok ? t('صح ✓') : (t('الصح')+': '+esc(g.q.o[g.q.a])))+'</div>';
+  h += '</div>';
+  return shell(h, 'home');
+}
+
+/* ================= تدريب السمع ================= */
+function viewListen(){
+  var L = window.LISTEN || [];
+  var h = header('تدريب السمع', L.length+' مقطع · بسرعة طبيعية', '#/home');
+  for(var i=0;i<L.length;i++){
+    var it = L[i], done = (S.listen || {})[it.id];
+    h += '<div class="card tap" data-go="#/listen/'+it.id+'" style="margin-top:10px;padding:14px 15px">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+      '<div class="grow"><div class="small">'+esc(it.lv)+'</div>'+
+      '<div style="font-size:13.5px;font-weight:700;color:#FBF5E6;margin-top:3px">'+esc(it.t)+'</div></div>'+
+      (done ? '<div style="color:#8FE3C0;font-size:12px;margin-left:8px">✓</div>' : '')+
+      '<div style="color:#C9AE73;margin-right:8px">›</div></div></div>';
+  }
+  h += '<div class="card" style="margin-top:12px"><div class="small" style="line-height:1.9">'+t('اسمع الأول من غير ما تشوف النص، وبعدين شوفه')+'</div></div>';
+  return shell(h, 'home');
+}
+function viewListenOne(id){
+  var L = window.LISTEN || [], it = null;
+  for(var i=0;i<L.length;i++){ if(L[i].id === id) it = L[i]; }
+  if(!it) return shell(header('مش موجود', '', '#/listen'), 'home');
+  var st = (S.listen || {})[id];
+  var h = header(it.t, it.lv + ' · ' + t('اسمع وجاوب'), '#/listen');
+  h += '<div class="card gold" style="padding:16px">'+
+    '<div style="font-size:12.5px;color:#F4EDDD;line-height:1.9">'+t('دوس اسمع. الأول بسرعة طبيعية، ولو صعب خفّف السرعة.')+'</div>'+
+    '<div style="display:-webkit-flex;display:flex;gap:8px;margin-top:12px">'+
+      '<div class="btn tap" style="-webkit-flex:1;flex:1" data-act="say" data-t="'+esc(it.de)+'">'+t('اسمع')+'</div>'+
+      '<div class="btn ghost tap" style="-webkit-flex:0 0 84px;flex:0 0 84px" data-act="say" data-t="'+esc(it.de)+'" data-slow="1">'+t('بالراحة')+'</div>'+
+    '</div></div>';
+  h += '<div class="card" style="margin-top:10px"><div style="font-size:13px;color:#FBF5E6;line-height:1.9">'+esc(it.q.q)+'</div>';
+  for(var o=0;o<it.q.o.length;o++){
+    var cls = 'opt tap';
+    if(st){ if(o === it.q.a) cls += ' ok'; else if(o === st.sel) cls += ' no'; }
+    h += '<div class="'+cls+'" data-act="listenans" data-id="'+it.id+'" data-i="'+o+'"><div class="n">'+(o+1)+'</div>'+
+      '<div class="grow" style="font-size:12.5px;color:#EDE4CE">'+esc(it.q.o[o])+'</div></div>';
+  }
+  h += '</div>';
+  h += '<div class="card tap" data-act="listentext" data-id="'+it.id+'" style="margin-top:10px;padding:13px 15px">'+
+    '<div class="small">'+t('شوف النص والترجمة')+'</div></div>';
+  if(window.__listenText){
+    h += '<div class="card" style="margin-top:10px;padding:14px">'+
+      '<div dir="ltr" style="text-align:right;font-size:12.5px;color:#FBF5E6;line-height:1.95">'+esc(it.de)+'</div>'+
+      '<div style="font-size:12px;color:#C3CEDF;margin-top:9px;line-height:1.9">'+esc(it.ar)+'</div></div>';
+  }
+  return shell(h, 'home');
+}
+
+/* ================= الحكايات المتدرجة ================= */
+function viewStories(){
+  var S2 = window.STORIES || [];
+  var h = header('حكايات بالألمانى', S2.length+' حكاية من A1 لـ B2', '#/home');
+  for(var i=0;i<S2.length;i++){
+    var st = S2[i], done = (S.story || {})[st.id];
+    h += '<div class="card tap" data-go="#/story/'+st.id+'" style="margin-top:10px;padding:14px 15px">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+      '<div class="grow"><div class="small">'+esc(st.lv)+'</div>'+
+      '<div style="font-size:13.5px;font-weight:700;color:#FBF5E6;margin-top:3px">'+esc(st.t)+'</div></div>'+
+      (done ? '<div style="color:#8FE3C0;font-size:12px;margin-left:8px">✓</div>' : '')+
+      '<div style="color:#C9AE73;margin-right:8px">›</div></div></div>';
+  }
+  return shell(h, 'home');
+}
+function viewStoryOne(id){
+  var A = window.STORIES || [], st = null;
+  for(var i=0;i<A.length;i++){ if(A[i].id === id) st = A[i]; }
+  if(!st) return shell(header('مش موجود', '', '#/stories'), 'home');
+  var h = header(st.t, st.lv + ' · ' + t('اقرا واسمع'), '#/stories');
+  h += '<div class="card" style="padding:15px">';
+  for(var s1=0;s1<st.de.length;s1++){
+    h += '<div dir="ltr" style="text-align:right;font-size:12.5px;color:#FBF5E6;line-height:2.05">'+esc(st.de[s1])+'</div>'+
+         '<div style="font-size:11.5px;color:#C3CEDF;line-height:1.9;margin:3px 0 9px">'+esc(st.ar[s1])+'</div>';
+  }
+  h += '<div class="tap" data-act="say" data-t="'+esc(st.de.join(' '))+'" style="color:#C9AE73;font-size:12px;margin-top:6px">'+t('اسمع الحكاية كلها')+'</div></div>';
+  h += '<div class="sec"><h2>'+t('كلمات مهمة')+'</h2><span>'+st.gl.length+'</span></div>';
+  h += '<div class="drw-card">';
+  for(var g=0;g<st.gl.length;g++){
+    h += '<div class="drw-item"><div class="grow" style="margin-right:8px">'+
+      '<div dir="ltr" style="text-align:right;font-size:12.5px;font-weight:700;color:#FBF5E6">'+esc(st.gl[g].de)+'</div>'+
+      '<div style="font-size:11.5px;color:#C3CEDF;margin-top:2px">'+esc(st.gl[g].ar)+'</div></div>'+
+      '<div class="tap" data-act="say" data-t="'+esc(st.gl[g].de)+'" style="color:#C9AE73;padding:6px">'+I.sound+'</div></div>';
+  }
+  h += '</div>';
+  var got = (S.story || {})[st.id] || {};
+  h += '<div class="sec"><h2>'+t('أسئلة')+'</h2><span>'+st.q.length+'</span></div>';
+  for(var q2=0;q2<st.q.length;q2++){
+    h += '<div class="card" style="margin-top:8px;padding:13px 14px"><div style="font-size:12.5px;color:#FBF5E6;line-height:1.9">'+esc(st.q[q2].q)+'</div>';
+    for(var o2=0;o2<st.q[q2].o.length;o2++){
+      var cls2 = 'opt tap';
+      if(got[q2] !== undefined){ if(o2 === st.q[q2].a) cls2 += ' ok'; else if(o2 === got[q2]) cls2 += ' no'; }
+      h += '<div class="'+cls2+'" data-act="storyans" data-id="'+st.id+'" data-q="'+q2+'" data-i="'+o2+'"><div class="n">'+(o2+1)+'</div>'+
+        '<div class="grow" style="font-size:12.5px;color:#EDE4CE">'+esc(st.q[q2].o[o2])+'</div></div>';
+    }
+    h += '</div>';
+  }
+  return shell(h, 'home');
+}
+
+/* ================= تقرير المريض ================= */
+function reportData(){ if(!S.report) S.report = {}; return S.report; }
+function viewReport(){
+  var F = window.REPORT_FIELDS || [], D = reportData();
+  var filled = 0, words = 0;
+  for(var i=0;i<F.length;i++){
+    var v = (D[F[i].id] || '').replace(/^\s+|\s+$/g, '');
+    if(v) filled++;
+    words += v ? v.split(/\s+/).length : 0;
+  }
+  var h = header('تقرير المريض', 'Pflegebericht · '+filled+' / '+F.length+' ' + t('خانة'), '#/home');
+  h += '<div class="card gold" style="padding:14px 15px"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+    '<div class="grow"><div class="label">'+t('التقرير')+'</div>'+
+    '<div class="small" style="margin-top:4px">'+words+' '+t('كلمة')+' · '+t('بيتحفظ على الموبايل')+'</div></div>'+
+    '<div class="btn ghost tap" style="width:74px;height:32px;font-size:11px;-webkit-flex-shrink:0;flex-shrink:0" data-act="reportcheck">'+t('راجع')+'</div></div>'+
+    (window.__reportMsg ? '<div class="small" style="margin-top:8px;color:#F3DA95;line-height:1.9">'+esc(window.__reportMsg)+'</div>' : '')+'</div>';
+
+  for(var f=0;f<F.length;f++){
+    var fd = F[f], val = D[fd.id] || '';
+    h += '<div class="card" style="margin-top:10px;padding:13px 14px">'+
+      '<div style="font-size:12.5px;font-weight:700;color:#FBF5E6">'+esc(fd.t)+'</div>'+
+      '<div class="small" style="margin-top:3px">'+esc(fd.hint)+'</div>'+
+      '<textarea class="inp" data-rep="'+fd.id+'" rows="2" style="margin-top:8px;height:auto;min-height:56px;font-size:12px;line-height:1.7;padding:9px 11px;resize:vertical">'+esc(val)+'</textarea>'+
+      '<div style="display:-webkit-flex;display:flex;gap:6px;margin-top:7px;-webkit-flex-wrap:wrap;flex-wrap:wrap">';
+    for(var tm=0;tm<fd.tmpl.length;tm++){
+      h += '<div class="tap" data-act="reptmpl" data-f="'+fd.id+'" data-t="'+esc(fd.tmpl[tm])+'" style="font-size:10.5px;color:#C9AE73;border:1px solid rgba(212,175,55,.28);border-radius:9px;padding:4px 8px">'+esc(fd.tmpl[tm].slice(0,26))+'…</div>';
+    }
+    h += '</div></div>';
+  }
+  h += '<div style="margin-top:12px"><div class="btn tap" data-act="reportshare">'+t('انسخ التقرير')+'</div></div>';
+  h += '<div class="card" style="margin-top:10px"><div class="small" style="line-height:1.9">'+t('الترتيب الصح: التاريخ، الموقف، الملاحظة بالأرقام، الإجراء، النتيجة.')+'</div></div>';
+  return shell(h, 'home');
+}
+function reportCheck(){
+  var F = window.REPORT_FIELDS || [], D = reportData(), miss = [], words = 0, hasNum = false;
+  for(var i=0;i<F.length;i++){
+    var v = (D[F[i].id] || '').replace(/^\s+|\s+$/g, '');
+    if(!v) miss.push(F[i].t);
+    words += v ? v.split(/\s+/).length : 0;
+    if(/\d/.test(v)) hasNum = true;
+  }
+  var msg = [];
+  if(miss.length) msg.push(t('ناقص') + ': ' + miss.join('، '));
+  if(!hasNum) msg.push(t('حط أرقام (ضغط، حرارة، وقت) — التقرير من غير أرقام مش مقنع'));
+  if(words && words < 25) msg.push(t('قليل — التقرير محتاج ٣٠ كلمة على الأقل'));
+  if(!msg.length) msg.push(t('شكل التقرير تمام — راجع الألمانى مرة وبعته'));
+  window.__reportMsg = msg.join(' · ');
+  render();
+}
+function reportText(){
+  var F = window.REPORT_FIELDS || [], D = reportData(), out = [];
+  for(var i=0;i<F.length;i++){
+    var v = (D[F[i].id] || '').replace(/^\s+|\s+$/g, '');
+    if(v) out.push(v);
+  }
+  return out.join(' ');
+}
+
+/* ================= مقابلة الشغل ================= */
+function viewInterview(){
+  var Q = window.INTERVIEW || [];
+  var done = 0;
+  for(var i=0;i<Q.length;i++){ if((S.interview || {})[Q[i].id]) done++; }
+  var h = header('مقابلة الشغل', done+' / '+Q.length+' ' + t('سؤال جاهز'), '#/home');
+  h += '<div class="card gold" style="padding:14px 15px"><div class="label">'+t('أسئلة المقابلة الألمانى')+'</div>'+
+    '<div class="small" style="margin-top:5px;line-height:1.9">'+t('كل سؤال معاه إجابة نموذجية وكلمات لازم تقولها')+'</div></div>';
+  for(var q=0;q<Q.length;q++){
+    var it = Q[q], ok = (S.interview || {})[it.id];
+    h += '<div class="card tap" data-go="#/interview/'+it.id+'" style="margin-top:9px;padding:13px 14px">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+      '<div class="grow"><div dir="ltr" style="text-align:right;font-size:12.5px;font-weight:700;color:#FBF5E6">'+esc(it.q)+'</div>'+
+      '<div class="small" style="margin-top:3px">'+esc(it.ar)+'</div></div>'+
+      (ok ? '<div style="color:#8FE3C0;font-size:12px;margin-left:8px">✓</div>' : '')+
+      '<div style="color:#C9AE73;margin-right:8px">›</div></div></div>';
+  }
+  return shell(h, 'home');
+}
+function viewInterviewOne(id){
+  var Q = window.INTERVIEW || [], it = null;
+  for(var i=0;i<Q.length;i++){ if(Q[i].id === id) it = Q[i]; }
+  if(!it) return shell(header('مش موجود', '', '#/interview'), 'home');
+  var st = (S.interview || {})[id];
+  var h = header(t('سؤال مقابلة'), it.ar, '#/interview');
+  h += '<div class="card gold" style="padding:16px">'+
+    '<div dir="ltr" style="text-align:right;font-size:14px;font-weight:700;color:#FBF5E6;line-height:1.7">'+esc(it.q)+'</div>'+
+    '<div class="tap" data-act="say" data-t="'+esc(it.q)+'" style="color:#C9AE73;font-size:12px;margin-top:9px">'+t('اسمع السؤال')+'</div></div>';
+  h += '<div class="sec"><h2>'+t('إجابة نموذجية')+'</h2><span>'+t('اتعلمها بمعناك')+'</span></div>';
+  h += '<div class="card" style="padding:14px">'+
+    '<div dir="ltr" style="text-align:right;font-size:12.5px;color:#FBF5E6;line-height:2">'+esc(it.model)+'</div>'+
+    '<div class="tap" data-act="say" data-t="'+esc(it.model)+'" style="color:#C9AE73;font-size:12px;margin-top:9px">'+t('اسمع الإجابة')+'</div></div>';
+  h += '<div class="sec"><h2>'+t('لازم تقول')+'</h2><span>'+it.keys.length+'</span></div>';
+  h += '<div class="card" style="padding:13px 14px"><div style="display:-webkit-flex;display:flex;gap:6px;-webkit-flex-wrap:wrap;flex-wrap:wrap">';
+  for(var k=0;k<it.keys.length;k++){
+    h += '<span dir="ltr" style="font-size:11px;color:#F3DA95;background:rgba(212,175,55,.14);border-radius:9px;padding:4px 9px">'+esc(it.keys[k])+'</span>';
+  }
+  h += '</div></div>';
+  h += '<div class="card" style="margin-top:10px;padding:13px 14px"><div class="small" style="line-height:1.9">'+t('نصيحة')+': '+esc(it.tip)+'</div></div>';
+  h += '<div style="margin-top:12px"><div class="btn tap" data-act="intsay" data-id="'+it.id+'">'+(st ? t('قلتها قبل كده ✓') : t('قلتها بصوتى — تمام'))+'</div></div>';
+  return shell(h, 'home');
+}
+
+/* ================= انطق وصحّح ================= */
+function micState(){
+  try{
+    if(window.Android && window.Android.micState) return String(window.Android.micState());
+    return 'web';
+  }catch(e){ return 'web'; }
+}
+window.__micState = function(v){ window.__mic = v; try{ render(); }catch(e){} };
+function micStart(){
+  try{
+    if(!(window.Android && window.Android.startRec)){ toast('التسجيل على الموبايل بس'); return; }
+    var r = String(window.Android.startRec());
+    if(r === 'ok'){ window.__rec = true; render(); }
+    else toast('مش قادر أسجّل');
+  }catch(e){}
+}
+function micStop(){
+  try{
+    if(!(window.Android && window.Android.stopRec)) return;
+    var r = String(window.Android.stopRec());
+    window.__rec = false;
+    if(r === 'ok'){ window.__hasRec = true; toast('اتسجل — اسمع نفسك'); }
+    render();
+  }catch(e){}
+}
+function micPlay(){
+  try{
+    if(window.Android && window.Android.playRec){
+      var r = String(window.Android.playRec());
+      if(r !== 'ok') toast('مفيش تسجيل لسه');
+      return;
+    }
+    toast('التسجيل على الموبايل بس');
+  }catch(e){}
+}
+function viewSay(){
+  var P = window.SAY || [];
+  var h = header('انطق وصحّح', 'اسمع الألمانى، سجّل صوتك، وقارن', '#/home');
+  var ms = (window.__mic || micState());
+  if(ms !== 'granted' && ms !== 'web'){
+    h += '<div class="card gold" style="padding:14px 15px"><div class="label">'+t('محتاج إذن المايك')+'</div>'+
+      '<div class="small" style="margin-top:5px">'+t('عشان تسجل صوتك وتقارنه')+'</div>'+
+      '<div style="margin-top:11px"><div class="btn tap" data-act="micask">'+t('اسمح بالمايك')+'</div></div></div>';
+  }
+  for(var i=0;i<P.length;i++){
+    var it = P[i], st = (S.say || {})[it.id];
+    h += '<div class="card" style="margin-top:10px;padding:14px">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+      '<div class="grow"><div dir="ltr" style="text-align:right;font-size:13.5px;font-weight:700;color:#FBF5E6;line-height:1.7">'+esc(it.de)+'</div>'+
+      '<div style="font-size:11.5px;color:#C3CEDF;margin-top:4px">'+esc(it.ar)+'</div>'+
+      (it.pr ? '<div class="small" style="margin-top:3px">'+esc(it.pr)+'</div>' : '')+'</div>'+
+      (st ? '<div style="color:'+(st.ok?'#8FE3C0':'#C9AE73')+';font-size:12px;margin-left:8px">'+(st.ok?'✓':'…')+'</div>' : '')+'</div>'+
+      '<div style="display:-webkit-flex;display:flex;gap:7px;margin-top:11px">'+
+        '<div class="btn ghost tap" style="-webkit-flex:1;flex:1;height:34px;font-size:11.5px" data-act="say" data-t="'+esc(it.de)+'">'+t('اسمع')+'</div>'+
+        (window.__rec && window.__recId === it.id
+          ? '<div class="btn tap" style="-webkit-flex:1;flex:1;height:34px;font-size:11.5px" data-act="micstop">'+t('وقّف')+'</div>'
+          : '<div class="btn ghost tap" style="-webkit-flex:1;flex:1;height:34px;font-size:11.5px" data-act="micstart" data-id="'+it.id+'">'+t('سجّل')+'</div>')+
+        '<div class="btn ghost tap" style="-webkit-flex:1;flex:1;height:34px;font-size:11.5px" data-act="micplay">'+t('اسمعه')+'</div>'+
+      '</div>'+
+      '<div style="display:-webkit-flex;display:flex;gap:7px;margin-top:7px">'+
+        '<div class="tap" data-act="sayok" data-id="'+it.id+'" data-v="1" style="font-size:11px;padding:6px 10px;border-radius:9px;'+(st&&st.ok?'background:rgba(143,227,192,.16);color:#8FE3C0':'background:rgba(255,255,255,.06);color:#8FA0BC')+'">'+t('قلتها صح')+'</div>'+
+        '<div class="tap" data-act="sayok" data-id="'+it.id+'" data-v="0" style="font-size:11px;padding:6px 10px;border-radius:9px;'+(st&&st.ok===false?'background:rgba(240,180,180,.14);color:#F0B4B4':'background:rgba(255,255,255,.06);color:#8FA0BC')+'">'+t('محتاج تدريب')+'</div>'+
+      '</div></div>';
+  }
+  return shell(h, 'home');
 }

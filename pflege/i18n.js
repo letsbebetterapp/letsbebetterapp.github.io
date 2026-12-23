@@ -339,6 +339,151 @@ function applyI18n(root){
     'لسه مطلبتش إذن الإشعارات — دوس «اسمح بالإشعارات».':{en:'Permission not asked yet — tap "Allow notifications".',de:'Noch keine Erlaubnis — tippe auf "Benachrichtigungen erlauben".'},
     'التذكيرات بتوصل على الموبايل حتى لو البرنامج مقفول.':{en:'Reminders arrive even when the app is closed.',de:'Erinnerungen kommen auch, wenn die App geschlossen ist.'}
   };
+  var add22 = {
+    'دوس فى أى مكان عشان تبدأ':{en:'Tap anywhere to start',de:'Tippe irgendwo, um zu starten'}
+  };
+  for(var k22 in add22){ I18N[k22] = add22[k22]; }
+  var add21 = {
+    'المستويات من A1 لـ B2 · كل حاجة على الموبايل من غير نت':{en:'Levels A1 to B2 · everything on the phone, offline',de:'Niveaus A1 bis B2 · alles am Handy, offline'}
+  };
+  for(var k21 in add21){ I18N[k21] = add21[k21]; }
+  var add20 = {
+    'جرّب التذكير بنفسك':{en:'Test the reminder yourself',de:'Erinnerung selbst testen'},
+    'هيتشغل بعد دقيقتين — اقفل البرنامج واستنى':{en:'Fires in two minutes — close the app and wait',de:'Kommt in zwei Minuten — App schließen und warten'},
+    'جرّب بعد دقيقتين':{en:'Test in two minutes',de:'In zwei Minuten testen'},
+    'هيوصل بعد دقيقتين — اقفل البرنامج دلوقتى':{en:'Arrives in two minutes — close the app now',de:'Kommt in zwei Minuten — App jetzt schließen'},
+    'مش قادر أجدول الاختبار':{en:'Could not schedule the test',de:'Test konnte nicht geplant werden'},
+    'الاختبار على الموبايل بس':{en:'The test works on the phone only',de:'Test nur am Handy'}
+  };
+  for(var k20 in add20){ I18N[k20] = add20[k20]; }
+  var add19 = {
+    'منبه دقيق — عشان التذكير يجى فى نفس الدقيقة':{en:'Exact alarm — so the reminder lands on the minute',de:'Exakter Alarm — damit die Erinnerung pünktlich kommt'},
+    'مفعّل':{en:'On',de:'An'},
+    'مقفول — النظام بيسمح بمنبه تقريبى، التذكير ممكن يتأخر':{en:'Off — only approximate alarms allowed, reminders can be late',de:'Aus — nur ungefähre Alarme erlaubt, Erinnerungen können später kommen'},
+    'اسمح بالمنبه الدقيق':{en:'Allow exact alarms',de:'Exakte Alarme erlauben'},
+    'تحسين البطارية':{en:'Battery optimisation',de:'Akku-Optimierung'},
+    'البرنامج مستثنى — التذكيرات مش هتتأخر':{en:'Exempt — reminders will not be delayed',de:'Ausgenommen — Erinnerungen kommen pünktlich'},
+    'لسه مش مستثنى — ممكن النظام يأجل التذكير والبرنامج مقفول':{en:'Not exempt yet — the system may delay reminders while the app is closed',de:'Noch nicht ausgenommen — das System kann Erinnerungen verzögern'},
+    'استثنى البرنامج':{en:'Exempt the app',de:'App ausnehmen'}
+  };
+  for(var k19 in add19){ I18N[k19] = add19[k19]; }
+  var add18 = {
+    'انطق وصحّح':{en:'Say it and check',de:'Sprechen und prüfen'},
+    'اسمع الألمانى، سجّل صوتك، وقارن':{en:'Hear the German, record yourself, compare',de:'Deutsch hören, aufnehmen, vergleichen'},
+    'محتاج إذن المايك':{en:'Microphone permission needed',de:'Mikrofon-Berechtigung nötig'},
+    'عشان تسجل صوتك وتقارنه':{en:'so you can record and compare',de:'um aufzunehmen und zu vergleichen'},
+    'اسمح بالمايك':{en:'Allow microphone',de:'Mikrofon erlauben'},
+    'سجّل':{en:'Record',de:'Aufnehmen'},
+    'وقّف':{en:'Stop',de:'Stopp'},
+    'اسمعه':{en:'Play mine',de:'Anhören'},
+    'قلتها صح':{en:'Said it right',de:'Richtig gesagt'},
+    'محتاج تدريب':{en:'Needs practice',de:'Üben nötig'},
+    'اتسجل — اسمع نفسك':{en:'Recorded — listen to yourself',de:'Aufgenommen — hör dir zu'},
+    'مفيش تسجيل لسه':{en:'Nothing recorded yet',de:'Noch nichts aufgenommen'},
+    'التسجيل على الموبايل بس':{en:'Recording works on the phone only',de:'Aufnahme nur am Handy'},
+    'مش قادر أسجّل':{en:'Could not record',de:'Aufnahme fehlgeschlagen'}
+  };
+  for(var k18 in add18){ I18N[k18] = add18[k18]; }
+  var add17 = {
+    'تقرير المريض':{en:'Patient report',de:'Pflegebericht'},
+    'مقابلة الشغل':{en:'Job interview',de:'Bewerbungsgespräch'},
+    'خانة':{en:'fields',de:'Felder'},
+    'التقرير':{en:'Report',de:'Bericht'},
+    'كلمة':{en:'words',de:'Wörter'},
+    'بيتحفظ على الموبايل':{en:'saved on the phone',de:'auf dem Handy gespeichert'},
+    'راجع':{en:'Check',de:'Prüfen'},
+    'انسخ التقرير':{en:'Copy the report',de:'Bericht kopieren'},
+    'الترتيب الصح: التاريخ، الموقف، الملاحظة بالأرقام، الإجراء، النتيجة.':{en:'Right order: date, situation, observation with numbers, action, result.',de:'Reihenfolge: Datum, Situation, Beobachtung mit Zahlen, Maßnahme, Ergebnis.'},
+    'ناقص':{en:'Missing',de:'Fehlt'},
+    'حط أرقام (ضغط، حرارة، وقت) — التقرير من غير أرقام مش مقنع':{en:'Add numbers (blood pressure, temperature, time)',de:'Zahlen ergänzen (Blutdruck, Temperatur, Zeit)'},
+    'قليل — التقرير محتاج ٣٠ كلمة على الأقل':{en:'Too short — at least 30 words',de:'Zu kurz — mindestens 30 Wörter'},
+    'شكل التقرير تمام — راجع الألمانى مرة وبعته':{en:'Looks fine — check the German once and send it',de:'Sieht gut aus — einmal prüfen und senden'},
+    'سؤال جاهز':{en:'questions ready',de:'Fragen fertig'},
+    'أسئلة المقابلة الألمانى':{en:'German interview questions',de:'Deutsche Bewerbungsfragen'},
+    'كل سؤال معاه إجابة نموذجية وكلمات لازم تقولها':{en:'Each question comes with a model answer and the words to use',de:'Jede Frage mit Musterantwort und Schlüsselwörtern'},
+    'سؤال مقابلة':{en:'Interview question',de:'Bewerbungsfrage'},
+    'اسمع السؤال':{en:'Listen to the question',de:'Frage hören'},
+    'إجابة نموذجية':{en:'Model answer',de:'Musterantwort'},
+    'اتعلمها بمعناك':{en:'learn it in your own words',de:'in eigenen Worten lernen'},
+    'اسمع الإجابة':{en:'Listen to the answer',de:'Antwort hören'},
+    'لازم تقول':{en:'Must say',de:'Muss sagen'},
+    'نصيحة':{en:'Tip',de:'Tipp'},
+    'قلتها بصوتى — تمام':{en:'Said it out loud — done',de:'Laut gesagt — fertig'},
+    'قلتها قبل كده ✓':{en:'Said before ✓',de:'Schon gesagt ✓'}
+  };
+  for(var k17 in add17){ I18N[k17] = add17[k17]; }
+  var add16 = {
+    'تدريب السمع':{en:'Listening practice',de:'Hörtraining'},
+    'حكايات بالألمانى':{en:'Stories in German',de:'Geschichten auf Deutsch'},
+    'مقطع':{en:'clips',de:'Clips'},
+    'بسرعة طبيعية':{en:'at natural speed',de:'in normalem Tempo'},
+    'اسمع الأول من غير ما تشوف النص، وبعدين شوفه':{en:'Listen first without the text, then look',de:'Erst ohne Text hören, dann lesen'},
+    'اسمع وجاوب':{en:'listen and answer',de:'hören und antworten'},
+    'دوس اسمع. الأول بسرعة طبيعية، ولو صعب خفّف السرعة.':{en:'Tap listen. Natural speed first; slow it down if it is hard.',de:'Auf Hören tippen. Erst normales Tempo, sonst langsamer.'},
+    'اسمع':{en:'Listen',de:'Hören'},
+    'بالراحة':{en:'Slower',de:'Langsamer'},
+    'شوف النص والترجمة':{en:'Show the text and translation',de:'Text und Übersetzung zeigen'},
+    'حكاية':{en:'stories',de:'Geschichten'},
+    'اقرا واسمع':{en:'read and listen',de:'lesen und hören'},
+    'اسمع الحكاية كلها':{en:'Listen to the whole story',de:'Ganze Geschichte hören'},
+    'كلمات مهمة':{en:'Key words',de:'Wichtige Wörter'},
+    'أسئلة':{en:'Questions',de:'Fragen'}
+  };
+  for(var k16 in add16){ I18N[k16] = add16[k16]; }
+  var add15 = {
+    'مفردات المستشفى':{en:'Hospital vocabulary',de:'Krankenhaus-Wortschatz'},
+    'القواعد':{en:'Grammar',de:'Grammatik'},
+    'حفظت':{en:'Learned',de:'Gelernt'},
+    'دوس على الكلمة تسمعها':{en:'Tap a word to hear it',de:'Wort antippen zum Hören'},
+    'مصطلح':{en:'terms',de:'Begriffe'},
+    'حفظتها':{en:'got it',de:'kann ich'},
+    'أمثلة':{en:'Examples',de:'Beispiele'},
+    'جرّب نفسك':{en:'Test yourself',de:'Teste dich'},
+    'سؤال واحد':{en:'one question',de:'eine Frage'},
+    'صح ✓':{en:'correct ✓',de:'richtig ✓'}
+  };
+  for(var k15 in add15){ I18N[k15] = add15[k15]; }
+  var add14 = {
+    'نسخة جديدة':{en:'New version',de:'Neue Version'},
+    'نزّل التحديث من جوه البرنامج':{en:'Update from inside the app',de:'Direkt in der App aktualisieren'},
+    'نزّل وثبّت':{en:'Download and install',de:'Laden und installieren'},
+    'جديد':{en:'new',de:'neu'},
+    'مفيش تحديث':{en:'No update',de:'Kein Update'},
+    'بينزّل التحديث… هيفتح المُثبِّت لوحده':{en:'Downloading… the installer opens by itself',de:'Wird geladen… der Installer öffnet sich'},
+    'مش قادر أنزّل التحديث':{en:'Could not download the update',de:'Update konnte nicht geladen werden'},
+    'التحديث من جوه البرنامج على الموبايل بس':{en:'In-app updates work on the phone only',de:'In-App-Updates nur am Handy'}
+  };
+  for(var k14 in add14){ I18N[k14] = add14[k14]; }
+  var add13 = {
+    'مراجعة الأخطاء':{en:'Mistake review',de:'Fehler wiederholen'},
+    'الأسئلة اللى غلطت فيها فى الكويز':{en:'Questions you got wrong in the quiz',de:'Fragen, die du im Quiz falsch hattest'},
+    'مفيش أخطاء محفوظة — تمام':{en:'No saved mistakes — nice',de:'Keine gespeicherten Fehler — super'},
+    'أى غلطة فى الكويز بتيجى هنا لوحدها':{en:'Any quiz mistake lands here by itself',de:'Jeder Quizfehler landet hier von selbst'},
+    'عندك':{en:'You have',de:'Du hast'},
+    'سؤال غلط فيهم':{en:'questions you got wrong',de:'Fragen falsch beantwortet'},
+    'جاوبهم صح وهيتشالوا من هنا':{en:'Answer them right and they leave this list',de:'Richtig beantworten und sie verschwinden'},
+    'اسألنى فيهم':{en:'Ask me these',de:'Frag mich diese'},
+    'شيلها — عرفتها':{en:'Remove — I know it',de:'Entfernen — kann ich'}
+  };
+  for(var k13 in add13){ I18N[k13] = add13[k13]; }
+  var add12 = {
+    'سؤال':{en:'Question',de:'Frage'},
+    'درس خلصته':{en:'lessons you finished',de:'abgeschlossene Lektionen'},
+    'لسه مفيش دروس خلصانة — خلّص درس الأول والكويز هيشتغل لوحده':{en:'No finished lessons yet — finish your first lesson and the quiz starts working on its own',de:'Noch keine abgeschlossenen Lektionen — schließe die erste Lektion ab'},
+    'مفيش أسئلة من دروس لسه مأخدتهاش — الكويز بيكبر لوحده مع كل درس':{en:'Nothing from lessons you have not taken — the quiz grows on its own with each lesson',de:'Nichts aus noch nicht gelernten Lektionen — das Quiz wächst mit jeder Lektion'},
+    'افتح الدروس':{en:'Open lessons',de:'Lektionen öffnen'},
+    'خلّص درس الأول عشان الكويز يشتغل':{en:'Finish a lesson first so the quiz works',de:'Schließe zuerst eine Lektion ab'}
+  };
+  for(var k12 in add12){ I18N[k12] = add12[k12]; }
+  var add11 = {
+    'الإشعارات عن بعد':{en:'Remote notifications',de:'Remote-Benachrichtigungen'},
+    'رسايل من السيرفر':{en:'Messages from the server',de:'Nachrichten vom Server'},
+    'حدّث':{en:'Refresh',de:'Aktualisieren'},
+    'التذكيرات المحلية مش متأثرة بده — شغالة لوحدها':{en:'Local reminders are not affected — they work on their own',de:'Lokale Erinnerungen sind davon unberührt'},
+    'جاهزة':{en:'ready',de:'bereit'},
+    'مش جاهزة':{en:'not ready',de:'nicht bereit'}
+  };
+  for(var k11 in add11){ I18N[k11] = add11[k11]; }
   var add10 = {
     'كل حاجة فى القسم ده':{en:'Everything in this section',de:'Alles in diesem Bereich'},
     'أقسام':{en:'items',de:'Einträge'}
