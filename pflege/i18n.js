@@ -1,0 +1,289 @@
+/* ألمانى للممرضين — الترجمة: عربى / إنجليزى / ألمانى
+   المحتوى الألمانى والدروس بيفضلوا زى ما هما. اللى بيتترجم هو واجهة البرنامج بس. */
+'use strict';
+
+var I18N = {
+  /* التنقل */
+  'الرئيسية':{en:'Home',de:'Start'},
+  'الدروس':{en:'Lessons',de:'Lektionen'},
+  'السفر':{en:'Travel',de:'Reise'},
+  'الرسائل':{en:'Messages',de:'Nachrichten'},
+  'أنا':{en:'Me',de:'Ich'},
+  'الإعدادات':{en:'Settings',de:'Einstellungen'},
+  'بياناتى':{en:'My details',de:'Meine Daten'},
+  'الفلوس':{en:'Money',de:'Geld'},
+  'مواقف الشغل':{en:'Work situations',de:'Arbeitssituationen'},
+
+  /* الترحيب والتسجيل */
+  'ألمانى للممرضين':{en:'German for Nurses',de:'Deutsch für Pflege'},
+  'من التمريض فى مصر':{en:'From nursing in Egypt',de:'Von der Pflege in Ägypten'},
+  'لشغل فى ألمانيا':{en:'to a job in Germany',de:'zur Arbeit in Deutschland'},
+  'ابدأ':{en:'Start',de:'Los'},
+  'سجّل وابدأ':{en:'Sign up and start',de:'Anmelden und starten'},
+  'أول مرة بس — بعد كده البرنامج بيفتح على طول':{en:'First time only — after that the app opens straight away',de:'Nur beim ersten Mal — danach startet die App direkt'},
+  'الاسم':{en:'Name',de:'Name'},
+  'الموبايل':{en:'Mobile',de:'Handy'},
+  'اسمك':{en:'Your name',de:'Dein Name'},
+
+  /* الرئيسية */
+  'الدرس الجاى':{en:'Next lesson',de:'Nächste Lektion'},
+  'كمّل الدرس':{en:'Continue lesson',de:'Lektion fortsetzen'},
+  'الطريق':{en:'Progress',de:'Fortschritt'},
+  'المستوى الحالى':{en:'Current level',de:'Aktuelles Niveau'},
+  'أوراق السفر':{en:'Travel papers',de:'Reisepapiere'},
+  'موقف النهارده':{en:"Today's situation",de:'Situation von heute'},
+  'من مواقف الشغل':{en:'From work situations',de:'Aus den Arbeitssituationen'},
+  'اضغط تجاوب وتشوف الصح':{en:'Tap to answer and see the right one',de:'Tippen, antworten, Lösung sehen'},
+  'افتح الفلوس':{en:'Open money',de:'Geld öffnen'},
+  'تقديرى':{en:'Estimated',de:'Geschätzt'},
+  'رسمى':{en:'Official',de:'Offiziell'},
+
+  /* المستويات والدروس */
+  'كل موقف بيحصل فى وردية حقيقية':{en:'Every situation happens on a real shift',de:'Jede Situation aus dem echten Dienst'},
+  'بيتفتح لما تخلص 60% من اللى قبله':{en:'Opens when you finish 60% of the level before',de:'Öffnet bei 60% des vorherigen Niveaus'},
+  'مش موجود':{en:'Not found',de:'Nicht gefunden'},
+  'الدرس مش موجود':{en:'Lesson not found',de:'Lektion nicht gefunden'},
+  'الجملة':{en:'Sentence',de:'Satz'},
+  'الكلمات':{en:'Words',de:'Wörter'},
+  'الاختبار':{en:'Quiz',de:'Test'},
+  'جملة الدرس':{en:'Lesson sentence',de:'Lernsatz'},
+  'كلمات الدرس':{en:'Lesson words',de:'Wörter der Lektion'},
+  'نطق':{en:'Speak',de:'Hören'},
+  'الكلمات والاختبار':{en:'Words and quiz',de:'Wörter und Test'},
+  'يالا الاختبار':{en:"Let's take the quiz",de:'Zum Test'},
+  'نتيجة الاختبار':{en:'Quiz result',de:'Testergebnis'},
+  'الدرس اتسجل خلاص فى تقدمك':{en:'Saved to your progress',de:'Im Fortschritt gespeichert'},
+  'السؤال اللى بعده':{en:'Next question',de:'Nächste Frage'},
+  'خلّص الدرس':{en:'Finish lesson',de:'Lektion beenden'},
+  'ارجع للدروس':{en:'Back to lessons',de:'Zurück zu den Lektionen'},
+  'جرّب تانى':{en:'Try again',de:'Nochmal versuchen'},
+  'تمام! خلّصت الدرس':{en:'Done! Lesson finished',de:'Fertig! Lektion abgeschlossen'},
+
+  /* المواقف */
+  'الموقف':{en:'Situation',de:'Situation'},
+  'تقول إيه ليها؟':{en:'What do you say?',de:'Was sagst du?'},
+  'اختار إجابة':{en:'Pick an answer',de:'Antwort wählen'},
+
+  /* السفر */
+  'السفر لألمانيا':{en:'Travel to Germany',de:'Reise nach Deutschland'},
+  'خلّصت':{en:'Completed',de:'Erledigt'},
+  'الأوراق':{en:'Papers',de:'Papiere'},
+  'التصديق':{en:'Legalisation',de:'Beglaubigung'},
+  'بعد الوصول':{en:'After arrival',de:'Nach der Ankunft'},
+  'مصر مش فى لاهاى':{en:'Egypt is not in the Hague Convention',de:'Ägypten ist nicht in Den Haag'},
+  'بتتطلب بعدين':{en:'Needed later',de:'Später nötig'},
+
+  /* الفلوس */
+  'الإجمالى التقديرى':{en:'Estimated total',de:'Geschätzte Summe'},
+  'عدّل':{en:'Edit',de:'Ändern'},
+  'مدخراتى للسفر':{en:'My travel savings',de:'Meine Ersparnisse'},
+  'سعر اليورو':{en:'Euro rate',de:'Euro-Kurs'},
+  'حدّث':{en:'Refresh',de:'Aktualisieren'},
+  'المصاريف':{en:'Costs',de:'Kosten'},
+  'بنود':{en:'items',de:'Posten'},
+  'الحساب المقفول':{en:'Blocked account',de:'Sperrkonto'},
+  'الطريقين':{en:'Two routes',de:'Zwei Wege'},
+  'فرق كبير':{en:'A big difference',de:'Ein großer Unterschied'},
+  'كل الأرقام تقديرى إلا اللى مكتوب عليها رسمى':{en:'All figures are estimates unless marked official',de:'Alle Zahlen geschätzt, außer als offiziell markiert'},
+
+  /* الرسائل */
+  'تحديثات البرنامج ورسايل من عزت':{en:'App updates and messages from Ezzat',de:'App-Updates und Nachrichten von Ezzat'},
+  'من':{en:'From',de:'Von'},
+  'نزّل التحديث':{en:'Download update',de:'Update laden'},
+
+  /* أنا وبياناتى */
+  'دوس على أى سطر تعدّله':{en:'Tap any line to edit it',de:'Zum Ändern antippen'},
+  'ملفى المالى':{en:'My money file',de:'Meine Finanzen'},
+  'ديون عليّا':{en:'My debts',de:'Meine Schulden'},
+  'تكلفة السفر التقديرية':{en:'Estimated travel cost',de:'Geschätzte Reisekosten'},
+  'مستواك':{en:'Your level',de:'Dein Niveau'},
+  'الخطوة الجاية':{en:'Next step',de:'Nächster Schritt'},
+  'الاسم بالكامل':{en:'Full name',de:'Vollständiger Name'},
+  'المؤهل':{en:'Qualification',de:'Abschluss'},
+  'سنة التخرج':{en:'Graduation year',de:'Abschlussjahr'},
+  'المدينة':{en:'City',de:'Stadt'},
+  'الولاية المستهدفة':{en:'Target state',de:'Ziel-Bundesland'},
+
+  /* الإعدادات */
+  'الأصوات':{en:'Sounds',de:'Töne'},
+  'الصوت':{en:'Sound',de:'Ton'},
+  'دوسة، اهتزاز، صح وغلط، وتشجيع':{en:'Tap, vibration, right and wrong, reward',de:'Tippen, Vibration, richtig, falsch, Belohnung'},
+  'نطق الممرضة':{en:'German speech',de:'Deutsche Aussprache'},
+  'صوت ألمانى من الموبايل':{en:'German voice from the phone',de:'Deutsche Stimme vom Handy'},
+  'الإشعارات':{en:'Notifications',de:'Mitteilungen'},
+  'تذكير الوردية والمراجعة':{en:'Shift and review reminders',de:'Erinnerungen für Dienst und Wiederholung'},
+  'اللغة':{en:'Language',de:'Sprache'},
+  'الألوان':{en:'Colours',de:'Farben'},
+  'مفتوح':{en:'On',de:'An'},
+  'مقفول':{en:'Off',de:'Aus'},
+  'مفتوحة':{en:'On',de:'An'},
+  'مقفولة':{en:'Off',de:'Aus'},
+  'عربى':{en:'Arabic',de:'Arabisch'},
+  'إنجليزى':{en:'English',de:'Englisch'},
+  'ألمانى':{en:'German',de:'Deutsch'},
+  'كحلى ودهبى':{en:'Navy & gold',de:'Marine & Gold'},
+  'زمردى':{en:'Emerald',de:'Smaragd'},
+  'بنفسجى':{en:'Violet',de:'Violett'},
+  'فحمى دافى':{en:'Warm charcoal',de:'Warmes Anthrazit'},
+  'النسخة':{en:'Version',de:'Version'},
+
+  /* رسايل صغيرة */
+  'عندك آخر نسخة':{en:'You have the latest version',de:'Du hast die neueste Version'},
+  'مفيش تحديث دلوقتى':{en:'No update right now',de:'Gerade kein Update'},
+  'التحميل فشل':{en:'Download failed',de:'Download fehlgeschlagen'},
+  'الملف مش سليم':{en:'The file is not valid',de:'Die Datei ist ungültig'},
+  'المانيفست مش سليم':{en:'The manifest is not valid',de:'Das Manifest ist ungültig'},
+  'مش قادر أقرا الرد':{en:"Can't read the reply",de:'Antwort nicht lesbar'},
+  'الـAPI رجّع رد غير متوقع':{en:'The API returned something unexpected',de:'Die API antwortete unerwartet'},
+  'مفيش نت — آخر سعر محفوظ بتاريخه':{en:'No internet — showing the last saved rate with its date',de:'Kein Internet — letzter gespeicherter Kurs mit Datum'},
+  'سعر مباشر من API':{en:'Live rate from the API',de:'Live-Kurs von der API'},
+  'مدخراتك للسفر بالجنيه؟':{en:'Your travel savings in EGP?',de:'Deine Ersparnisse in EGP?'},
+  'الديون بالجنيه؟':{en:'Your debts in EGP?',de:'Deine Schulden in EGP?'},
+  'صوت الألمانى مش متثبت على الموبايل. ثبّته من إعدادات الموبايل ← اللغة والإدخال ← تحويل النص لكلام ← ألمانى':{en:'German voice is not installed. Install it in phone Settings → Language & input → Text-to-speech → German',de:'Deutsche Stimme fehlt. Handy-Einstellungen → Sprache & Eingabe → Text-in-Sprache → Deutsch'},
+/* كمّل الناقص */
+  'اللغة والألوان والصوت':{en:'Language, colours and sound',de:'Sprache, Farben und Ton'},
+  'واجهة البرنامج':{en:'App interface',de:'App-Oberfläche'},
+  'اختار اللى يريحك':{en:'Pick what suits you',de:'Wähle, was dir gefällt'},
+  'زي ما تحب':{en:'As you like',de:'Wie du magst'},
+  'الدروس نفسها بتفضل ألمانى بمعناها — اللى بيتغير لغة الواجهة بس':{en:'Lessons stay German with their meaning — only the interface changes',de:'Die Lektionen bleiben Deutsch mit Bedeutung — nur die Oberfläche wechselt'},
+  'الحساب المقفول لوحده':{en:'Blocked account alone',de:'Sperrkonto allein'},
+  'الحساب المقفول بيتغير كل سنة — راجعه فى يناير':{en:'The blocked amount changes every year — check it in January',de:'Der Sperrbetrag ändert sich jährlich — im Januar prüfen'},
+  'النطق:':{en:'Pronunciation:',de:'Aussprache:'},
+  'الحساب المقفول':{en:'Blocked account',de:'Sperrkonto'},
+  'المؤهل':{en:'Qualification',de:'Abschluss'},
+  'مش متحسب هنا':{en:'Not counted here',de:'Nicht enthalten'},
+  'بيانات السفر والفلوس من ملف البحث':{en:'Travel and money figures from the research file',de:'Reise- und Geldangaben aus der Recherche'},
+  'ألمانى للممرضين · مستوى':{en:'German for Nurses · level',de:'Deutsch für Pflege · Niveau'}
+};
+
+/* جُمل فيها أرقام — بتتترجم بالنمط */
+var I18N_PATTERNS = [
+  [/^(\d+)\s*من\s*(\d+)$/, '$1 of $2', '$1 von $2'],
+  [/^(\d+)\s*من\s*(\d+)\s*دروس$/, '$1 of $2 lessons', '$1 von $2 Lektionen'],
+  [/^(\d+)\s*من\s*(\d+)\s*خطوات$/, '$1 of $2 steps', '$1 von $2 Schritten'],
+  [/^سؤال\s*(\d+)\s*من\s*(\d+)$/, 'Question $1 of $2', 'Frage $1 von $2'],
+  [/^مستوى\s*([A-Z]\d)$/, 'Level $1', 'Niveau $1'],
+  [/^افتح\s*([A-Z]\d)$/, 'Open $1', '$1 öffnen'],
+  [/^الدرس\s*(\d+)\s*·\s*([A-Z]\d)$/, 'Lesson $1 · $2', 'Lektion $1 · $2'],
+  [/^الدرس\s*(\d+)$/, 'Lesson $1', 'Lektion $1'],
+  [/^موقف\s*(\d+)$/, 'Situation $1', 'Situation $1'],
+  [/^(\d+)\s*درس$/, '$1 lessons', '$1 Lektionen'],
+  [/^(\d+)\s*كلمة$/, '$1 words', '$1 Wörter'],
+  [/^(\d+)\s*موقف$/, '$1 situations', '$1 Situationen'],
+  [/^أهلاً\s*(.+)$/, 'Hello $1', 'Hallo $1'],
+  [/^من\s*(.+)$/, 'From $1', 'Von $1'],
+  [/^فاضل\s*(.+)$/, '$1 left', '$1 übrig'],
+  [/^الحجم\s*(.+)\s*·\s*نزّله على واى فاى$/, 'Size $1 · download on Wi-Fi', 'Größe $1 · über WLAN laden'],
+  [/^النسخة\s*(.+)$/, 'Version $1', 'Version $1'],
+  [/^(\d+)\s*جديدة$/, '$1 new', '$1 neu'],
+  [/^مفيش رسائل تانية\s*·\s*آخر تحديث\s*(.+)$/, 'No more messages · last update $1', 'Keine weiteren Nachrichten · letztes Update $1'],
+  [/^الدرس\s*(\d+)\s*·\s*([A-Z]\d)\s*—\s*(.+)$/, 'Lesson $1 · $2 — $3', 'Lektion $1 · $2 — $3']
+];
+
+function i18nLang(){ return (typeof S!=='undefined' && S && S.lang) ? S.lang : 'ar'; }
+
+function t(s){
+  var l = i18nLang();
+  if(l === 'ar' || s == null) return s;
+  var e = I18N[s];
+  if(e && e[l]) return e[l];
+  return s;
+}
+
+function trText(txt){
+  var l = i18nLang();
+  if(l === 'ar' || !txt) return txt;
+  var raw = String(txt);
+  var trimmed = raw.replace(/^\s+|\s+$/g, '');
+  if(!trimmed) return raw;
+  if(!/[\u0600-\u06FF]/.test(trimmed)) return raw;
+  var e = I18N[trimmed];
+  if(e && e[l]) return raw.replace(trimmed, e[l]);
+  for(var i=0;i<I18N_PATTERNS.length;i++){
+    var m = trimmed.match(I18N_PATTERNS[i][0]);
+    if(m){
+      var repl = I18N_PATTERNS[i][l === 'en' ? 1 : 2];
+      var out = repl.replace(/\$(\d)/g, function(_, d){ return m[parseInt(d,10)] || ''; });
+      return raw.replace(trimmed, out);
+    }
+  }
+  return raw;
+}
+
+function applyI18n(root){
+  if(!root || i18nLang() === 'ar') return;
+  try{
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+    var n, nodes = [];
+    while((n = walker.nextNode())) nodes.push(n);
+    for(var i=0;i<nodes.length;i++){
+      var node = nodes[i];
+      if(node.parentNode && node.parentNode.tagName === 'SCRIPT') continue;
+      var v = trText(node.nodeValue);
+      if(v !== node.nodeValue) node.nodeValue = v;
+    }
+    var ph = root.querySelectorAll('[placeholder]');
+    for(var j=0;j<ph.length;j++){
+      var p = ph[j].getAttribute('placeholder');
+      var pv = trText(p);
+      if(pv !== p) ph[j].setAttribute('placeholder', pv);
+    }
+  }catch(e){}
+}
+
+/* ===== إضافات النسخة ٢.٣ ===== */
+(function(){
+  var add = {
+    'تحديد المستوى':{en:'Placement test',de:'Einstufungstest'},
+    '١٢ سؤال بيحددوا تبدأ منين':{en:'12 questions decide where you start',de:'12 Fragen zeigen, wo du startest'},
+    'مستواك':{en:'Your level',de:'Dein Niveau'},
+    'هتبدأ من هنا':{en:'You start here',de:'Hier startest du'},
+    'أعد الاختبار':{en:'Retake the test',de:'Test wiederholen'},
+    'شوف نتيجتك':{en:'See your result',de:'Ergebnis ansehen'},
+    'السؤال اللى بعده':{en:'Next question',de:'Nächste Frage'},
+    'الخطة اليومية':{en:'Daily plan',de:'Tagesplan'},
+    'حدد تخلص المستوى إمتى':{en:'Pick when you finish the level',de:'Wann willst du das Niveau schaffen?'},
+    'هدفك':{en:'Your goal',de:'Dein Ziel'},
+    'مهام النهارده':{en:"Today's tasks",de:'Aufgaben für heute'},
+    'التاريخ':{en:'Date',de:'Datum'},
+    'احفظ الخطة':{en:'Save the plan',de:'Plan speichern'},
+    'شيل الخطة':{en:'Remove the plan',de:'Plan entfernen'},
+    'خطة النهارده':{en:"Today's plan",de:'Plan für heute'},
+    'حدد هدفك':{en:'Set your goal',de:'Ziel setzen'},
+    'افتح الخطة':{en:'Open the plan',de:'Plan öffnen'},
+    'امتحان المستوى':{en:'Level exam',de:'Niveauprüfung'},
+    'نتيجة الامتحان':{en:'Exam result',de:'Prüfungsergebnis'},
+    'نجحت':{en:'Passed',de:'Bestanden'},
+    'لسه محتاج مراجعة':{en:'Needs another look',de:'Noch nicht bestanden'},
+    'شارك النتيجة كصورة':{en:'Share the result as an image',de:'Ergebnis als Bild teilen'},
+    'امتحان تانى':{en:'Another exam',de:'Noch eine Prüfung'},
+    'ارجع للدروس':{en:'Back to lessons',de:'Zurück zu den Lektionen'},
+    'سلّم الامتحان':{en:'Hand in the exam',de:'Prüfung abgeben'},
+    'كلمة النهارده':{en:'Word of the day',de:'Wort des Tages'},
+    'بتتغير كل يوم':{en:'Changes every day',de:'Ändert sich täglich'},
+    'إحصائيات الأسبوع':{en:'Weekly stats',de:'Wochenstatistik'},
+    'آخر ٧ أيام':{en:'Last 7 days',de:'Letzte 7 Tage'},
+    'دقايق المذاكرة':{en:'Minutes studied',de:'Lernminuten'},
+    'الدقة':{en:'Accuracy',de:'Trefferquote'},
+    'لسه مفيش إجابات':{en:'No answers yet',de:'Noch keine Antworten'},
+    'من كل إجاباتك':{en:'of all your answers',de:'aller deiner Antworten'},
+    'جاوب أول سؤال عشان يبدأ الحساب':{en:'Answer your first question to start counting',de:'Beantworte die erste Frage, dann zählt es'},
+    'إجابات صح':{en:'correct answers',de:'richtige Antworten'},
+    'أكتر كلمات بتغلط فيها':{en:'Words you get wrong most',de:'Wörter mit den meisten Fehlern'},
+    'الامتحانات':{en:'Exams',de:'Prüfungen'},
+    'النتايج المحفوظة':{en:'Saved results',de:'Gespeicherte Ergebnisse'},
+    'لسه مفيش كلمات غلط — كمّل دروس وامتحانات':{en:'No wrong words yet — keep going with lessons and exams',de:'Noch keine Fehlerwörter — mach weiter mit Lektionen und Prüfungen'},
+    'لسه مفيش امتحان':{en:'No exam yet',de:'Noch keine Prüfung'},
+    'التعلم':{en:'Learning',de:'Lernen'},
+    'خطط ومستوى':{en:'Plans and level',de:'Pläne und Niveau'},
+    'إحصائياتى':{en:'My stats',de:'Meine Statistik'},
+    'امتحان':{en:'Exam',de:'Prüfung'},
+    'الصورة اتنزلت':{en:'Image downloaded',de:'Bild gespeichert'},
+    'الصورة جاهزة — اختار فين تبعتها':{en:'Image ready — choose where to send it',de:'Bild bereit — wähle das Ziel'},
+    'مستوى':{en:'Level',de:'Niveau'},
+    'صح':{en:'right',de:'richtig'},
+    'غلط':{en:'wrong',de:'falsch'},
+    'مرة':{en:'times',de:'Mal'}
+  };
+  for(var k in add){ I18N[k] = add[k]; }
+})();
