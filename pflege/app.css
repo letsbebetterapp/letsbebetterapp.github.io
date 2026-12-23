@@ -276,3 +276,21 @@ h1{font-size:19px;margin:8px 0 2px;color:#FBF5E6;font-weight:700}
 .chip.sync.synced{background:rgba(61,214,140,.16);color:#8FE3C0;border-color:rgba(61,214,140,.36)}
 .chip.sync.offline{background:rgba(224,112,112,.15);color:#F0B4B4;border-color:rgba(224,112,112,.34)}
 .chip.sync.syncing{background:rgba(232,178,74,.16);color:#F3DA95;border-color:rgba(232,178,74,.36)}
+
+
+/* ---------- القائمة الجانبية ---------- */
+.menu-btn{width:34px;height:34px;border-radius:11px;border:1px solid rgba(212,175,55,.35);display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;-webkit-align-items:center;align-items:center;gap:4px;margin-right:10px;-webkit-flex:0 0 auto;flex:0 0 auto}
+.menu-btn i{display:block;width:15px;height:1.6px;background:#F3DA95;border-radius:2px}
+.drw-ov{position:fixed;inset:0;background:rgba(3,7,14,.62);z-index:70;opacity:0;pointer-events:none;transition:opacity .22s ease}
+.drw-ov.on{opacity:1;pointer-events:auto}
+.drw{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:330px;z-index:71;background:linear-gradient(170deg,#0d2145,#050b16);border-left:1px solid rgba(212,175,55,.22);box-shadow:18px 0 40px rgba(0,0,0,.5);transform:translateX(-102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;overflow-y:auto;padding:16px 14px 26px}
+.drw.on{transform:translateX(0)}
+.drw-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:8px 6px 14px;border-bottom:1px solid rgba(212,175,55,.18);margin-bottom:10px}
+.drw-av{width:44px;height:44px;border-radius:15px;background:linear-gradient(150deg,#F3DA95,#CFA648);color:#0A1526;font-weight:700;text-align:center;line-height:44px;margin-left:10px;font-size:16px}
+.drw-name{font-size:14px;font-weight:700;color:#FBF5E6}
+.drw-sub{font-size:11px;color:#8FA0BC;margin-top:3px}
+.drw-grp{font-size:10.5px;color:#C9AE73;letter-spacing:.4px;margin:14px 8px 6px}
+.drw-item{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:10px;padding:11px 10px;border-radius:12px;font-size:13px;color:#E9E2D2}
+.drw-item:active{background:rgba(212,175,55,.10)}
+.drw-ic{width:26px;height:26px;border-radius:9px;background:rgba(212,175,55,.13);color:#F3DA95;display:-webkit-flex;display:flex;-webkit-align-items:center;justify-content:center;align-items:center;flex:0 0 26px}
+.drw-item .badge{background:rgba(212,175,55,.2);color:#F3DA95;font-size:10px;padding:2px 7px;border-radius:9px}

@@ -1,4 +1,4 @@
-/* ألمانى للممرضين — الترجمة: عربى / إنجليزى / ألمانى
+/* PFLEGE — الترجمة: عربى / إنجليزى / ألمانى
    المحتوى الألمانى والدروس بيفضلوا زى ما هما. اللى بيتترجم هو واجهة البرنامج بس. */
 'use strict';
 
@@ -177,7 +177,11 @@ var I18N_PATTERNS = [
   [/^النسخة\s*(.+)$/, 'Version $1', 'Version $1'],
   [/^(\d+)\s*جديدة$/, '$1 new', '$1 neu'],
   [/^مفيش رسائل تانية\s*·\s*آخر تحديث\s*(.+)$/, 'No more messages · last update $1', 'Keine weiteren Nachrichten · letztes Update $1'],
-  [/^الدرس\s*(\d+)\s*·\s*([A-Z]\d)\s*—\s*(.+)$/, 'Lesson $1 · $2 — $3', 'Lektion $1 · $2 — $3']
+  [/^الدرس\s*(\d+)\s*·\s*([A-Z]\d)\s*—\s*(.+)$/, 'Lesson $1 · $2 — $3', 'Lektion $1 · $2 — $3'],
+  [/^امتحان\s*([A-Z]\d)$/, 'Exam $1', 'Prüfung $1'],
+  [/^متزامن\s*·\s*(.+)$/, 'synced · $1', 'synchronisiert · $1'],
+  [/^النهارده:\s*(.+)$/, 'Today: $1', 'Heute: $1'],
+  [/^فاضل\s*(.+)\s*على\s*(.+)$/, '$1 left of $2', '$1 von $2 übrig']
 ];
 
 function i18nLang(){ return (typeof S!=='undefined' && S && S.lang) ? S.lang : 'ar'; }
@@ -317,6 +321,56 @@ function applyI18n(root){
     'التنفس':{en:'Breathing',de:'Atmung'},
     'الأوراق والإجراءات':{en:'Paperwork',de:'Verwaltung'}
   };
+  var add4 = {
+    'التذكيرات':{en:'Reminders',de:'Erinnerungen'},
+    'الإشعارات مفعّلة':{en:'Notifications are on',de:'Benachrichtigungen an'},
+    'الإشعارات مقفولة':{en:'Notifications are off',de:'Benachrichtigungen aus'},
+    'اسمح بالإشعارات':{en:'Allow notifications',de:'Benachrichtigungen erlauben'},
+    'تذكير المراجعة':{en:'Review reminder',de:'Wiederholung erinnern'},
+    'سؤال اليوم':{en:'Question of the day',de:'Frage des Tages'},
+    'تذكير الوردية':{en:'Shift reminder',de:'Schichterinnerung'},
+    'شغّل الكل':{en:'Turn all on',de:'Alle einschalten'},
+    'اقفل الكل':{en:'Turn all off',de:'Alle ausschalten'},
+    'تشغيل':{en:'Turn on',de:'Einschalten'},
+    'إيقاف':{en:'Turn off',de:'Ausschalten'},
+    'مفعّل':{en:'On',de:'An'},
+    'مقفول':{en:'Off',de:'Aus'},
+    'الإشعارات مرفوضة من إعدادات الموبايل — لازم تسمح بيها الأول.':{en:'Notifications are blocked in the phone settings — allow them first.',de:'Benachrichtigungen sind in den Handy-Einstellungen blockiert — erst erlauben.'},
+    'لسه مطلبتش إذن الإشعارات — دوس «اسمح بالإشعارات».':{en:'Permission not asked yet — tap "Allow notifications".',de:'Noch keine Erlaubnis — tippe auf "Benachrichtigungen erlauben".'},
+    'التذكيرات بتوصل على الموبايل حتى لو البرنامج مقفول.':{en:'Reminders arrive even when the app is closed.',de:'Erinnerungen kommen auch, wenn die App geschlossen ist.'}
+  };
+  var add5 = {
+    'النهارده':{en:'Today',de:'Heute'},
+    'المراجعة':{en:'Review',de:'Wiederholung'},
+    'إحصائياتى':{en:'My stats',de:'Meine Statistik'},
+    'القاموس الطبى':{en:'Medical dictionary',de:'Medizinisches Wörterbuch'},
+    'جمل جاهزة':{en:'Ready phrases',de:'Fertige Sätze'},
+    'حوارات الوردية':{en:'Shift dialogues',de:'Schichtdialoge'},
+    'اكتب بالألمانى':{en:'Write in German',de:'Auf Deutsch schreiben'},
+    'وردياتى':{en:'My shifts',de:'Meine Schichten'},
+    'شهاداتى':{en:'My certificates',de:'Meine Zertifikate'},
+    'بحث':{en:'Search',de:'Suche'},
+    'التعلّم':{en:'Learning',de:'Lernen'},
+    'المحتوى':{en:'Content',de:'Inhalt'},
+    'حاجاتى':{en:'Mine',de:'Meins'},
+    'كلمة النهارده':{en:"Today's word",de:'Wort von heute'},
+    'يوم ورا بعض':{en:'days in a row',de:'Tage in Folge'},
+    'لسه النهارده':{en:'not yet today',de:'heute noch nicht'},
+    'النهارده اتحسب ✓':{en:'counted today ✓',de:'heute gezählt ✓'},
+    'حساب محلى':{en:'local account',de:'lokales Konto'},
+    'غير متزامن':{en:'not synced',de:'nicht synchronisiert'},
+    'جارى المزامنة…':{en:'syncing…',de:'wird synchronisiert…'},
+    'متزامن':{en:'synced',de:'synchronisiert'},
+    'امتحان':{en:'Exam',de:'Prüfung'},
+    'مستوى':{en:'Level',de:'Niveau'},
+    'حاجات صغيرة كل يوم':{en:'Small things every day',de:'Kleine Dinge jeden Tag'},
+    'الدروس والمستويات':{en:'Lessons and levels',de:'Lektionen und Niveaus'},
+    'حاجاتى':{en:'Mine',de:'Meins'},
+    'السفر لألمانيا':{en:'Travel to Germany',de:'Reise nach Deutschland'},
+    'من غير اسم لسه':{en:'No name yet',de:'Noch kein Name'}
+  };
+  for(var k5 in add5){ I18N[k5] = add5[k5]; }
+  for(var k4 in add4){ I18N[k4] = add4[k4]; }
   for(var k3 in add3){ I18N[k3] = add3[k3]; }
   for(var k2 in add2){ I18N[k2] = add2[k2]; }
   for(var k in add){ I18N[k] = add[k]; }

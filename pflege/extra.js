@@ -1,4 +1,4 @@
-/* ألمانى للممرضين — الجزء الأونلاين والإضافات: Streak، سؤال اليوم، الكروت، البحث، المزامنة */
+/* PFLEGE — الجزء الأونلاين والإضافات: Streak، سؤال اليوم، الكروت، البحث، المزامنة */
 'use strict';
 
 /* ---------- إعدادات فايربيز — بتتقرا من config.js بس ---------- */
@@ -381,7 +381,7 @@ function extraAct(act, node){
   if(act === 'signout'){ signOut(); return true; }
   if(act === 'notif'){ askNotifications(); return true; }
   if(act === 'notiftest'){
-    try{ if(window.Android && window.Android.showNotification) window.Android.showNotification('ألمانى للممرضين', 'سؤال النهارده مستنيك — دقيقة واحدة وخلاص.'); toast('بعتنالك إشعار'); }
+    try{ if(window.Android && window.Android.showNotification) window.Android.showNotification('PFLEGE', 'سؤال النهارده مستنيك — دقيقة واحدة وخلاص.'); toast('بعتنالك إشعار'); }
     catch(e){ toast('الإشعارات مش متاحة'); }
     return true;
   }

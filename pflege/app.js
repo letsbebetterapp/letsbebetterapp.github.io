@@ -1,4 +1,4 @@
-/* ألمانى للممرضين — التطبيق */
+/* PFLEGE — التطبيق */
 'use strict';
 
 var S = null;            /* الحالة */
@@ -31,7 +31,8 @@ function load(){
     rate:null, contentVersion:null, tts:true, notify:true, sounds:true, lang:'ar', theme:'navy',
     email:'', cloud:null, gts:{}, streak:{last:null,cur:0,best:0}, flash:{}, daily:{}, notifState:null,
     time:{}, ans:{r:0,w:0}, plan:null, place:null, exams:{}, srs:{}, dlg:{}, shifts:{},
-    packStore:null, packMeta:null, packBadge:0, updateAvail:null
+    packStore:null, packMeta:null, packBadge:0, updateAvail:null,
+    reminders:{review:{on:false,hour:20,minute:0}, daily:{on:false,hour:8,minute:0}, shift:{on:false,hour:21,minute:0}}
   };
   if(raw){ try{ var o = JSON.parse(raw); for(var k in def){ if(o[k]===undefined) o[k]=def[k]; } return o; }catch(e){} }
   return def;
@@ -156,13 +157,64 @@ function nav(active){
   return h+'</div>';
 }
 function shell(body, active, noNav){
-  return '<div class="scroll">'+body+'</div>'+(noNav?'':nav(active));
+  return '<div class="scroll">'+body+'</div>'+(noNav?'':nav(active))+drawerHtml();
 }
 function header(title, sub, backTo){
   return '<div class="hdr">'+
     (backTo?'<div class="back tap" data-go="'+backTo+'">›</div>':'')+
     '<div class="t"><h1>'+esc(title)+'</h1>'+(sub?'<div class="sub">'+esc(sub)+'</div>':'')+'</div>'+
+    (backTo?'':'<div class="menu-btn tap" data-act="drawer"><i></i><i></i><i></i></div>')+
   '</div>';
+}
+
+/* ---------- القائمة الجانبية ---------- */
+var DRAWER_IC = {
+  book:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5.5A2 2 0 0 1 6 4h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 18.5h15"/></svg>',
+  check:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>',
+  cal:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+  chart:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>',
+  ear:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 10v4h3l4 3V7L8 10z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/></svg>',
+  pen:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h4L20 8l-4-4L4 16z"/></svg>',
+  grid:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+  gear:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>',
+  star:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 4 2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9L9.5 9z"/></svg>'
+};
+function drawerHtml(){
+  var lv = currentLevel();
+  var nm = (S.name || '').replace(/^\s+|\s+$/g, '');
+  var h = '<div class="drw-ov" id="drwOv" data-act="drawerclose"></div>'+
+    '<div class="drw" id="drw">'+
+    '<div class="drw-head"><div class="drw-av">'+(nm ? esc(nm.charAt(0)) : '؟')+'</div>'+
+      '<div class="grow"><div class="drw-name">'+esc(nm || t('من غير اسم لسه'))+'</div>'+
+      '<div class="drw-sub">'+t('مستوى')+' '+esc(lv)+' · '+esc(t(syncLabel()))+'</div></div></div>'+
+    '<div class="drw-item tap" data-go="#/settings" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.gear+'</span> '+t('الإعدادات')+'</div>'+
+    '<div class="drw-item tap" data-go="#/me" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.star+'</span> '+t('بياناتى')+'</div>';
+
+  h += '<div class="drw-grp">'+t('التعلّم')+'</div>'+
+    '<div class="drw-item tap" data-go="#/home" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.grid+'</span> '+t('الرئيسية')+'</div>'+
+    '<div class="drw-item tap" data-go="#/levels" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.book+'</span> '+t('الدروس والمستويات')+'</div>'+
+    '<div class="drw-item tap" data-go="#/today" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.star+'</span> '+t('النهارده')+'</div>'+
+    '<div class="drw-item tap" data-go="#/plan" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.cal+'</span> '+t('الخطة اليومية')+'</div>'+
+    '<div class="drw-item tap" data-go="#/review" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.check+'</span> '+t('المراجعة')+'<span class="badge">'+srsDue().length+'</span></div>'+
+    '<div class="drw-item tap" data-go="#/placement" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('تحديد المستوى')+'</div>'+
+    '<div class="drw-item tap" data-act="examstart" data-lv="'+esc(lv)+'" data-close="1"><span class="drw-ic">'+DRAWER_IC.pen+'</span> '+t('امتحان')+' '+esc(lv)+'</div>'+
+    '<div class="drw-item tap" data-go="#/stats" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('إحصائياتى')+'</div>';
+
+  h += '<div class="drw-grp">'+t('المحتوى')+'</div>'+
+    '<div class="drw-item tap" data-go="#/dict" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.book+'</span> '+t('القاموس الطبى')+'<span class="badge">'+dictAll().length+'</span></div>'+
+    '<div class="drw-item tap" data-go="#/phrases" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.pen+'</span> '+t('جمل جاهزة')+'</div>'+
+    '<div class="drw-item tap" data-go="#/dialogues" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.ear+'</span> '+t('حوارات الوردية')+'</div>'+
+    '<div class="drw-item tap" data-go="#/writing" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.pen+'</span> '+t('اكتب بالألمانى')+'</div>'+
+    '<div class="drw-item tap" data-go="#/situations" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.grid+'</span> '+t('مواقف الشغل')+'</div>';
+
+  h += '<div class="drw-grp">'+t('حاجاتى')+'</div>'+
+    '<div class="drw-item tap" data-go="#/shifts" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.cal+'</span> '+t('وردياتى')+'</div>'+
+    '<div class="drw-item tap" data-go="#/cert" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.star+'</span> '+t('شهاداتى')+'</div>'+
+    '<div class="drw-item tap" data-go="#/travel" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.cal+'</span> '+t('السفر لألمانيا')+'</div>'+
+    '<div class="drw-item tap" data-go="#/money" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('الفلوس')+'</div>'+
+    '<div class="drw-item tap" data-go="#/messages" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.ear+'</span> '+t('الرسائل')+'</div>'+
+    '<div class="drw-item tap" data-go="#/search" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.grid+'</span> '+t('بحث')+'</div>';
+  return h+'</div>';
 }
 
 /* ---------- 0. التسجيل — أول مرة بس ---------- */
@@ -171,8 +223,8 @@ function viewLogin(){
   var isIn = (mode === 'signin');
   return '<div class="scroll" style="display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column">'+
     '<div style="margin-top:18px">'+
-      '<div class="logo">DE</div>'+
-      '<div class="center" style="margin-top:12px"><div style="font-size:21px;font-weight:700;color:#FBF5E6">ألمانى للممرضين</div>'+
+      '<div class="logo">PF</div>'+
+      '<div class="center" style="margin-top:12px"><div style="font-size:21px;font-weight:700;color:#FBF5E6" style="letter-spacing:3px">PFLEGE</div>'+
       '<div style="font-size:10.5px;letter-spacing:2px;color:#C9AE73;margin-top:6px">DEUTSCH FÜR PFLEGE</div></div>'+
     '</div>'+
     '<div class="card" style="margin-top:18px">'+
@@ -203,9 +255,9 @@ function viewLogin(){
 function viewWelcome(){
   return '<div class="welcome">'+
     '<div class="wtop">'+
-      '<div class="wlogo">DE</div>'+
+      '<div class="wlogo">PF</div>'+
       '<div class="wline"></div>'+
-      '<div class="wname">ألمانى للممرضين</div>'+
+      '<div class="wname" style="letter-spacing:4px">PFLEGE</div>'+
       '<div class="wsub">DEUTSCH FÜR PFLEGE</div>'+
       '<div class="wtag">من التمريض فى مصر<br>لشغل فى ألمانيا</div>'+
       '<div class="wchips"><span>A1</span><span>A2</span><span>B1</span><span>B2</span></div>'+
@@ -221,59 +273,68 @@ function viewWelcome(){
 /* ---------- 2. الرئيسية ---------- */
 function viewHome(){
   var lv = currentLevel();
-  var d = levelData(lv);
   var nl = nextLesson(lv);
-  var pct = Math.round(totalDone()*100/Math.max(1,totalLessons()));
-  var m = window.DATA.meta.money;
+  var st = S.streak || {cur:0, best:0};
   var nm = (S.name || '').replace(/^\s+|\s+$/g, '');
-  var h = header(nm ? ('أهلاً '+nm.split(' ')[0]) : 'أهلاً بيك', 'ألمانى للممرضين · مستوى '+lv);
+  var h = header(nm ? ('أهلاً '+nm.split(' ')[0]) : 'أهلاً بيك', 'PFLEGE · '+t('مستوى')+' '+lv);
   h += '<div style="margin:-2px 0 4px">'+syncChipHtml()+'</div>';
+
+  /* الدرس الجاى — الإجراء الأساسى */
   h += '<div class="card gold">'+
     '<div class="label">الدرس الجاى</div>'+
     '<div style="font-size:15px;font-weight:700;color:#FBF5E6;margin-top:4px">'+esc(lv)+' · الدرس '+nl.n+' — '+esc(nl.t_ar)+'</div>'+
     '<div class="de" style="font-size:13px;color:#C3CEDF;margin-top:6px">'+esc(nl.s_de)+'</div>'+
-    '<div style="margin-top:10px"><div class="btn tap" data-go="#/lesson/'+lv+'/'+nl.n+'">كمّل الدرس</div></div>'+
+    '<div style="margin-top:12px"><div class="btn tap" data-go="#/lesson/'+lv+'/'+nl.n+'">كمّل الدرس</div></div>'+
   '</div>';
-  h += '<div class="sec"><h2>الطريق</h2><span>'+totalDone()+' من '+totalLessons()+'</span></div>'+
-    '<div class="card"><div class="bar"><i style="width:'+pct+'%"></i></div>'+
-    '<div style="display:-webkit-flex;display:flex;margin-top:10px">'+
-      '<div class="grow"><div class="small">المستوى الحالى</div><div style="font-size:13px;color:#F3DA95">'+lv+'</div></div>'+
-      '<div class="grow"><div class="small">مواقف الشغل</div><div style="font-size:13px;color:#F3DA95">'+window.DATA.sit.situations.length+'</div></div>'+
-      '<div class="grow"><div class="small">أوراق السفر</div><div style="font-size:13px;color:#F3DA95">'+window.DATA.meta.travel.docs.length+'</div></div>'+
-    '</div></div>';
-  /* خطة النهارده */
+
+  /* خطة النهارده — سطر واحد */
   var pi = planInfo();
-  h += '<div class="sec"><h2>خطة النهارده</h2><span>'+(pi?('فاضل '+pi.days+' يوم'):'حدد هدفك')+'</span></div>';
   if(pi){
-    h += '<div class="card"><div style="font-size:13px;color:#F4EDDD">النهارده: '+pi.perDay+' درس من '+esc(pi.lv)+'</div>'+
-      '<div class="small" style="margin-top:6px">هدفك تخلّص قبل '+arDate(pi.target)+' · فاضل '+pi.left+' درس</div>';
-    for(var ti=0; ti<pi.todays.length; ti++){
-      var TL = pi.todays[ti];
-      h += '<div class="row tap" data-go="#/lesson/'+esc(pi.lv)+'/'+TL.n+'" style="margin-top:8px">'+
-        '<div class="tick">'+(ti+1)+'</div>'+
-        '<div class="grow"><div style="font-size:12px;color:#F4EDDD">'+esc(TL.t_ar)+'</div>'+
-        '<div class="small de">'+esc(TL.t_de)+'</div></div></div>';
-    }
-    h += '<div style="margin-top:10px"><div class="btn ghost tap" data-go="#/plan">افتح الخطة</div></div></div>';
-  } else {
-    h += '<div class="card tap" data-go="#/plan"><div style="font-size:13px;color:#F4EDDD">اختار تخلّص '+esc(lv)+' إمتى</div>'+
-      '<div class="small" style="margin-top:4px">والبرنامج هيقسم الدروس عليك يوم بيوم</div></div>';
+    h += '<div class="card tap" data-go="#/plan" style="margin-top:10px">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+        '<div class="grow"><div class="v" style="font-size:13px;color:#F4EDDD">النهارده: '+pi.perDay+' درس</div>'+
+        '<div class="small" style="margin-top:3px">فاضل '+pi.left+' درس على '+pi.studyDays+' يوم</div></div>'+
+        '<div style="color:#C9AE73">›</div></div></div>';
   }
 
-  /* السلسلة */
-  var st = S.streak || {cur:0, best:0};
-  h += '<div class="sec"><h2>سلسلة الأيام</h2><span>أحسن سلسلة: '+st.best+'</span></div>'+
-    '<div class="card"><div style="display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline">'+
-      '<div class="big">'+st.cur+'</div><div style="color:#C9AE73;font-size:12px;margin-right:6px">يوم ورا بعض</div>'+
-      '<div class="grow"></div><div class="small">'+(st.last===dayKey()?'النهارده اتحسب ✓':'لسه النهارده')+'</div></div>'+
-      '<div class="small" style="margin-top:6px">كل يوم تخلّص فيه درس أو تجاوب سؤال بيتحسب</div></div>';
+  /* كلمة النهارده — سطر واحد */
+  var wd = wordOfDay();
+  if(wd){
+    h += '<div class="card tap" data-go="#/today" style="margin-top:10px">'+
+      '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+        '<div class="grow"><div class="small">'+t('كلمة النهارده')+'</div>'+
+        '<div class="de" style="font-size:14px;font-weight:700;color:#FBF5E6;margin-top:3px">'+esc(wd.de)+'</div>'+
+        '<div style="font-size:12px;color:#C3CEDF;margin-top:2px">'+esc(wd.ar)+'</div></div>'+
+        '<div style="color:#C9AE73">›</div></div></div>';
+  }
 
-  /* سؤال النهارده */
+  /* السلسلة — سطر واحد */
+  h += '<div class="card" style="margin-top:10px"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:baseline">'+
+    '<div style="font-size:22px;font-weight:700;color:#F3DA95">'+st.cur+'</div>'+
+    '<div style="font-size:12px;color:#C9AE73;margin-right:7px">'+t('يوم ورا بعض')+'</div>'+
+    '<div class="grow"></div>'+
+    '<div class="small">'+(st.last===dayKey()?t('النهارده اتحسب ✓'):t('لسه النهارده'))+'</div></div></div>';
+
+  return shell(h, 'home');
+}
+
+/* ---------- النهارده: كلمة اليوم + سؤال اليوم + موقف ---------- */
+function viewToday(){
+  var h = header('النهارده', 'حاجات صغيرة كل يوم', '#/home');
+  var wd = wordOfDay();
+  if(wd){
+    h += '<div class="sec"><h2>كلمة النهارده</h2><span>بتتغير كل يوم</span></div>'+
+      '<div class="card"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+        '<div class="grow"><div class="de" style="font-size:15px;font-weight:700;color:#FBF5E6">'+esc(wd.de)+'</div>'+
+        '<div style="font-size:12.5px;color:#C3CEDF;margin-top:4px">'+esc(wd.ar)+'</div>'+
+        '<div class="small" style="margin-top:3px">'+esc(wd.pr||'')+'</div></div>'+
+        '<div class="tap" data-act="say" data-t="'+esc(wd.de)+'" style="color:#C9AE73;padding:8px">'+I.sound+'</div>'+
+      '</div></div>';
+  }
   var dq = todayQuestion(), ds = dailyState();
   if(dq){
     h += '<div class="sec"><h2>سؤال النهارده</h2><span>سؤال واحد كل يوم</span></div>'+
-      '<div class="card'+(ds?'':' gold')+'">'+
-      '<div class="small">'+esc(dq.lv)+' · الدرس '+esc(String(dq.n))+'</div>'+
+      '<div class="card'+(ds?'':' gold')+'"><div class="small">'+esc(dq.lv)+' · الدرس '+esc(String(dq.n))+'</div>'+
       '<div style="font-size:13px;color:#FBF5E6;margin-top:6px;line-height:1.8">'+esc(dq.q.q)+'</div>';
     if(!ds){
       for(var di=0; di<dq.q.o.length; di++){
@@ -286,50 +347,13 @@ function viewHome(){
     }
     h += '</div>';
   }
-
-  /* كلمة النهارده */
-  var wd = wordOfDay();
-  if(wd){
-    h += '<div class="sec"><h2>كلمة النهارده</h2><span>بتتغير كل يوم</span></div>'+
-      '<div class="card"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
-        '<div class="grow"><div class="de" style="font-size:15px;font-weight:700;color:#FBF5E6">'+esc(wd.de)+'</div>'+
-        '<div style="font-size:12.5px;color:#C3CEDF;margin-top:4px">'+esc(wd.ar)+'</div>'+
-        '<div class="small" style="margin-top:3px">'+esc(wd.pr||'')+'</div></div>'+
-        '<div class="tap" data-act="say" data-t="'+esc(wd.de)+'" style="color:#C9AE73;padding:8px">'+I.sound+'</div>'+
-      '</div><div class="small" style="margin-top:6px">من '+esc(wd.lv)+' · الدرس '+esc(String(wd.n))+'</div></div>';
-  }
-
-  /* اختصارات */
-  h += '<div style="display:-webkit-flex;display:flex;gap:10px;margin-top:12px">'+
-    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/review">مراجعة الغلط ('+flashCount()+')</div>'+
-    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/search">بحث</div>'+
-  '</div>'+
-  '<div style="display:-webkit-flex;display:flex;gap:10px;margin-top:10px">'+
-    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/stats">إحصائياتى</div>'+
-    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-act="examstart" data-lv="'+esc(lv)+'">امتحان '+esc(lv)+'</div>'+
-  '</div>'+
-  '<div style="display:-webkit-flex;display:flex;gap:10px;margin-top:10px">'+
-    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/dialogues">حوارات الوردية</div>'+
-    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/phrases">جمل جاهزة</div>'+
-  '</div>'+
-  '<div style="display:-webkit-flex;display:flex;gap:10px;margin-top:10px">'+
-    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/writing">اكتب بالألمانى</div>'+
-    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/shifts">وردياتى</div>'+
-  '</div>';
-
-  h += '<div class="sec"><h2>موقف النهارده</h2><span>من مواقف الشغل</span></div>';
-  var s = window.DATA.sit.situations[(new Date().getDate()-1) % window.DATA.sit.situations.length];
-  h += '<div class="card tap" data-go="#/situation/'+s.n+'">'+
-    '<div style="font-size:13px;color:#F4EDDD;font-weight:700">'+esc(s.t_ar)+'</div>'+
-    '<div class="de" style="font-size:12px;color:#C3CEDF;margin-top:5px">'+esc(s.s_de)+'</div>'+
+  var s2 = window.DATA.sit.situations[(new Date().getDate()-1) % window.DATA.sit.situations.length];
+  h += '<div class="sec"><h2>موقف النهارده</h2><span>من مواقف الشغل</span></div>'+
+    '<div class="card tap" data-go="#/situation/'+s2.n+'">'+
+    '<div style="font-size:13px;color:#F4EDDD;font-weight:700">'+esc(s2.t_ar)+'</div>'+
+    '<div class="de" style="font-size:12px;color:#C3CEDF;margin-top:5px">'+esc(s2.s_de)+'</div>'+
     '<div class="small" style="margin-top:5px">اضغط تجاوب وتشوف الصح</div></div>';
-  h += '<div class="sec"><h2>الفلوس</h2><span>تقديرى</span></div>'+
-    '<div class="card"><div style="display:-webkit-flex;display:flex;-webkit-align-items:baseline;align-items:baseline">'+
-      '<div style="font-size:19px;font-weight:700;color:#F3DA95">'+egp(m.total_egp)+' ج.م</div>'+
-      '<div style="font-size:11px;color:#8FA0BC;margin-right:8px">≈ '+egp(m.total_eur)+' يورو</div></div>'+
-      '<div class="small" style="margin-top:6px">الحساب المقفول لوحده '+egp(m.items[0].egp)+' ج.م</div>'+
-      '<div style="margin-top:8px"><div class="btn ghost tap" data-go="#/money">افتح الفلوس</div></div></div>';
-  return shell(h, 'home');
+  return shell(h,'home');
 }
 
 /* ---------- 3. المستويات ---------- */

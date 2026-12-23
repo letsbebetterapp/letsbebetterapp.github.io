@@ -1,4 +1,4 @@
-/* ألمانى للممرضين — الإضافات: تحديد المستوى، الخطة اليومية، امتحان المستوى، كلمة اليوم، الإحصائيات */
+/* PFLEGE — الإضافات: تحديد المستوى، الخطة اليومية، امتحان المستوى، كلمة اليوم، الإحصائيات */
 'use strict';
 
 /* ============ أدوات ============ */
@@ -342,7 +342,7 @@ function drawExamCard(){
     x.strokeStyle='rgba(212,175,55,.55)'; x.lineWidth=6;
     x.strokeRect(46,46,W-92,H-92);
     x.fillStyle='#E8B24A'; x.font='bold 46px sans-serif'; x.textAlign='center';
-    x.fillText('ألمانى للممرضين', W/2, 190);
+    x.fillText('PFLEGE', W/2, 190);
     x.fillStyle='#C9AE73'; x.font='26px sans-serif';
     x.fillText('DEUTSCH FÜR PFLEGE', W/2, 240);
     x.fillStyle='#FBF5E6'; x.font='bold 150px sans-serif';

@@ -371,6 +371,36 @@ function viewSettings(){
         '<div class="k">بيوصل على طول لو الإشعارات مفعّلة</div></div><div class="small">›</div></div>'+
     '</div>';
 
+  var nstate = (S.notifState && S.notifState.state) || 'unknown';
+  var ngranted = notifGranted();
+  h += '<div class="sec"><h2>التذكيرات</h2><span>'+(ngranted?'الإشعارات مفعّلة':'الإشعارات مقفولة')+'</span></div>'+
+    '<div class="card">'+
+      '<div class="small" style="line-height:1.9;color:'+(ngranted?'#8FE3C0':'#F0B4B4')+'">'+
+        (ngranted ? 'التذكيرات بتوصل على الموبايل حتى لو البرنامج مقفول.'
+                  : (nstate === 'denied' ? 'الإشعارات مرفوضة من إعدادات الموبايل — لازم تسمح بيها الأول.'
+                                          : 'لسه مطلبتش إذن الإشعارات — دوس «اسمح بالإشعارات».'))+'</div>'+
+      (ngranted?'':'<div style="margin-top:10px"><div class="btn ghost tap" data-act="notif" style="height:38px;font-size:12px">اسمح بالإشعارات</div></div>')+
+    '</div>';
+  var REM = [['review','تذكير المراجعة','فاضلك كام كلمة تراجعها'],
+             ['daily','سؤال اليوم','سؤال واحد كل يوم'],
+             ['shift','تذكير الوردية','قبل ورديتك بيوم']];
+  h += '<div class="card" style="padding:4px 15px;margin-top:10px">';
+  for(var ri=0; ri<REM.length; ri++){
+    var rid = REM[ri][0], st = reminderStateText(rid), rv = reminderDef()[rid];
+    h += '<div class="row"><div class="grow"><div class="v">'+esc(REM[ri][1])+'</div>'+
+      '<div class="k" style="color:'+(st.on?'#8FE3C0':'#8FA0BC')+'">'+esc(st.text)+'</div>'+
+      '<div class="small" style="margin-top:2px">'+esc(REM[ri][2])+'</div></div>'+
+      '<div style="text-align:left">'+
+        '<input class="inp" type="time" data-rem="'+rid+'" value="'+hhmm(rv.hour)+':'+hhmm(rv.minute)+'" style="height:32px;width:104px;font-size:12px;padding:0 8px">'+
+        '<div class="tap" data-act="remtoggle" data-id="'+rid+'" style="margin-top:6px;font-size:11px;color:'+(st.on?'#F3DA95':'#8FA0BC')+'">'+(st.on?'إيقاف':'تشغيل')+'</div>'+
+      '</div></div>';
+  }
+  h += '</div>';
+  h += '<div style="display:-webkit-flex;display:flex;gap:10px;margin-top:10px">'+
+    '<div class="btn ghost tap" style="height:38px;font-size:12px" data-act="remall">شغّل الكل</div>'+
+    '<div class="btn ghost tap" style="height:38px;font-size:12px" data-act="remnone">اقفل الكل</div>'+
+  '</div>';
+
   h += '<div class="sec"><h2>الصوت</h2><span>زي ما تحب</span></div>'+
     '<div class="card" style="padding:4px 15px">'+
       '<div class="row tap" data-act="sounds"><div class="grow"><div class="v">الأصوات</div><div class="k">دوسة، اهتزاز، صح وغلط، وتشجيع</div></div><div class="small">'+(S.sounds?'مفتوحة':'مقفولة')+'</div></div>'+
@@ -409,6 +439,7 @@ function render(){
   if(route.name==='login') v=viewLogin();
   else if(route.name==='welcome') v=viewWelcome();
   else if(route.name==='home') v=viewHome();
+  else if(route.name==='today') v=viewToday();
   else if(route.name==='levels') v=viewLevels();
   else if(route.name==='level') v=viewLevel(route.a);
   else if(route.name==='lesson') v=viewLesson(route.a, route.b);
@@ -501,6 +532,18 @@ function onClick(e){
   var act=node.getAttribute('data-act');
   if(act!=='ans' && act!=='sans' && act!=='say'){ sfx('tap'); buzz('light'); }
   if(window.extraAct && extraAct(act, node)) return;
+  if(act==='drawer'){
+    var dr = document.getElementById('drw'), ov = document.getElementById('drwOv');
+    if(dr){ dr.classList.toggle('on'); }
+    if(ov){ ov.classList.toggle('on'); }
+    return;
+  }
+  if(act==='drawerclose'){
+    var dr2 = document.getElementById('drw'), ov2 = document.getElementById('drwOv');
+    if(dr2) dr2.classList.remove('on');
+    if(ov2) ov2.classList.remove('on');
+    return;
+  }
   if(act==='authmode'){ window.__authMode = node.getAttribute('data-m') || 'signup'; render(); return; }
   if(act==='showpass'){
     var pw = $('inPass');
@@ -807,6 +850,15 @@ function init(){
   window.addEventListener('hashchange', function(){ route=parseHash(); lessonTab=(route.name==='lesson')?lessonTab:0; render(); });
   document.addEventListener('click', onClick, false);
   render();
+  /* حالة الإشعارات الحقيقية من الموبايل + إعادة جدولة التذكيرات */
+  try{
+    if(window.Android && window.Android.notificationsState){
+      var ns = String(window.Android.notificationsState());
+      if(ns) S.notifState = {state: ns};
+      save();
+    }
+  }catch(e){}
+  try{ if(typeof syncReminders === 'function') syncReminders(); }catch(e){}
   if(S.logged){ refreshRate(false); syncContent(false); try{ fetchPack(false); }catch(e){} }
 }
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }

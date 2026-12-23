@@ -1,4 +1,4 @@
-/* ألمانى للممرضين — التكرار المتباعد، الحوارات، القاموس، الورديات، الشهادة، تمرين الكتابة */
+/* PFLEGE — التكرار المتباعد، الحوارات، القاموس، الورديات، الشهادة، تمرين الكتابة */
 'use strict';
 
 /* ================= حزم المحتوى: دمج تراكمى لا يمسح قديم ================= */
@@ -436,7 +436,7 @@ function viewCertView(lv){
   var nm = (S.name||'').replace(/^\s+|\s+$/g,'') || 'اسمك هنا';
   var h = header('شهادة '+lv, 'معاينة قبل ما تبعتها', '#/cert');
   h += '<div class="card gold" style="padding:22px 16px;text-align:center;background:linear-gradient(160deg,#0d2145,#050b16);border:2px solid rgba(212,175,55,.55)">'+
-    '<div style="font-size:17px;font-weight:700;color:#E8B24A">ألمانى للممرضين</div>'+
+    '<div style="font-size:17px;font-weight:700;color:#E8B24A;letter-spacing:3px">PFLEGE</div>'+
     '<div style="font-size:9px;letter-spacing:2px;color:#C9AE73;margin-top:5px">DEUTSCH FÜR PFLEGE</div>'+
     '<div style="font-size:12px;color:#FBF5E6;margin-top:18px">شهادة إتمام مستوى</div>'+
     '<div style="font-size:44px;font-weight:700;color:#E8B24A;line-height:1.1;margin-top:4px">'+esc(lv)+'</div>'+
@@ -631,7 +631,7 @@ function viewWriting(){
 
 /* ================= مشاركة لينك نسخة الويب ================= */
 var WEB_URL = 'https://letsbebetterapp.github.io/pflege/';
-var WEB_SHARE_MSG = 'ألمانى للممرضين — جرّبه من أى موبايل من غير تحميل:\n';
+var WEB_SHARE_MSG = 'PFLEGE — جرّبه من أى موبايل من غير تحميل:\n';
 
 function copyWebLink(){
   try{
@@ -659,11 +659,70 @@ function shareWeb(){
   }catch(e){}
   try{
     if(navigator.share){
-      navigator.share({title:'ألمانى للممرضين', text:WEB_SHARE_MSG, url:WEB_URL})['catch'](function(){ copyWebLink(); });
+      navigator.share({title:'PFLEGE', text:WEB_SHARE_MSG, url:WEB_URL})['catch'](function(){ copyWebLink(); });
       return true;
     }
   }catch(e){}
   return copyWebLink();
+}
+
+/* ================= التذكيرات المحلية ================= */
+function notifGranted(){
+  try{
+    if(S.notifState && typeof S.notifState.state === 'string' && S.notifState.state !== '')
+      return S.notifState.state === 'granted';
+  }catch(e){}
+  return false;
+}
+function reminderDef(){
+  if(!S.reminders){
+    S.reminders = {review:{on:false,hour:20,minute:0}, daily:{on:false,hour:8,minute:0}, shift:{on:false,hour:21,minute:0}};
+  }
+  var r = S.reminders;
+  if(!r.review) r.review = {on:false,hour:20,minute:0};
+  if(!r.daily) r.daily = {on:false,hour:8,minute:0};
+  if(!r.shift) r.shift = {on:false,hour:21,minute:0};
+  return r;
+}
+function hhmm(v){ return (v<10?'0':'')+v; }
+function timeLabel(h, m){
+  var h12 = h % 12; if(h12 === 0) h12 = 12;
+  return h12 + ':' + hhmm(m) + ' ' + (h < 12 ? 'ص' : 'م');
+}
+function reminderPayload(){
+  var r = reminderDef(), out = [];
+  var due = 0;
+  try{ due = srsDue().length; }catch(e){}
+  out.push({id:'review', on:!!r.review.on, hour:r.review.hour|0, minute:r.review.minute|0,
+            title:'PFLEGE',
+            text: due > 0 ? ('فاضلك '+due+' كلمة تراجعها — ٥ دقايق وخلاص.') : 'افتح المراجعة، ٥ دقايق وخلاص.'});
+  out.push({id:'daily', on:!!r.daily.on, hour:r.daily.hour|0, minute:r.daily.minute|0,
+            title:'سؤال اليوم مستنيك', text:'دقيقة واحدة وجاوب سؤال النهارده.'});
+  out.push({id:'shift', on:!!r.shift.on, hour:r.shift.hour|0, minute:r.shift.minute|0,
+            title:'ورديتك بكرة', text:'خد ١٠ دقايق مذاكرة النهارده قبل الشفت.'});
+  return out;
+}
+function syncReminders(){
+  try{
+    save();
+    if(window.Android && window.Android.scheduleReminders){
+      window.Android.scheduleReminders(JSON.stringify(reminderPayload()));
+    }
+  }catch(e){}
+}
+function setReminderTime(id, val){
+  var r = reminderDef();
+  var m = String(val||'').match(/^(\d{1,2}):(\d{2})$/);
+  if(!m) return;
+  r[id].hour = parseInt(m[1],10) % 24;
+  r[id].minute = parseInt(m[2],10) % 60;
+  syncReminders();
+}
+function reminderStateText(id){
+  var r = reminderDef()[id];
+  if(!r || !r.on) return {on:false, text:'مقفول'};
+  if(!notifGranted()) return {on:false, text:'مقفول — إذن الإشعارات مرفوض'};
+  return {on:true, text:'مفعّل · كل يوم '+timeLabel(r.hour, r.minute)};
 }
 
 /* ================= إشعار التحديث: بيظهر بس لو فيه جديد حقيقى ================= */
@@ -726,6 +785,28 @@ function learnAct(act, node){
   if(act==='cert'){ certShare(node.getAttribute('data-lv')); return true; }
   if(act==='shareweb'){ shareWeb(); return true; }
   if(act==='packrefresh'){ fetchPack(true); return true; }
+  if(act==='remtoggle'){
+    var rid = node.getAttribute('data-id');
+    var rr = reminderDef();
+    if(rr[rid]){
+      rr[rid].on = !rr[rid].on;
+      if(rr[rid].on && !notifGranted()) askNotifications();
+      syncReminders();
+      render();
+    }
+    return true;
+  }
+  if(act==='remall'){
+    var rr2 = reminderDef();
+    rr2.review.on = true; rr2.daily.on = true; rr2.shift.on = true;
+    if(!notifGranted()) askNotifications();
+    syncReminders(); render(); return true;
+  }
+  if(act==='remnone'){
+    var rr3 = reminderDef();
+    rr3.review.on = false; rr3.daily.on = false; rr3.shift.on = false;
+    syncReminders(); render(); return true;
+  }
   if(act==='takeupdate'){
     var u = pendingUpdate();
     if(!u) { render(); return true; }
@@ -765,6 +846,10 @@ function learnAct(act, node){
 /* بحث القاموس وهو بيكتب */
 document.addEventListener('input', function(e){
   try{
+    if(e.target && e.target.getAttribute && e.target.getAttribute('data-rem')){
+      setReminderTime(e.target.getAttribute('data-rem'), e.target.value);
+      return;
+    }
     if(e.target && e.target.id === 'pq'){
       window.__phrQ = e.target.value;
       var pl = document.getElementById('phrList');
