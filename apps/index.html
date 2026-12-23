@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0A1428">
+<title>حمّل التطبيقات — أحمد عزت</title>
+<meta name="description" content="حمّل تطبيق PFLEGE لتعلّم الألمانى للممرضين، وتطبيق Let's Be Better للإنجليزى والألمانى.">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#0A1428;
+    background-image:
+      radial-gradient(120% 60% at 50% -10%, rgba(232,195,106,.16), rgba(232,195,106,0) 60%),
+      linear-gradient(180deg,#0B1730 0%,#0A1428 40%,#081020 100%);
+    background-repeat:no-repeat;
+    color:#EEF2F8;
+    font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.75;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:28px 18px 40px}
+
+  /* hero */
+  .hero{text-align:center;padding:10px 0 24px}
+  .eyebrow{
+    display:inline-block;font-size:12.5px;letter-spacing:.5px;color:#E8C36A;
+    border:1px solid rgba(232,195,106,.35);border-radius:999px;padding:5px 14px;
+    background:rgba(232,195,106,.07);margin-bottom:14px
+  }
+  h1{font-size:30px;line-height:1.35;margin:0 0 10px;font-weight:800;letter-spacing:-.2px}
+  .lead{font-size:15px;color:#A9B7CC;margin:0 auto;max-width:30em}
+
+  /* card */
+  .card{
+    background:linear-gradient(180deg,#111F39 0%,#0D1830 100%);
+    border:1px solid rgba(232,195,106,.18);
+    border-radius:22px;padding:20px 18px;margin:0 0 18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.28);
+  }
+  .apphead{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+  .icon{
+    width:58px;height:58px;flex:0 0 58px;border-radius:16px;overflow:hidden;
+    border:1px solid rgba(232,195,106,.35);background:#0B1730
+  }
+  .icon img{width:100%;height:100%;display:block;object-fit:cover}
+  .monogram{
+    width:58px;height:58px;flex:0 0 58px;border-radius:16px;display:flex;align-items:center;
+    justify-content:center;font-weight:800;font-size:17px;letter-spacing:.5px;color:#E8C36A;
+    border:1px solid rgba(232,195,106,.45);background:rgba(232,195,106,.08)
+  }
+  .apptitle{font-size:19px;font-weight:800;margin:0;line-height:1.3}
+  .appsub{font-size:13px;color:#A9B7CC;margin:2px 0 0}
+  .desc{font-size:14.5px;color:#D6DEEB;margin:0 0 14px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 4px}
+  .chip{
+    font-size:12px;color:#C7D2E3;border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.035);border-radius:999px;padding:4px 11px;white-space:nowrap
+  }
+
+  /* buttons */
+  .btn{
+    display:block;text-align:center;text-decoration:none;border-radius:15px;
+    padding:15px 16px;font-size:16.5px;font-weight:800;margin-top:18px;
+    border:1px solid rgba(0,0,0,.15)
+  }
+  .btn-gold{
+    background:linear-gradient(180deg,#F4D486 0%,#E2B75F 100%);color:#20180A;
+    box-shadow:0 8px 20px rgba(226,183,95,.22)
+  }
+  .btn-gold:active{transform:translateY(1px)}
+  .btn-ghost{
+    background:rgba(232,195,106,.07);color:#EFD79C;border:1px solid rgba(232,195,106,.5)
+  }
+  .btn-note{font-size:12.5px;color:#94A3BA;text-align:center;margin:8px 0 0}
+
+  /* screenshots */
+  .shots{
+    display:flex;gap:10px;overflow-x:auto;margin:18px -18px 0;padding:0 18px 8px;
+    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch
+  }
+  .shots::-webkit-scrollbar{height:6px}
+  .shots::-webkit-scrollbar-thumb{background:rgba(232,195,106,.3);border-radius:99px}
+  .shots img{
+    flex:0 0 auto;width:146px;height:auto;border-radius:14px;scroll-snap-align:start;
+    border:1px solid rgba(255,255,255,.1);display:block;background:#0B1730
+  }
+  .shots-hint{font-size:12px;color:#8090A8;margin:2px 0 0}
+
+  /* install note */
+  .note{
+    background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;padding:14px 16px;font-size:13.5px;color:#B9C6D8;margin:22px 0 0
+  }
+  .note b{color:#E8C36A;font-weight:700}
+
+  footer{
+    text-align:center;font-size:13.5px;color:#8C9BB2;margin-top:28px;padding-top:18px;
+    border-top:1px solid rgba(255,255,255,.08)
+  }
+
+  @media (min-width:700px){
+    .wrap{padding:44px 24px 56px}
+    h1{font-size:36px}
+    .card{padding:26px 24px}
+    .shots{
+      display:grid;grid-template-columns:repeat(5,1fr);overflow:visible;margin:20px 0 0;padding:0;gap:12px
+    }
+    .shots img{width:100%}
+    .shots-hint{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="eyebrow">تطبيقات</span>
+    <h1>حمّل التطبيقات</h1>
+    <p class="lead">تطبيقين اتعملوا مخصوص للتمريض واللغة — نزّلهم على الموبايل وابدأ.</p>
+  </div>
+
+  <!-- PFLEGE -->
+  <section class="card">
+    <div class="apphead">
+      <div class="icon"><img src="shots/icon.jpg" alt="أيقونة تطبيق PFLEGE"></div>
+      <div>
+        <p class="apptitle">PFLEGE</p>
+        <p class="appsub">ألمانى للممرضين</p>
+      </div>
+    </div>
+
+    <p class="desc">دروس ألمانى من A1 لحد B2، ومفردات المستشفى، وسماع ونطق، وكتابة تقرير المريض، وتدريب على مقابلة العمل، وكويز ٥ دقايق. كل ده شغال من غير نت.</p>
+
+    <div class="chips">
+      <span class="chip">A1 – B2</span>
+      <span class="chip">٦٠ مصطلح مستشفى</span>
+      <span class="chip">نطق وسماع</span>
+      <span class="chip">تقرير المريض</span>
+      <span class="chip">مقابلة عمل</span>
+      <span class="chip">كويز ٥ دقايق</span>
+      <span class="chip">من غير نت</span>
+    </div>
+
+    <a class="btn btn-gold" href="/apps/pflege-3.20.apk" download>حمّل PFLEGE — أندرويد</a>
+    <p class="btn-note">إصدار 3.20 · ملف APK</p>
+
+    <div class="shots">
+      <img src="shots/cover.jpg" alt="شاشة البداية في PFLEGE" loading="lazy">
+      <img src="shots/home.jpg" alt="الشاشة الرئيسية وفيها مستواك والدرس الجاي" loading="lazy">
+      <img src="shots/med.jpg" alt="مفردات المستشفى: ٦٠ مصطلح في ٥ أقسام" loading="lazy">
+      <img src="shots/say.jpg" alt="صفحة انطق وصحّح: اسمع وسجّل وقارن" loading="lazy">
+      <img src="shots/quiz.jpg" alt="نتيجة الكويز" loading="lazy">
+    </div>
+    <p class="shots-hint">اسحب لجوه تشوف باقى الشاشات ←</p>
+  </section>
+
+  <!-- Let's Be Better -->
+  <section class="card">
+    <div class="apphead">
+      <div class="monogram">LBB</div>
+      <div>
+        <p class="apptitle">Let's Be Better</p>
+        <p class="appsub">إنجليزى وألمانى — من A1 لـ C1</p>
+      </div>
+    </div>
+
+    <p class="desc">١٤٠ درس فيديو من A1 لحد C1، وبعد كل درس امتحان قصير تتأكد بيه إنك فهمت.</p>
+
+    <div class="chips">
+      <span class="chip">A1 – C1</span>
+      <span class="chip">١٤٠ درس فيديو</span>
+      <span class="chip">امتحان بعد كل درس</span>
+    </div>
+
+    <a class="btn btn-ghost" href="https://drive.usercontent.google.com/download?id=1HIUzH8YUidza9705SThLMBVq2LJToOfC&amp;export=download&amp;confirm=t">حمّل Let's Be Better — أندرويد</a>
+    <p class="btn-note">حجم كبير (حوالي ٢٨٨ ميجا) — نزّله على الواي فاي. الملف على Google Drive.</p>
+  </section>
+
+  <div class="note">
+    <b>بعد التنزيل:</b> افتح ملف الـ APK واضغط «تثبيت». لو الموبايل سألك، اسمح بالتثبيت من المتصفح.
+  </div>
+
+  <footer>المطور: أحمد عزت</footer>
+
+</div>
+</body>
+</html>
