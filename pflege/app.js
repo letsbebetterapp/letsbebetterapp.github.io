@@ -31,7 +31,7 @@ function load(){
     rate:null, contentVersion:null, tts:true, notify:true, sounds:true, lang:'ar', theme:'navy',
     email:'', cloud:null, gts:{}, streak:{last:null,cur:0,best:0}, flash:{}, daily:{}, notifState:null,
     time:{}, ans:{r:0,w:0}, plan:null, place:null, exams:{}, srs:{}, dlg:{}, shifts:{},
-    packStore:null, packMeta:null, packBadge:0
+    packStore:null, packMeta:null, packBadge:0, updateAvail:null
   };
   if(raw){ try{ var o = JSON.parse(raw); for(var k in def){ if(o[k]===undefined) o[k]=def[k]; } return o; }catch(e){} }
   return def;

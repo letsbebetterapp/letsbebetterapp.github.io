@@ -214,16 +214,20 @@ function viewMoney(){
 function viewMessages(){
   var ms = window.DATA.meta.messages;
   var h = header('الرسائل','تحديثات البرنامج ورسايل من عزت');
+  /* كارت التحديث بيظهر بس لما يكون فيه حاجة جديدة فعلاً */
+  var upd = (typeof pendingUpdate === 'function') ? pendingUpdate() : null;
+  if(upd){
+    h += '<div class="card gold"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
+      '<div class="chip">'+esc(upd.badge)+'</div><div class="grow"></div><div class="small">'+esc(upd.when)+'</div></div>'+
+      '<div style="font-size:14px;font-weight:700;color:#FBF5E6;margin-top:9px">'+esc(upd.title)+'</div>'+
+      '<div style="margin-top:9px;padding-top:9px;border-top:1px dashed rgba(212,175,55,.25)">';
+    for(var uj=0;uj<upd.lines.length;uj++){ h += '<div class="small" style="line-height:2">＋ '+esc(upd.lines[uj])+'</div>'; }
+    h += '</div><div style="margin-top:10px"><div class="btn tap" data-act="takeupdate">'+esc(upd.cta)+'</div></div></div>';
+  }
   for(var i=0;i<ms.length;i++){
     var m=ms[i];
     if(m.type==='update'){
-      h += '<div class="card gold"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
-        '<div class="chip">'+esc(m.badge)+'</div><div class="grow"></div><div class="small">'+esc(m.when)+'</div></div>'+
-        '<div style="font-size:14px;font-weight:700;color:#FBF5E6;margin-top:9px">'+esc(m.title)+'</div>'+
-        '<div class="small" style="margin-top:5px">الحجم '+esc(m.size)+' · نزّله على واى فاى</div>'+
-        '<div style="margin-top:9px;padding-top:9px;border-top:1px dashed rgba(212,175,55,.25)">';
-      for(var j=0;j<m.lines.length;j++){ h += '<div class="small" style="line-height:2">＋ '+esc(m.lines[j])+'</div>'; }
-      h += '</div><div style="margin-top:10px"><div class="btn tap" data-act="sync">'+esc(m.cta)+'</div></div></div>';
+      continue;   /* الرسالة الثابتة القديمة — مبنعرضهاش خلاص */
     } else if(m.type==='msg'){
       h += '<div class="sec"><h2>من '+esc(m.from)+'</h2><span>'+esc(m.when)+'</span></div>'+
         '<div class="card" style="display:-webkit-flex;display:flex;gap:0"><div style="width:34px;height:34px;border-radius:12px;background:-webkit-linear-gradient(150deg,#F3DA95,#CFA648);background:linear-gradient(150deg,#F3DA95,#CFA648);text-align:center;line-height:34px;color:#0A1526;font-weight:700;margin-left:10px">ع</div>'+
@@ -768,14 +772,16 @@ function syncContent(showMsg){
     try{
       var man=JSON.parse(txt);
       if(man && man.version && man.version!==window.DATA.meta.app.version){
+        S.updateAvail = {version: man.version, lines: man.lines || [], size: man.size || ''};
+        save();
         xhr(base+'content/all.json', function(e2, t2){
           if(e2){ if(showMsg) toast('التحميل فشل'); return; }
           try{
             var pack=JSON.parse(t2);
-            if(pack && pack.levels){ window.DATA.levels=pack.levels; if(pack.sit) window.DATA.sit=pack.sit; if(pack.meta) window.DATA.meta=pack.meta; S.contentVersion=man.version; save(); render(); toast('اتحدّث لنسخة '+man.version); }
+            if(pack && pack.levels){ window.DATA.levels=pack.levels; if(pack.sit) window.DATA.sit=pack.sit; if(pack.meta) window.DATA.meta=pack.meta; S.contentVersion=man.version; S.updateAvail=null; save(); render(); toast('اتحدّث لنسخة '+man.version); }
           }catch(e){ if(showMsg) toast('الملف مش سليم'); }
         });
-      } else { if(showMsg) toast('عندك آخر نسخة'); }
+      } else { S.updateAvail=null; save(); if(showMsg) toast('عندك آخر نسخة'); }
     }catch(e){ if(showMsg) toast('المانيفست مش سليم'); }
   });
 }

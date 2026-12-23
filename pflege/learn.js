@@ -84,6 +84,7 @@ function activeWriting(){
 
 function fetchPack(showMsg){
   var finish = function(res, fromNet){
+    if(showMsg && fromNet){ S.packBadge = 0; save(); }   /* المستخدم خد التحديث */
     if(showMsg){
       if(!fromNet) toast('مفيش نت — المحتوى المحفوظ شغال');
       else if(res && (res.added || res.updated)) toast('وصل '+(res.added+res.updated)+' عنصر جديد');
@@ -665,6 +666,26 @@ function shareWeb(){
   return copyWebLink();
 }
 
+/* ================= إشعار التحديث: بيظهر بس لو فيه جديد حقيقى ================= */
+function pendingUpdate(){
+  try{
+    if(S.packBadge > 0){
+      var c = packCounts();
+      return {kind:'pack', badge:'+'+S.packBadge, title:'حزمة محتوى جديدة', when:'لسه واصلة',
+              lines:['القاموس بقى '+c.dict+' مصطلح','الجمل '+c.phrases+' جملة','الحوارات '+c.dialogues+' حوار',
+                     'المحتوى القديم كله زى ما هو'],
+              cta:'نزّل المحتوى الجديد'};
+    }
+    var av = S.updateAvail;
+    var cur = (window.DATA.meta && window.DATA.meta.app) ? window.DATA.meta.app.version : '';
+    if(av && av.version && String(av.version) !== String(cur)){
+      return {kind:'app', badge:'تحديث '+av.version, title:'نسخة جديدة من البرنامج', when:'',
+              lines:av.lines || [], cta:'نزّل التحديث'};
+    }
+  }catch(e){}
+  return null;
+}
+
 /* ================= قلاب الأحداث ================= */
 function learnAct(act, node){
   if(act==='srsopen'){ srsOpen = node.getAttribute('data-k'); render(); return true; }
@@ -705,6 +726,13 @@ function learnAct(act, node){
   if(act==='cert'){ certShare(node.getAttribute('data-lv')); return true; }
   if(act==='shareweb'){ shareWeb(); return true; }
   if(act==='packrefresh'){ fetchPack(true); return true; }
+  if(act==='takeupdate'){
+    var u = pendingUpdate();
+    if(!u) { render(); return true; }
+    if(u.kind === 'pack') fetchPack(true);
+    else syncContent(true);
+    return true;
+  }
   if(act==='packclear'){ S.packStore=null; S.packMeta=null; S.packBadge=0; save(); seedIntoStore(); save(); toast('رجع للمحتوى المدمج'); render(); return true; }
   if(act==='copyweb'){ copyWebLink(); return true; }
   if(act==='wcheck'){
