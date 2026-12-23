@@ -294,6 +294,30 @@ function applyI18n(root){
     'اللينك اتنسخ — ابعته لأى حد':{en:'Link copied — send it to anyone',de:'Link kopiert — schick ihn weiter'},
     'شارك التطبيق':{en:'Share the app',de:'App teilen'}
   };
+  var add3 = {
+    'تحديث المحتوى':{en:'Update content',de:'Inhalt aktualisieren'},
+    'المحتوى':{en:'Content',de:'Inhalt'},
+    'المحتوى المدمج':{en:'Built-in content',de:'Mitgelieferter Inhalt'},
+    'جمل جاهزة':{en:'Ready phrases',de:'Fertige Sätze'},
+    'كلمات وجمل وحوارات جديدة من غير تحديث التطبيق':{en:'New words, phrases and dialogues without updating the app',de:'Neue Wörter, Sätze und Dialoge ohne App-Update'},
+    'ارجع للمحتوى المدمج':{en:'Back to built-in content',de:'Zurück zum mitgelieferten Inhalt'},
+    'المحتوى محدّث':{en:'Content is up to date',de:'Inhalt ist aktuell'},
+    'مفيش نت — المحتوى المحفوظ شغال':{en:'No internet — the saved content still works',de:'Kein Internet — gespeicherter Inhalt funktioniert'},
+    'رجع للمحتوى المدمج':{en:'Back to built-in content',de:'Zurück zum mitgelieferten Inhalt'},
+    'لو الحزمة عملت مشكلة':{en:'If a pack causes trouble',de:'Falls ein Paket Probleme macht'},
+    'دوّر على جملة أو موقف':{en:'Search a phrase or situation',de:'Satz oder Situation suchen'},
+    'العلامات الحيوية':{en:'Vital signs',de:'Vitalzeichen'},
+    'الأدوية':{en:'Medication',de:'Medikamente'},
+    'الوجع والجرح':{en:'Pain and wounds',de:'Schmerz und Wunde'},
+    'النضافة':{en:'Hygiene',de:'Hygiene'},
+    'الوردية والتبديل':{en:'Shift and handover',de:'Dienst und Übergabe'},
+    'الأكل والشرب':{en:'Food and drink',de:'Essen und Trinken'},
+    'الحركة والوقوع':{en:'Mobility and falls',de:'Mobilität und Stürze'},
+    'الإخراج':{en:'Excretion',de:'Ausscheidung'},
+    'التنفس':{en:'Breathing',de:'Atmung'},
+    'الأوراق والإجراءات':{en:'Paperwork',de:'Verwaltung'}
+  };
+  for(var k3 in add3){ I18N[k3] = add3[k3]; }
   for(var k2 in add2){ I18N[k2] = add2[k2]; }
   for(var k in add){ I18N[k] = add[k]; }
 })();

@@ -1,0 +1,2113 @@
+{
+ "version": 2,
+ "updated": "2026-12-23",
+ "note": "حزمة المحتوى الأولى — قاموس طبى موسّع وجمل إضافية",
+ "dict": [
+  {
+   "de": "der Blutdruck",
+   "ar": "ضغط الدم",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": "دير بلوتدروك"
+  },
+  {
+   "de": "der systolische Druck",
+   "ar": "الضغط الانقباضى",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "der diastolische Druck",
+   "ar": "الضغط الانبساطى",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "die Temperatur",
+   "ar": "درجة الحرارة",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": "دى تمبراتور"
+  },
+  {
+   "de": "die Körpertemperatur",
+   "ar": "حرارة الجسم",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "der Puls",
+   "ar": "النبض",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": "دير بولس"
+  },
+  {
+   "de": "die Herzfrequenz",
+   "ar": "معدل ضربات القلب",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "die Atmung",
+   "ar": "التنفس",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": "دى أتمونج"
+  },
+  {
+   "de": "die Atemfrequenz",
+   "ar": "معدل التنفس",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "die Sauerstoffsättigung",
+   "ar": "نسبة الأكسجين فى الدم",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": "دى زاورشتوفزيتيجونج"
+  },
+  {
+   "de": "das Fieber",
+   "ar": "الحرارة",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": "داس فيبر"
+  },
+  {
+   "de": "das Fieberthermometer",
+   "ar": "ترمومتر الحرارة",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "der Blutzucker",
+   "ar": "سكر الدم",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": "دير بلوتسوكر"
+  },
+  {
+   "de": "der Blutzuckerwert",
+   "ar": "قراءة سكر الدم",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "das Gewicht",
+   "ar": "الوزن",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "die Größe",
+   "ar": "الطول",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "der Schmerzscore",
+   "ar": "درجة الوجع",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "der Blutwert",
+   "ar": "تحليل الدم",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "der Hb-Wert",
+   "ar": "نسبة الهيموجلوبين",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "die Entzündung",
+   "ar": "الالتهاب",
+   "cat": "العلامات الحيوية",
+   "catId": "vital",
+   "pr": ""
+  },
+  {
+   "de": "die Tablette",
+   "ar": "الحباية",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": "دى تابليته"
+  },
+  {
+   "de": "die Kapsel",
+   "ar": "الكبسولة",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Spritze",
+   "ar": "الحقنة",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": "دى شبرتسه"
+  },
+  {
+   "de": "die Infusion",
+   "ar": "المحلول الوريدى",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": "دى إنفوزيون"
+  },
+  {
+   "de": "die Infusionsflasche",
+   "ar": "زجاجة المحلول",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "das Schmerzmittel",
+   "ar": "المسكن",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": "داس شميرتسميتل"
+  },
+  {
+   "de": "das Fiebermittel",
+   "ar": "خافض الحرارة",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "das Antibiotikum",
+   "ar": "المضاد الحيوى",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": "داس أنتيبيوتيكوم"
+  },
+  {
+   "de": "die Salbe",
+   "ar": "المرهم",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": "دى زالبه"
+  },
+  {
+   "de": "die Creme",
+   "ar": "الكريم",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Tropfen",
+   "ar": "القطرة",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": "دى تروبفن"
+  },
+  {
+   "de": "die Dosis",
+   "ar": "الجرعة",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": "دى دوزيس"
+  },
+  {
+   "de": "die Nebenwirkung",
+   "ar": "العرض الجانبى",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Verordnung",
+   "ar": "الروشتة",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "das Rezept",
+   "ar": "الوصفة",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "der Wirkstoff",
+   "ar": "المادة الفعالة",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Tablette zum Schlucken",
+   "ar": "حباية للبلع",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "das Insulin",
+   "ar": "الأنسولين",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "der Inhalator",
+   "ar": "جهاز الاستنشاق",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "das Pflaster",
+   "ar": "اللزقة",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Augentropfen",
+   "ar": "قطرة العين",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Schmerzpumpe",
+   "ar": "مضخة المسكن",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Dauertropfinfusion",
+   "ar": "محلول مستمر",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "der Zugang",
+   "ar": "الكانيولا",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Vene",
+   "ar": "الوريد",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Arterie",
+   "ar": "الشريان",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Injektion",
+   "ar": "الحقن",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "die Desinfektionsspritze",
+   "ar": "حقنة التعقيم",
+   "cat": "الأدوية",
+   "catId": "med",
+   "pr": ""
+  },
+  {
+   "de": "der Schmerz",
+   "ar": "الوجع",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": "دير شميرتس"
+  },
+  {
+   "de": "die Schmerzen",
+   "ar": "الآلام",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Schmerzskala",
+   "ar": "مقياس الوجع",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": "دى شميرتسكالا"
+  },
+  {
+   "de": "der Druckschmerz",
+   "ar": "وجع بالضغط",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "der Wundschmerz",
+   "ar": "وجع الجرح",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Wunde",
+   "ar": "الجرح",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": "دى فونده"
+  },
+  {
+   "de": "die Operationswunde",
+   "ar": "جرح العملية",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "der Verband",
+   "ar": "الشاش",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": "دير فيرباند"
+  },
+  {
+   "de": "der Druckverband",
+   "ar": "الشاش الضاغط",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": "دير دروكفيرباند"
+  },
+  {
+   "de": "der Wundverband",
+   "ar": "شاش الجرح",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Schwellung",
+   "ar": "الورم",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": "دى شفيلونج"
+  },
+  {
+   "de": "die Rötung",
+   "ar": "الاحمرار",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Blutung",
+   "ar": "النزيف",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Nachblutung",
+   "ar": "نزيف بعد العملية",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Narbe",
+   "ar": "الأثر",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "der Eiter",
+   "ar": "الصديد",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Entzündung der Wunde",
+   "ar": "التهاب الجرح",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Naht",
+   "ar": "الخياطة",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Klammer",
+   "ar": "الدبوس",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Drainage",
+   "ar": "الدرن",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "der Wundabstrich",
+   "ar": "مسحة الجرح",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Wundkontrolle",
+   "ar": "مراجعة الجرح",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "der Verbandswechsel",
+   "ar": "تغيير الشاش",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Kompresse",
+   "ar": "الكمادة",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "der Tupfer",
+   "ar": "القطنة",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "das Desinfektionsmittel",
+   "ar": "المطهر",
+   "cat": "الوجع والجرح",
+   "catId": "pain",
+   "pr": ""
+  },
+  {
+   "de": "die Handschuhe",
+   "ar": "الجوانتى",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": "دى هاندشوه"
+  },
+  {
+   "de": "der Einmalhandschuh",
+   "ar": "جوانتى يستعمل مرة",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Desinfektion",
+   "ar": "التطهير",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": "دى ديزينفكسيون"
+  },
+  {
+   "de": "die Händedesinfektion",
+   "ar": "تطهير الإيدين",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "das Händewaschen",
+   "ar": "غسيل الإيدين",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": "داس هيندهفاشن"
+  },
+  {
+   "de": "die Mundpflege",
+   "ar": "تنضيف الفم",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": "دى موندبفليجه"
+  },
+  {
+   "de": "die Körperpflege",
+   "ar": "تنضيف الجسم",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": "دى كيربربفليجه"
+  },
+  {
+   "de": "die Intimpflege",
+   "ar": "تنضيف المنطقة الحساسة",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "das Bett",
+   "ar": "السرير",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": "داس بيت"
+  },
+  {
+   "de": "der Bettbezug",
+   "ar": "غطا السرير",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": "دير بيتبتسوج"
+  },
+  {
+   "de": "das Bettlaken",
+   "ar": "ملاءة السرير",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "der Kissenbezug",
+   "ar": "غطا المخدة",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Bettpfanne",
+   "ar": "قصرية السرير",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "das Steckbecken",
+   "ar": "قصرية مسطحة",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Mülltrennung",
+   "ar": "فصل الزبالة",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "der Müllbeutel",
+   "ar": "كيس الزبالة",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Schutzkleidung",
+   "ar": "ملابس الوقاية",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Schürze",
+   "ar": "المريلة",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Maske",
+   "ar": "الكمامة",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Haube",
+   "ar": "غطا الراس",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "der Desinfektionsspender",
+   "ar": "موزع المطهر",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Sauberkeit",
+   "ar": "النضافة",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Sterilisation",
+   "ar": "التعقيم",
+   "cat": "النضافة",
+   "catId": "hygiene",
+   "pr": ""
+  },
+  {
+   "de": "die Übergabe",
+   "ar": "تبديل الوردية",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دى أوبيرجابه"
+  },
+  {
+   "de": "der Patient",
+   "ar": "المريض",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دير باتسيانت"
+  },
+  {
+   "de": "die Patientin",
+   "ar": "المريضة",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دى باتسيانتين"
+  },
+  {
+   "de": "der Bewohner",
+   "ar": "الساكن",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Station",
+   "ar": "القسم",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دى شتاتسيون"
+  },
+  {
+   "de": "das Zimmer",
+   "ar": "الأوضة",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "داس تسيمر"
+  },
+  {
+   "de": "das Krankenhaus",
+   "ar": "المستشفى",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Klinik",
+   "ar": "العيادة",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "der Notfall",
+   "ar": "الحالة الطارئة",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دير نوتفال"
+  },
+  {
+   "de": "der Notruf",
+   "ar": "نداء الطوارئ",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "der Dienst",
+   "ar": "الوردية",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دير دينست"
+  },
+  {
+   "de": "die Schicht",
+   "ar": "الشفت",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دى شيشت"
+  },
+  {
+   "de": "die Nachtschicht",
+   "ar": "وردية الليل",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Frühschicht",
+   "ar": "وردية الصبح",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Spätschicht",
+   "ar": "وردية العصر",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "der Arzt",
+   "ar": "الدكتور",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دير أرستست"
+  },
+  {
+   "de": "die Ärztin",
+   "ar": "الدكتورة",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دى إرستين"
+  },
+  {
+   "de": "der Oberarzt",
+   "ar": "استشارى القسم",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Pflegekraft",
+   "ar": "الممرض/ة",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دى بفليجهكرافت"
+  },
+  {
+   "de": "der Pfleger",
+   "ar": "الممرض",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Schwester",
+   "ar": "الممرضة",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "der Kollege",
+   "ar": "الزميل",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Kollegin",
+   "ar": "الزميلة",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Visite",
+   "ar": "مرور الدكتور",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": "دى فيزيته"
+  },
+  {
+   "de": "die Dokumentation",
+   "ar": "التوثيق",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "das Patientenbett",
+   "ar": "سرير المريض",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Klingel",
+   "ar": "الجرس",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "der Bereitschaftsdienst",
+   "ar": "الوردية الاحتياطية",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "die Übergabeinformation",
+   "ar": "معلومات التبديل",
+   "cat": "الوردية والتبديل",
+   "catId": "handover",
+   "pr": ""
+  },
+  {
+   "de": "das Essen",
+   "ar": "الأكل",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": "داس إسن"
+  },
+  {
+   "de": "das Trinken",
+   "ar": "الشرب",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": "داس ترينكن"
+  },
+  {
+   "de": "die Kost",
+   "ar": "نظام الأكل",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": "دى كوست"
+  },
+  {
+   "de": "die Schonkost",
+   "ar": "أكل خفيف",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Vollkost",
+   "ar": "أكل كامل",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Flüssigkost",
+   "ar": "أكل سائل",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Schluckstörung",
+   "ar": "صعوبة البلع",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": "دى شلوكشتيرونج"
+  },
+  {
+   "de": "die Magensonde",
+   "ar": "أنبوبة المعدة",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": "دى ماجنزونده"
+  },
+  {
+   "de": "die PEG-Sonde",
+   "ar": "أنبوبة المعدة بالبطن",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Ernährungssonde",
+   "ar": "أنبوبة التغذية",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "der Appetit",
+   "ar": "الشهية",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Übelkeit",
+   "ar": "الغثيان",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "das Erbrechen",
+   "ar": "الترجيع",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "der Durst",
+   "ar": "العطش",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Flüssigkeitsbilanz",
+   "ar": "ميزان السوائل",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Trinkmenge",
+   "ar": "كمية الشرب",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Mahlzeit",
+   "ar": "الوجبة",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "das Frühstück",
+   "ar": "الفطار",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "das Mittagessen",
+   "ar": "الغدا",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "das Abendessen",
+   "ar": "العشا",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "der Becher",
+   "ar": "الكوباية",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "der Schnabelbecher",
+   "ar": "كوباية ببلبلة",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Nahrungsergänzung",
+   "ar": "مكمل غذائى",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Diät",
+   "ar": "الدايت",
+   "cat": "الأكل والشرب",
+   "catId": "food",
+   "pr": ""
+  },
+  {
+   "de": "die Mobilisation",
+   "ar": "تحريك المريض",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": "دى موبيليزاتسيون"
+  },
+  {
+   "de": "der Rollstuhl",
+   "ar": "الكرسى المتحرك",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": "دير رولشتول"
+  },
+  {
+   "de": "die Gehhilfe",
+   "ar": "وسيلة المشى",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "der Rollator",
+   "ar": "المشاية",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Krücke",
+   "ar": "العكاز",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "der Sturz",
+   "ar": "الوقوع",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": "دير شتورتس"
+  },
+  {
+   "de": "die Sturzgefahr",
+   "ar": "خطورة الوقوع",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Lagerung",
+   "ar": "تغيير وضع النوم",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": "دى لاجيرونج"
+  },
+  {
+   "de": "die Seitenlage",
+   "ar": "النوم على الجنب",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Rückenlage",
+   "ar": "النوم على الضهر",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Bauchlage",
+   "ar": "النوم على البطن",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Oberkörperhochlagerung",
+   "ar": "رفع النص العلوى",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "der Transfer",
+   "ar": "النقل من مكان لمكان",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Bettkante",
+   "ar": "حرف السرير",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "das Aufstehen",
+   "ar": "القيام",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Bewegung",
+   "ar": "الحركة",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Kontraktur",
+   "ar": "الشد العضلى",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Lähmung",
+   "ar": "الشلل",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Halbseitenlähmung",
+   "ar": "شلل نصف الجسم",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "der Dekubitus",
+   "ar": "قرحة الفراش",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Druckstelle",
+   "ar": "مكان الضغط",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Physiotherapie",
+   "ar": "العلاج الطبيعى",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Gehstrecke",
+   "ar": "مسافة المشى",
+   "cat": "الحركة والوقوع",
+   "catId": "mobility",
+   "pr": ""
+  },
+  {
+   "de": "die Ausscheidung",
+   "ar": "الإخراج",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": "دى أوسشايدونج"
+  },
+  {
+   "de": "der Katheter",
+   "ar": "القسطرة",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": "دير كاتيتر"
+  },
+  {
+   "de": "der Blasenkatheter",
+   "ar": "قسطرة البول",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "der Urin",
+   "ar": "البول",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": "دير أورين"
+  },
+  {
+   "de": "die Urinmenge",
+   "ar": "كمية البول",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "die Blase",
+   "ar": "المثانة",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "der Stuhlgang",
+   "ar": "التبرز",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": "دير شتولجانج"
+  },
+  {
+   "de": "der Durchfall",
+   "ar": "الإسهال",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "die Verstopfung",
+   "ar": "الإمساك",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "die Inkontinenz",
+   "ar": "سلس البول",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": "دى إنكونتيننتس"
+  },
+  {
+   "de": "die Windel",
+   "ar": "الحفاضة",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "die Vorlage",
+   "ar": "الحشوة",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "der Einlauf",
+   "ar": "الحقنة الشرجية",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "der Stoma",
+   "ar": "الفتحة الصناعية",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "der Beutel",
+   "ar": "الكيس",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "die Nierentätigkeit",
+   "ar": "وظيفة الكلى",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "die Harnwegsinfektion",
+   "ar": "التهاب المسالك",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "das Brennen",
+   "ar": "الحرقان",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "der Harndrang",
+   "ar": "الرغبة فى التبول",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "die Restharnmenge",
+   "ar": "البول المتبقى",
+   "cat": "الإخراج",
+   "catId": "output",
+   "pr": ""
+  },
+  {
+   "de": "die Atemnot",
+   "ar": "ضيق النفس",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": "دى أتمنوت"
+  },
+  {
+   "de": "der Husten",
+   "ar": "الكحة",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": "دير هوستن"
+  },
+  {
+   "de": "der Reizhusten",
+   "ar": "كحة جافة",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "der Auswurf",
+   "ar": "البلغم",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "das Sputum",
+   "ar": "البلغم",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": "داس شبوتم"
+  },
+  {
+   "de": "die Absaugung",
+   "ar": "شفط الإفرازات",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": "دى أبزاوجونج"
+  },
+  {
+   "de": "der Sauerstoff",
+   "ar": "الأكسجين",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": "دير زاورشتوف"
+  },
+  {
+   "de": "die Sauerstoffbrille",
+   "ar": "نظارة الأكسجين",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Sauerstoffmaske",
+   "ar": "قناع الأكسجين",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Inhalation",
+   "ar": "الاستنشاق",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "der Bronchialspray",
+   "ar": "بخاخ الشعب",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Lunge",
+   "ar": "الرئة",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Pneumonie",
+   "ar": "الالتهاب الرئوى",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Bronchitis",
+   "ar": "التهاب الشعب",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Atemübung",
+   "ar": "تمرين التنفس",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Lippenbremse",
+   "ar": "تنفس بالشفايف",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Lagerungsdrainage",
+   "ar": "تصريف بالوضع",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "der Hustenstoss",
+   "ar": "كحة قوية",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Kurzatmigkeit",
+   "ar": "قصر النفس",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Beatmung",
+   "ar": "التنفس الصناعى",
+   "cat": "التنفس",
+   "catId": "breath",
+   "pr": ""
+  },
+  {
+   "de": "die Aufnahme",
+   "ar": "الدخول للمستشفى",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": "دى أوفناهه"
+  },
+  {
+   "de": "die Entlassung",
+   "ar": "الخروج من المستشفى",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": "دى إنتلاسونج"
+  },
+  {
+   "de": "die Angehörigen",
+   "ar": "أهل المريض",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": "دى أنجيهوريجن"
+  },
+  {
+   "de": "das Einverständnis",
+   "ar": "الموافقة",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": "داس إينفيرشتنتنيس"
+  },
+  {
+   "de": "die Einwilligung",
+   "ar": "الموافقة المكتوبة",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Visite",
+   "ar": "مرور الدكتور",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": "دى فيزيته"
+  },
+  {
+   "de": "der Befund",
+   "ar": "نتيجة الفحص",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": "دير بفوند"
+  },
+  {
+   "de": "die Untersuchung",
+   "ar": "الفحص",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": "دى أونترزوشونج"
+  },
+  {
+   "de": "die Blutentnahme",
+   "ar": "سحب الدم",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "das Röntgen",
+   "ar": "الأشعة",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "der Ultraschall",
+   "ar": "السونار",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "das CT",
+   "ar": "الأشعة المقطعية",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "das MRT",
+   "ar": "الرنين المغناطيسى",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "das EKG",
+   "ar": "رسم القلب",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Operation",
+   "ar": "العملية",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "der Eingriff",
+   "ar": "التدخل",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Narkose",
+   "ar": "التخدير",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Akte",
+   "ar": "الملف",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "der Aufnahmebogen",
+   "ar": "ورقة الدخول",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Krankenkasse",
+   "ar": "شركة التأمين",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Überweisung",
+   "ar": "التحويل",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "der Termin",
+   "ar": "الميعاد",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Stationär",
+   "ar": "إقامة بالمستشفى",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Ambulanz",
+   "ar": "العيادة الخارجية",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Pflegedokumentation",
+   "ar": "ملف التمريض",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Schweigepflicht",
+   "ar": "سرية المريض",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Hausarztpraxis",
+   "ar": "عيادة البيت",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Reha",
+   "ar": "التأهيل",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "der Entlassungsbrief",
+   "ar": "خطاب الخروج",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  },
+  {
+   "de": "die Kontrolle",
+   "ar": "المتابعة",
+   "cat": "الأوراق والإجراءات",
+   "catId": "admin",
+   "pr": ""
+  }
+ ],
+ "phrases": [
+  {
+   "de": "Guten Morgen, ich übernehme die Station.",
+   "ar": "صباح الخير، أنا هستلم الوردية.",
+   "tag": "التبديل"
+  },
+  {
+   "de": "Wie geht es Ihnen heute?",
+   "ar": "إنت عامل إيه النهارده؟",
+   "tag": "سؤال المريض"
+  },
+  {
+   "de": "Haben Sie Schmerzen?",
+   "ar": "عندك وجع؟",
+   "tag": "الوجع"
+  },
+  {
+   "de": "Auf einer Skala von eins bis zehn, wie stark sind die Schmerzen?",
+   "ar": "من ١ لـ١٠، الوجع قد إيه؟",
+   "tag": "الوجع"
+  },
+  {
+   "de": "Ich gebe Ihnen jetzt ein Schmerzmittel.",
+   "ar": "أنا هديك مسكن دلوقتى.",
+   "tag": "الدوا"
+  },
+  {
+   "de": "Bitte nehmen Sie die Tablette mit Wasser.",
+   "ar": "خد الحباية بماية لو سمحت.",
+   "tag": "الدوا"
+  },
+  {
+   "de": "Ich messe jetzt Ihren Blutdruck.",
+   "ar": "أنا هقيس ضغطك دلوقتى.",
+   "tag": "العلامات الحيوية"
+  },
+  {
+   "de": "Ich messe jetzt Ihre Temperatur.",
+   "ar": "أنا هقيس حرارتك دلوقتى.",
+   "tag": "العلامات الحيوية"
+  },
+  {
+   "de": "Ihre Temperatur ist achtunddreißig Grad.",
+   "ar": "حرارتك ٣٨ درجة.",
+   "tag": "العلامات الحيوية"
+  },
+  {
+   "de": "Bitte atmen Sie tief ein.",
+   "ar": "خد نفس عميق لو سمحت.",
+   "tag": "التنفس"
+  },
+  {
+   "de": "Ich wechsle jetzt den Verband.",
+   "ar": "أنا هغير الشاش دلوقتى.",
+   "tag": "الجرح"
+  },
+  {
+   "de": "Die Wunde sieht besser aus.",
+   "ar": "الجرح شكله بقى أحسن.",
+   "tag": "الجرح"
+  },
+  {
+   "de": "Bitte desinfizieren Sie sich die Hände.",
+   "ar": "طهّر إيديك لو سمحت.",
+   "tag": "النضافة"
+  },
+  {
+   "de": "Ich helfe Ihnen beim Waschen.",
+   "ar": "أنا هساعدك فى الغسيل.",
+   "tag": "النضافة"
+  },
+  {
+   "de": "Möchten Sie etwas trinken?",
+   "ar": "تحب تشرب حاجة؟",
+   "tag": "الأكل"
+  },
+  {
+   "de": "Sie dürfen heute noch nichts essen.",
+   "ar": "مينفعش تاكل حاجة النهارده.",
+   "tag": "الأكل"
+  },
+  {
+   "de": "Ich helfe Ihnen beim Aufstehen.",
+   "ar": "أنا هساعدك تقوم.",
+   "tag": "الحركة"
+  },
+  {
+   "de": "Bitte klingeln Sie, wenn Sie etwas brauchen.",
+   "ar": "دوس على الجرس لو احتجت حاجة.",
+   "tag": "الحركة"
+  },
+  {
+   "de": "Wir machen jetzt die Visite.",
+   "ar": "إحنا هنعمل مرور الدكتور دلوقتى.",
+   "tag": "الإجراءات"
+  },
+  {
+   "de": "Der Arzt kommt in zehn Minuten.",
+   "ar": "الدكتور جاى بعد ١٠ دقايق.",
+   "tag": "الإجراءات"
+  },
+  {
+   "de": "Ich habe eine Frage an Sie.",
+   "ar": "عندى سؤال ليك.",
+   "tag": "عام"
+  },
+  {
+   "de": "Können Sie mir helfen, bitte?",
+   "ar": "تقدر تساعدنى لو سمحت؟",
+   "tag": "عام"
+  },
+  {
+   "de": "Ich verstehe Sie nicht. Sprechen Sie bitte langsam.",
+   "ar": "أنا مش فاهمك. اتكلم بالراحة.",
+   "tag": "عام"
+  },
+  {
+   "de": "Wie heißen Sie?",
+   "ar": "اسمك إيه؟",
+   "tag": "عام"
+  },
+  {
+   "de": "Wo haben Sie Schmerzen?",
+   "ar": "الوجع فين؟",
+   "tag": "الوجع"
+  },
+  {
+   "de": "Seit wann haben Sie diese Schmerzen?",
+   "ar": "الوجع ده من إمتى؟",
+   "tag": "الوجع"
+  },
+  {
+   "de": "Haben Sie Allergien?",
+   "ar": "عندك حساسية؟",
+   "tag": "الإجراءات"
+  },
+  {
+   "de": "Nehmen Sie regelmäßig Medikamente?",
+   "ar": "بتاخد أدوية بانتظام؟",
+   "tag": "الإجراءات"
+  },
+  {
+   "de": "Ich rufe den Arzt.",
+   "ar": "أنا هنده الدكتور.",
+   "tag": "الإجراءات"
+  },
+  {
+   "de": "Bitte unterschreiben Sie hier.",
+   "ar": "امضى هنا لو سمحت.",
+   "tag": "الإجراءات"
+  },
+  {
+   "de": "Sie können morgen nach Hause.",
+   "ar": "تقدر تروح البيت بكرة.",
+   "tag": "الخروج"
+  },
+  {
+   "de": "Kommen Sie zur Kontrolle am Montag.",
+   "ar": "تعالى للمتابعة يوم الاتنين.",
+   "tag": "الخروج"
+  },
+  {
+   "de": "Gute Besserung!",
+   "ar": "سلامتك!"
+  },
+  {
+   "tag": "عام",
+   "ar": ""
+  },
+  {
+   "de": "Ich bin neu hier.",
+   "ar": "أنا جديد هنا.",
+   "tag": "عام"
+  },
+  {
+   "de": "Ich arbeite auf dieser Station.",
+   "ar": "أنا بشتغل فى القسم ده.",
+   "tag": "عام"
+  },
+  {
+   "de": "Bitte warten Sie einen Moment.",
+   "ar": "استنى لحظة لو سمحت.",
+   "tag": "عام"
+  },
+  {
+   "de": "Ich komme gleich wieder.",
+   "ar": "أنا راجع حالاً.",
+   "tag": "عام"
+  },
+  {
+   "de": "Haben Sie noch Fragen?",
+   "ar": "عندك أسئلة تانية؟",
+   "tag": "عام"
+  },
+  {
+   "de": "Das tut mir leid.",
+   "ar": "أنا آسف على كده.",
+   "tag": "عام"
+  },
+  {
+   "de": "Keine Sorge, das ist normal.",
+   "ar": "متقلقش، ده طبيعى.",
+   "tag": "عام"
+  }
+ ],
+ "dialogues": [
+  {
+   "id": "nacht",
+   "t_ar": "الوردية الليلية",
+   "t_de": "Die Nachtschicht",
+   "lines": [
+    {
+     "de": "Guten Abend, ich habe heute Nachtdienst.",
+     "ar": "مساء الخير، أنا عندى وردية ليل النهارده."
+    },
+    {
+     "de": "Wie war der Tag?",
+     "ar": "النهار كان عامل إيه؟"
+    },
+    {
+     "de": "Der Patient in Zimmer fünf hatte Fieber.",
+     "ar": "المريض فى أوضة خمسة كان عنده حرارة."
+    },
+    {
+     "de": "Jetzt ist die Temperatur normal.",
+     "ar": "دلوقتى الحرارة طبيعية."
+    },
+    {
+     "de": "Ich kontrolliere ihn jede Stunde.",
+     "ar": "أنا بتابعه كل ساعة."
+    },
+    {
+     "de": "Danke, dann bis morgen früh.",
+     "ar": "شكراً، أشوفك بكرة الصبح."
+    }
+   ],
+   "q": {
+    "q": "المريض فى أوضة خمسة كان عنده إيه؟",
+    "o": [
+     "حرارة",
+     "كحة",
+     "مغص"
+    ],
+    "a": 0
+   }
+  },
+  {
+   "id": "sturz",
+   "t_ar": "مريض وقع",
+   "t_de": "Ein Patient ist gestürzt",
+   "lines": [
+    {
+     "de": "Herr Ali ist im Bad gestürzt.",
+     "ar": "مستر على وقع فى الحمام."
+    },
+    {
+     "de": "Ist er verletzt?",
+     "ar": "هو اتصاب؟"
+    },
+    {
+     "de": "Er hat Schmerzen in der Hüfte.",
+     "ar": "عنده وجع فى الحوض."
+    },
+    {
+     "de": "Wir rufen sofort den Arzt.",
+     "ar": "هننده الدكتور حالاً."
+    },
+    {
+     "de": "Bitte messen Sie den Blutdruck.",
+     "ar": "قيس الضغط لو سمحت."
+    },
+    {
+     "de": "Ich dokumentiere den Sturz.",
+     "ar": "أنا هسجل الوقعة فى الملف."
+    }
+   ],
+   "q": {
+    "q": "المريض بيشتكى من وجع فين؟",
+    "o": [
+     "الحوض",
+     "الكتف",
+     "الرجل"
+    ],
+    "a": 0
+   }
+  },
+  {
+   "id": "diabetes",
+   "t_ar": "مريض سكر",
+   "t_de": "Der Blutzucker",
+   "lines": [
+    {
+     "de": "Ihr Blutzucker ist zu niedrig.",
+     "ar": "سكرك واطى أوى."
+    },
+    {
+     "de": "Fühlen Sie sich schwindelig?",
+     "ar": "حاسس بدوخة؟"
+    },
+    {
+     "de": "Ja, ein bisschen.",
+     "ar": "أيوه، شوية."
+    },
+    {
+     "de": "Trinken Sie etwas Saft.",
+     "ar": "اشرب شوية عصير."
+    },
+    {
+     "de": "Ich messe in zehn Minuten wieder.",
+     "ar": "أنا هقيس تانى بعد ١٠ دقايق."
+    },
+    {
+     "de": "Danke, es geht schon besser.",
+     "ar": "شكراً، بقى أحسن."
+    }
+   ],
+   "q": {
+    "q": "سكر المريض كان إيه؟",
+    "o": [
+     "واطى",
+     "عالى",
+     "طبيعى"
+    ],
+    "a": 0
+   }
+  },
+  {
+   "id": "verwirrt",
+   "t_ar": "مريض مش متوجه",
+   "t_de": "Der verwirrte Patient",
+   "lines": [
+    {
+     "de": "Der Patient ist heute verwirrt.",
+     "ar": "المريض النهارده مش متوجه."
+    },
+    {
+     "de": "Er will nach Hause gehen.",
+     "ar": "عايز يمشى البيت."
+    },
+    {
+     "de": "Bitte bleiben Sie im Bett.",
+     "ar": "خليك فى السرير لو سمحت."
+    },
+    {
+     "de": "Ich bin hier bei Ihnen.",
+     "ar": "أنا معاك هنا."
+    },
+    {
+     "de": "Wir rufen Ihre Tochter an.",
+     "ar": "هنكلم بنتك."
+    },
+    {
+     "de": "Das beruhigt ihn.",
+     "ar": "ده بيهدّيه."
+    }
+   ],
+   "q": {
+    "q": "المريض عايز يعمل إيه؟",
+    "o": [
+     "يمشى البيت",
+     "ينام",
+     "ياكل"
+    ],
+    "a": 0
+   }
+  }
+ ],
+ "writing": [
+  {
+   "id": "w7",
+   "ask": "اكتب بالألمانى: «أنا هقيس ضغطك دلوقتى.»",
+   "hint": "Ich messe jetzt Ihren Blutdruck.",
+   "follow": "Ist der Blutdruck zu hoch?"
+  },
+  {
+   "id": "w8",
+   "ask": "اكتب بالألمانى: «عندك حرارة من امبارح؟»",
+   "hint": "Haben Sie seit gestern Fieber?",
+   "follow": "Wie hoch ist die Temperatur?"
+  },
+  {
+   "id": "w9",
+   "ask": "اكتب بالألمانى: «لازم تاكل قبل الحباية.»",
+   "hint": "Sie müssen vor der Tablette essen.",
+   "follow": "Welche Tablette nehmen Sie?"
+  },
+  {
+   "id": "w10",
+   "ask": "اكتب بالألمانى: «أنا هنده الدكتور حالاً.»",
+   "hint": "Ich rufe sofort den Arzt.",
+   "follow": "Warum brauchen Sie den Arzt?"
+  },
+  {
+   "id": "w11",
+   "ask": "اكتب بالألمانى: «المريض وقع فى الحمام.»",
+   "hint": "Der Patient ist im Bad gestürzt.",
+   "follow": "Ist er verletzt?"
+  },
+  {
+   "id": "w12",
+   "ask": "اكتب بالألمانى: «جرحك بيبقى أحسن كل يوم.»",
+   "hint": "Ihre Wunde wird jeden Tag besser.",
+   "follow": "Wer wechselt den Verband?"
+  }
+ ]
+}

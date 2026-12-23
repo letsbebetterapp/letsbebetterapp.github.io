@@ -323,13 +323,26 @@ function viewSettings(){
       '<div class="row tap" data-go="#/dialogues"><div class="grow"><div class="v">حوارات الوردية</div>'+
         '<div class="k">اسمع الجملة وشوف معناها وجاوب</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
       '<div class="row tap" data-go="#/dict"><div class="grow"><div class="v">القاموس الطبى</div>'+
-        '<div class="k">مصطلحات الشفت بالألمانى والعربى</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
+        '<div class="k">'+dictAll().length+' مصطلح بالألمانى والعربى</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
+      '<div class="row tap" data-go="#/phrases"><div class="grow"><div class="v">جمل جاهزة</div>'+
+        '<div class="k">'+activePhrases().length+' جملة تقولها فى الوردية</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
       '<div class="row tap" data-go="#/writing"><div class="grow"><div class="v">اكتب بالألمانى</div>'+
         '<div class="k">اكتب جملة والبرنامج يصححها ويقول السبب</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
       '<div class="row tap" data-go="#/shifts"><div class="grow"><div class="v">وردياتى</div>'+
         '<div class="k">الخطة بتتحسب على أيام شغلك</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
       '<div class="row tap" data-go="#/cert"><div class="grow"><div class="v">شهاداتى</div>'+
         '<div class="k">شهادة PDF لكل مستوى خلّصته</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
+    '</div>';
+
+  h += '<div class="sec"><h2>المحتوى</h2><span>'+(S.pack?('حزمة '+(S.pack.version||'')+(S.pack.updated?(' · '+esc(S.pack.updated)):'')):'المحتوى المدمج')+'</span></div>'+
+    '<div class="card" style="padding:4px 15px">'+
+      '<div class="row tap" data-act="packrefresh"><div class="grow"><div class="v">تحديث المحتوى</div>'+
+        '<div class="k">كلمات وجمل وحوارات جديدة من غير تحديث التطبيق</div></div>'+
+        '<div class="small">'+((S.packBadge>0)?('+'+S.packBadge+' جديد'):'‹')+'</div></div>'+
+      '<div class="row"><div class="grow"><div class="v">فى القاموس دلوقتى</div>'+
+        '<div class="k">'+dictAll().length+' مصطلح · '+activePhrases().length+' جملة · '+activeDialogues().length+' حوار</div></div></div>'+
+      (S.pack?'<div class="row tap" data-act="packclear"><div class="grow"><div class="v">ارجع للمحتوى المدمج</div>'+
+        '<div class="k">لو الحزمة عملت مشكلة</div></div><div class="small">‹</div></div>':'')+
     '</div>';
 
   h += '<div class="sec"><h2>شارك التطبيق</h2><span>نسخة ويب من غير تحميل</span></div>'+
@@ -415,6 +428,7 @@ function render(){
   else if(route.name==='writing') v=viewWriting();
   else if(route.name==='cert') v=viewCert();
   else if(route.name==='certview') v=viewCertView(route.a);
+  else if(route.name==='phrases') v=viewPhrases();
   else if(route.name==='profile') v=viewProfile();
   else v=viewHome();
   var app=$('app');
@@ -787,6 +801,6 @@ function init(){
   window.addEventListener('hashchange', function(){ route=parseHash(); lessonTab=(route.name==='lesson')?lessonTab:0; render(); });
   document.addEventListener('click', onClick, false);
   render();
-  if(S.logged){ refreshRate(false); syncContent(false); }
+  if(S.logged){ refreshRate(false); syncContent(false); try{ fetchPack(false); }catch(e){} }
 }
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }

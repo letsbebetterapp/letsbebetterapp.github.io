@@ -30,7 +30,8 @@ function load(){
     grad:'', state:'بافاريا — مقترحة', done:{}, quiz:{}, travel:{}, savings:0, debt:0,
     rate:null, contentVersion:null, tts:true, notify:true, sounds:true, lang:'ar', theme:'navy',
     email:'', cloud:null, gts:{}, streak:{last:null,cur:0,best:0}, flash:{}, daily:{}, notifState:null,
-    time:{}, ans:{r:0,w:0}, plan:null, place:null, exams:{}
+    time:{}, ans:{r:0,w:0}, plan:null, place:null, exams:{}, srs:{}, dlg:{}, shifts:{},
+    pack:null, packBadge:0
   };
   if(raw){ try{ var o = JSON.parse(raw); for(var k in def){ if(o[k]===undefined) o[k]=def[k]; } return o; }catch(e){} }
   return def;
@@ -309,7 +310,7 @@ function viewHome(){
   '</div>'+
   '<div style="display:-webkit-flex;display:flex;gap:10px;margin-top:10px">'+
     '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/dialogues">حوارات الوردية</div>'+
-    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/dict">القاموس الطبى</div>'+
+    '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/phrases">جمل جاهزة</div>'+
   '</div>'+
   '<div style="display:-webkit-flex;display:flex;gap:10px;margin-top:10px">'+
     '<div class="btn ghost tap" style="height:42px;font-size:12px" data-go="#/writing">اكتب بالألمانى</div>'+

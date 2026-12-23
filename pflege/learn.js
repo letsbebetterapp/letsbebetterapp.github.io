@@ -1,6 +1,63 @@
 /* ألمانى للممرضين — التكرار المتباعد، الحوارات، القاموس، الورديات، الشهادة، تمرين الكتابة */
 'use strict';
 
+/* ================= حزم المحتوى (Firestore + كاش) ================= */
+var PACK_FS_URL = 'https://firestore.googleapis.com/v1/projects/deutsch-pflege/databases/(default)/documents/content/pack';
+var PACK_STATIC_URL = 'https://letsbebetterapp.github.io/pflege/pack.json';
+
+function packCached(){ return (S.pack && S.pack.data) ? S.pack.data : null; }
+function packItemCount(p){
+  if(!p) return 0;
+  return (p.dict?p.dict.length:0) + (p.phrases?p.phrases.length:0) + (p.dialogues?p.dialogues.length:0) + (p.writing?p.writing.length:0);
+}
+function activePack(){
+  var c = packCached();
+  if(c) return c;
+  return window.SEED_PACK || {dict:[], phrases:[], dialogues:[], writing:[]};
+}
+function applyPack(obj, src){
+  if(!obj) return 0;
+  var before = packItemCount(packCached() || window.SEED_PACK);
+  var after = packItemCount(obj);
+  S.pack = {version: obj.version||0, updated: obj.updated||'', data: obj, fetchedAt: (new Date()).getTime(), src: src||''};
+  S.packBadge = Math.max(0, after - before);
+  save();
+  return S.packBadge;
+}
+function fetchPack(showMsg){
+  var finish = function(added, fromNet){
+    if(showMsg){
+      if(!fromNet) toast('مفيش نت — المحتوى المحفوظ شغال');
+      else if(added > 0) toast('وصل '+added+' عنصر جديد');
+      else toast('المحتوى محدّث');
+    }
+    try{ if(route.name==='settings' || route.name==='dict' || route.name==='phrases') render(); }catch(e){}
+  };
+  var fromStatic = function(){
+    netRequest('GET', PACK_STATIC_URL + '?t=' + (new Date()).getTime(), '', {}, function(err, code, body){
+      if(err || code !== 200){ finish(0, false); return; }
+      var o = null;
+      try{ o = JSON.parse(body); }catch(e){}
+      if(!o || (!o.dict && !o.phrases)){ finish(0, false); return; }
+      finish(applyPack(o, 'static'), true);
+    });
+  };
+  if(cloudConfigured() && S.cloud && S.cloud.idToken){
+    netRequest('GET', PACK_FS_URL, '', authHeaders(), function(err, code, body){
+      if(err || code !== 200){ fromStatic(); return; }
+      var o = null;
+      try{ o = JSON.parse(body); }catch(e){}
+      var raw = o && o.fields && o.fields.json && o.fields.json.stringValue;
+      var pk = null;
+      try{ pk = raw ? JSON.parse(raw) : null; }catch(e){}
+      if(!pk || (!pk.dict && !pk.phrases)){ fromStatic(); return; }
+      finish(applyPack(pk, 'firestore'), true);
+    });
+    return;
+  }
+  fromStatic();
+}
+
 /* ================= التكرار المتباعد (SM-2 مبسّط) ================= */
 function addDaysKey(key, days){
   var p = String(key).split('-');
@@ -118,13 +175,13 @@ function viewReview(){
 
 /* ================= الحوارات ================= */
 function dialogueById(id){
-  var a = window.DIALOGUES || [];
+  var a = activeDialogues();
   for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; }
   return null;
 }
 function viewDialogues(){
   var h = header('حوارات الوردية', 'اسمع الجملة، شوف معناها، وبعدين جاوب', '#/home');
-  var a = window.DIALOGUES || [];
+  var a = activeDialogues();
   for(var i=0;i<a.length;i++){
     var d = a[i];
     h += '<div class="card tap" data-go="#/dialogue/'+d.id+'">'+
@@ -168,17 +225,46 @@ function viewDialogue(id){
 
 /* ================= القاموس الطبى ================= */
 function dictAll(){
+  var pack = activePack();
+  if(pack && pack.dict && pack.dict.length){
+    return pack.dict.map(function(t){
+      return {de:t.de, ar:t.ar, pr:t.pr||'', cat:t.cat||'', catId:t.catId||''};
+    });
+  }
   if(window.__dictAll) return window.__dictAll;
   var out = [];
   for(var i=0;i<(window.DICT||[]).length;i++){
     var c = window.DICT[i];
     for(var j=0;j<c.terms.length;j++){
-      var t = c.terms[j];
-      out.push({de:t.de, ar:t.ar, pr:t.pr, cat:c.t_ar, catId:c.id});
+      var t2 = c.terms[j];
+      out.push({de:t2.de, ar:t2.ar, pr:t2.pr, cat:c.t_ar, catId:c.id});
     }
   }
   window.__dictAll = out;
   return out;
+}
+/* الحوارات والتمارين: المدمج + الجديد من الحزمة */
+function activeDialogues(){
+  var base = (window.DIALOGUES || []).slice();
+  var pack = activePack();
+  var add = (pack && pack.dialogues) ? pack.dialogues : [];
+  var seen = {};
+  for(var i=0;i<base.length;i++){ seen[base[i].id] = true; }
+  for(var j=0;j<add.length;j++){ if(!seen[add[j].id]) base.push(add[j]); }
+  return base;
+}
+function activeWriting(){
+  var base = (window.WRITING || []).slice();
+  var pack = activePack();
+  var add = (pack && pack.writing) ? pack.writing : [];
+  var seen = {};
+  for(var i=0;i<base.length;i++){ seen[base[i].id] = true; }
+  for(var j=0;j<add.length;j++){ if(!seen[add[j].id]) base.push(add[j]); }
+  return base;
+}
+function activePhrases(){
+  var pack = activePack();
+  return (pack && pack.phrases) ? pack.phrases : [];
 }
 function dictSearch(q){
   var all = dictAll(), out = [];
@@ -216,6 +302,40 @@ function viewDict(){
   h += '<input class="inp" id="dq" value="'+esc(q)+'" placeholder="اكتب بالألمانى أو بالعربى">';
   h += '<div id="dictList">'+dictListHtml(q)+'</div>';
   return shell(h,'home');
+}
+
+/* ================= جمل جاهزة ================= */
+function viewPhrases(){
+  var all = activePhrases();
+  var q = window.__phrQ || '';
+  var list = all;
+  if(q){
+    var s2 = q.toLowerCase(), sa = normAr ? normAr(q) : q;
+    list = all.filter(function(p){
+      var inDe = String(p.de||'').toLowerCase().indexOf(s2) >= 0;
+      var inAr = normAr ? normAr(p.ar||'').indexOf(sa) >= 0 : String(p.ar||'').indexOf(q) >= 0;
+      var inTag = String(p.tag||'').indexOf(q) >= 0;
+      return inDe || inAr || inTag;
+    });
+  }
+  var h = header('جمل جاهزة', all.length+' جملة من الوردية', '#/home');
+  h += '<input class="inp" id="pq" value="'+esc(q)+'" placeholder="دوّر على جملة أو موقف">';
+  h += '<div id="phrList">'+phrListHtml(list)+'</div>';
+  return shell(h,'home');
+}
+function phrListHtml(list){
+  var h = '<div class="small" style="margin-top:8px">'+list.length+' جملة</div>';
+  for(var i=0;i<list.length;i++){
+    var p = list[i];
+    h += '<div class="card" style="margin-top:8px"><div style="display:-webkit-flex;display:flex;-webkit-align-items:center">'+
+      '<div class="grow"><div class="de" style="font-size:13.5px;color:#FBF5E6;font-weight:700;line-height:1.7">'+esc(p.de)+'</div>'+
+      '<div style="font-size:12px;color:#C3CEDF;margin-top:5px">'+esc(p.ar)+'</div>'+
+      (p.tag?'<div class="small" style="margin-top:3px">'+esc(p.tag)+'</div>':'')+'</div>'+
+      '<div class="tap" data-act="say" data-t="'+esc(p.de)+'" style="color:#C9AE73;padding:8px">'+I.sound+'</div>'+
+    '</div></div>';
+  }
+  if(!list.length) h += '<div class="card" style="margin-top:10px"><div class="small">مفيش جملة بالبحث ده</div></div>';
+  return h;
 }
 
 /* ================= الورديات ================= */
@@ -429,7 +549,7 @@ function writingState(){
   return window.__write;
 }
 function writingPrompt(){
-  var list = window.WRITING || [];
+  var list = activeWriting();
   var w = writingState();
   return list[w.i % list.length];
 }
@@ -438,7 +558,7 @@ function viewWriting(){
   var p = writingPrompt();
   var h = header('اكتب بالألمانى', 'أنا هصحح لك وأقول السبب', '#/home');
 
-  h += '<div class="card"><div class="small">التمرين '+(w.i+1)+' من '+((window.WRITING||[]).length)+'</div>'+
+  h += '<div class="card"><div class="small">التمرين '+(w.i+1)+' من '+(activeWriting().length)+'</div>'+
     '<div style="font-size:13.5px;color:#FBF5E6;margin-top:8px;line-height:1.85">'+esc(p.ask)+'</div></div>';
 
   h += '<div class="card" style="margin-top:10px"><div class="label">جملتك</div>'+
@@ -548,6 +668,8 @@ function learnAct(act, node){
   }
   if(act==='cert'){ certShare(node.getAttribute('data-lv')); return true; }
   if(act==='shareweb'){ shareWeb(); return true; }
+  if(act==='packrefresh'){ fetchPack(true); return true; }
+  if(act==='packclear'){ S.pack=null; S.packBadge=0; save(); toast('رجع للمحتوى المدمج'); render(); return true; }
   if(act==='copyweb'){ copyWebLink(); return true; }
   if(act==='wcheck'){
     var el = document.getElementById('wtxt');
@@ -569,7 +691,7 @@ function learnAct(act, node){
   }
   if(act==='wnext'){
     var w3 = writingState();
-    w3.i = (w3.i+1) % Math.max(1,(window.WRITING||[]).length);
+    w3.i = (w3.i+1) % Math.max(1, activeWriting().length);
     w3.text = ''; w3.result = null; w3.reply = ''; w3.replyResult = null;
     render(); return true;
   }
@@ -579,6 +701,21 @@ function learnAct(act, node){
 /* بحث القاموس وهو بيكتب */
 document.addEventListener('input', function(e){
   try{
+    if(e.target && e.target.id === 'pq'){
+      window.__phrQ = e.target.value;
+      var pl = document.getElementById('phrList');
+      if(pl){
+        var all = activePhrases(), q = window.__phrQ;
+        var s2 = q.toLowerCase(), sa = normAr ? normAr(q) : q;
+        var out = q ? all.filter(function(p){
+          return String(p.de||'').toLowerCase().indexOf(s2) >= 0 ||
+                 (normAr ? normAr(p.ar||'').indexOf(sa) >= 0 : String(p.ar||'').indexOf(q) >= 0) ||
+                 String(p.tag||'').indexOf(q) >= 0;
+        }) : all;
+        pl.innerHTML = phrListHtml(out);
+      }
+      return;
+    }
     if(e.target && e.target.id === 'dq'){
       window.__dictQ = e.target.value;
       var box = document.getElementById('dictList');
