@@ -169,15 +169,27 @@ function header(title, sub, backTo){
 
 /* ---------- القائمة الجانبية ---------- */
 var DRAWER_IC = {
-  book:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5.5A2 2 0 0 1 6 4h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 18.5h15"/></svg>',
-  check:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m5 13 4 4L19 7"/></svg>',
-  cal:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
-  chart:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>',
-  ear:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 10v4h3l4 3V7L8 10z"/><path d="M16 9.5a3.5 3.5 0 0 1 0 5"/></svg>',
-  pen:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h4L20 8l-4-4L4 16z"/></svg>',
-  grid:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
   gear:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>',
-  star:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 4 2.5 5 5.5.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9L9.5 9z"/></svg>'
+  user:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>',
+  home:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg>',
+  layers:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3.5 8 4-8 4-8-4z"/><path d="m4 11.5 8 4 8-4"/><path d="m4 15.5 8 4 8-4"/></svg>',
+  sun:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>',
+  cal:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>',
+  repeat:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5V10h-5.5"/></svg>',
+  target:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/></svg>',
+  clipboard:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="6" y="5" width="12" height="15" rx="2.5"/><path d="M9.5 5V4h5v1"/><path d="m9.5 13 2 2 3.5-3.5"/></svg>',
+  chart:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>',
+  book:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5.5A2 2 0 0 1 6 4h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 18.5h15"/></svg>',
+  quote:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9l-5 4z"/></svg>',
+  headphones:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 15v-3a7.5 7.5 0 0 1 15 0v3"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg>',
+  pen:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20h4L20 8l-4-4L4 16z"/></svg>',
+  briefcase:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="8" width="17" height="11" rx="2.5"/><path d="M9 8V6.5A1.5 1.5 0 0 1 10.5 5h3A1.5 1.5 0 0 1 15 6.5V8"/><path d="M3.5 12.5h17"/></svg>',
+  clock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg>',
+  medal:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="9" r="5"/><path d="m8.5 13.5-2 6 5.5-2.5 5.5 2.5-2-6"/></svg>',
+  plane:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 13.5 20 6l-4.5 12-3-5-5-1z"/><path d="m9.5 13 3-2.5"/></svg>',
+  wallet:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="6.5" width="17" height="12" rx="3"/><path d="M3.5 10.5h17"/><circle cx="16.5" cy="14.5" r="1.1"/></svg>',
+  mail:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="m4.5 8 7.5 5.5L19.5 8"/></svg>',
+  search:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>'
 };
 function drawerHtml(){
   var lv = currentLevel();
@@ -188,32 +200,32 @@ function drawerHtml(){
       '<div class="grow"><div class="drw-name">'+esc(nm || t('من غير اسم لسه'))+'</div>'+
       '<div class="drw-sub">'+t('مستوى')+' '+esc(lv)+' · '+esc(t(syncLabel()))+'</div></div></div>'+
     '<div class="drw-item tap" data-go="#/settings" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.gear+'</span> '+t('الإعدادات')+'</div>'+
-    '<div class="drw-item tap" data-go="#/me" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.star+'</span> '+t('بياناتى')+'</div>';
+    '<div class="drw-item tap" data-go="#/me" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.user+'</span> '+t('بياناتى')+'</div>';
 
   h += '<div class="drw-grp">'+t('التعلّم')+'</div>'+
-    '<div class="drw-item tap" data-go="#/home" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.grid+'</span> '+t('الرئيسية')+'</div>'+
-    '<div class="drw-item tap" data-go="#/levels" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.book+'</span> '+t('الدروس والمستويات')+'</div>'+
-    '<div class="drw-item tap" data-go="#/today" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.star+'</span> '+t('النهارده')+'</div>'+
+    '<div class="drw-item tap" data-go="#/home" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.home+'</span> '+t('الرئيسية')+'</div>'+
+    '<div class="drw-item tap" data-go="#/levels" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.layers+'</span> '+t('الدروس والمستويات')+'</div>'+
+    '<div class="drw-item tap" data-go="#/today" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.sun+'</span> '+t('النهارده')+'</div>'+
     '<div class="drw-item tap" data-go="#/plan" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.cal+'</span> '+t('الخطة اليومية')+'</div>'+
-    '<div class="drw-item tap" data-go="#/review" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.check+'</span> '+t('المراجعة')+'<span class="badge">'+srsDue().length+'</span></div>'+
-    '<div class="drw-item tap" data-go="#/placement" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('تحديد المستوى')+'</div>'+
-    '<div class="drw-item tap" data-act="examstart" data-lv="'+esc(lv)+'" data-close="1"><span class="drw-ic">'+DRAWER_IC.pen+'</span> '+t('امتحان')+' '+esc(lv)+'</div>'+
+    '<div class="drw-item tap" data-go="#/review" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.repeat+'</span> '+t('المراجعة')+'<span class="badge">'+srsDue().length+'</span></div>'+
+    '<div class="drw-item tap" data-go="#/placement" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.target+'</span> '+t('تحديد المستوى')+'</div>'+
+    '<div class="drw-item tap" data-act="examstart" data-lv="'+esc(lv)+'" data-close="1"><span class="drw-ic">'+DRAWER_IC.clipboard+'</span> '+t('امتحان')+' '+esc(lv)+'</div>'+
     '<div class="drw-item tap" data-go="#/stats" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('إحصائياتى')+'</div>';
 
   h += '<div class="drw-grp">'+t('المحتوى')+'</div>'+
     '<div class="drw-item tap" data-go="#/dict" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.book+'</span> '+t('القاموس الطبى')+'<span class="badge">'+dictAll().length+'</span></div>'+
-    '<div class="drw-item tap" data-go="#/phrases" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.pen+'</span> '+t('جمل جاهزة')+'</div>'+
-    '<div class="drw-item tap" data-go="#/dialogues" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.ear+'</span> '+t('حوارات الوردية')+'</div>'+
+    '<div class="drw-item tap" data-go="#/phrases" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.quote+'</span> '+t('جمل جاهزة')+'</div>'+
+    '<div class="drw-item tap" data-go="#/dialogues" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.headphones+'</span> '+t('حوارات الوردية')+'</div>'+
     '<div class="drw-item tap" data-go="#/writing" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.pen+'</span> '+t('اكتب بالألمانى')+'</div>'+
-    '<div class="drw-item tap" data-go="#/situations" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.grid+'</span> '+t('مواقف الشغل')+'</div>';
+    '<div class="drw-item tap" data-go="#/situations" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.briefcase+'</span> '+t('مواقف الشغل')+'</div>';
 
   h += '<div class="drw-grp">'+t('حاجاتى')+'</div>'+
-    '<div class="drw-item tap" data-go="#/shifts" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.cal+'</span> '+t('وردياتى')+'</div>'+
-    '<div class="drw-item tap" data-go="#/cert" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.star+'</span> '+t('شهاداتى')+'</div>'+
-    '<div class="drw-item tap" data-go="#/travel" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.cal+'</span> '+t('السفر لألمانيا')+'</div>'+
-    '<div class="drw-item tap" data-go="#/money" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.chart+'</span> '+t('الفلوس')+'</div>'+
-    '<div class="drw-item tap" data-go="#/messages" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.ear+'</span> '+t('الرسائل')+'</div>'+
-    '<div class="drw-item tap" data-go="#/search" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.grid+'</span> '+t('بحث')+'</div>';
+    '<div class="drw-item tap" data-go="#/shifts" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.clock+'</span> '+t('وردياتى')+'</div>'+
+    '<div class="drw-item tap" data-go="#/cert" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.medal+'</span> '+t('شهاداتى')+'</div>'+
+    '<div class="drw-item tap" data-go="#/travel" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.plane+'</span> '+t('السفر لألمانيا')+'</div>'+
+    '<div class="drw-item tap" data-go="#/money" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.wallet+'</span> '+t('الفلوس')+'</div>'+
+    '<div class="drw-item tap" data-go="#/messages" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.mail+'</span> '+t('الرسائل')+'</div>'+
+    '<div class="drw-item tap" data-go="#/search" data-act="drawerclose"><span class="drw-ic">'+DRAWER_IC.search+'</span> '+t('بحث')+'</div>';
   return h+'</div>';
 }
 
@@ -303,7 +315,7 @@ function viewHome(){
     h += '<div class="card tap" data-go="#/today" style="margin-top:10px">'+
       '<div style="display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center">'+
         '<div class="grow"><div class="small">'+t('كلمة النهارده')+'</div>'+
-        '<div class="de" style="font-size:14px;font-weight:700;color:#FBF5E6;margin-top:3px">'+esc(wd.de)+'</div>'+
+        '<div dir="ltr" style="text-align:right;font-size:14px;font-weight:700;color:#FBF5E6;margin-top:3px">'+esc(wd.de)+'</div>'+
         '<div style="font-size:12px;color:#C3CEDF;margin-top:2px">'+esc(wd.ar)+'</div></div>'+
         '<div style="color:#C9AE73">›</div></div></div>';
   }
