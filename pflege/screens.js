@@ -332,6 +332,14 @@ function viewSettings(){
         '<div class="k">شهادة PDF لكل مستوى خلّصته</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
     '</div>';
 
+  h += '<div class="sec"><h2>شارك التطبيق</h2><span>نسخة ويب من غير تحميل</span></div>'+
+    '<div class="card" style="padding:4px 15px">'+
+      '<div class="row tap" data-act="shareweb"><div class="grow"><div class="v">شارك نسخة الويب</div>'+
+        '<div class="k">لينك يفتح على أى موبايل من غير تحميل</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
+      '<div class="row tap" data-act="copyweb"><div class="grow"><div class="v">انسخ لينك الويب</div>'+
+        '<div class="k">لو المشاركة مش شغالة، انسخه والصقه فى واتساب</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
+    '</div>';
+
   h += '<div class="sec"><h2>الحساب والمزامنة</h2><span>'+esc(syncLabel())+'</span></div>'+
     '<div class="card" style="padding:4px 15px">'+
       '<div class="row"><div class="grow"><div class="v">الإيميل</div><div class="k">'+

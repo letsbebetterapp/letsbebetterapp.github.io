@@ -211,6 +211,7 @@ function viewWelcome(){
     '</div>'+
     '<div class="wbottom">'+
       '<div class="wbtn tap" data-act="start">ابدأ<span class="warw">›</span></div>'+
+      '<div class="center" style="margin-top:14px"><div class="tap" data-act="shareweb" style="display:inline-block;font-size:12px;color:#C9AE73;border:1px solid rgba(212,175,55,.4);border-radius:12px;padding:8px 14px">شارك نسخة الويب</div></div>'+
       '<div class="wcredit">صُنع بكل فخر بواسطة أحمد عزت</div>'+
     '</div>'+
   '</div>';

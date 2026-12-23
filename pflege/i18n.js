@@ -285,5 +285,15 @@ function applyI18n(root){
     'غلط':{en:'wrong',de:'falsch'},
     'مرة':{en:'times',de:'Mal'}
   };
+  var add2 = {
+    'شارك نسخة الويب':{en:'Share the web version',de:'Web-Version teilen'},
+    'انسخ لينك الويب':{en:'Copy the web link',de:'Web-Link kopieren'},
+    'نسخة ويب من غير تحميل':{en:'Web version, no install',de:'Web-Version ohne Installation'},
+    'لينك يفتح على أى موبايل من غير تحميل':{en:'A link that opens on any phone without installing',de:'Ein Link, der auf jedem Handy ohne Installation öffnet'},
+    'لو المشاركة مش شغالة، انسخه والصقه فى واتساب':{en:'If sharing fails, copy it and paste it in WhatsApp',de:'Wenn Teilen nicht geht, kopieren und in WhatsApp einfügen'},
+    'اللينك اتنسخ — ابعته لأى حد':{en:'Link copied — send it to anyone',de:'Link kopiert — schick ihn weiter'},
+    'شارك التطبيق':{en:'Share the app',de:'App teilen'}
+  };
+  for(var k2 in add2){ I18N[k2] = add2[k2]; }
   for(var k in add){ I18N[k] = add[k]; }
 })();

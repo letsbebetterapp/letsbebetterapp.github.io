@@ -472,6 +472,43 @@ function viewWriting(){
   return shell(h,'home');
 }
 
+/* ================= مشاركة لينك نسخة الويب ================= */
+var WEB_URL = 'https://letsbebetterapp.github.io/pflege/';
+var WEB_SHARE_MSG = 'ألمانى للممرضين — جرّبه من أى موبايل من غير تحميل:\n';
+
+function copyWebLink(){
+  try{
+    if(window.Android && window.Android.copyText){
+      var r = String(window.Android.copyText(WEB_URL));
+      if(r === 'ok'){ toast('اللينك اتنسخ — ابعته لأى حد'); return true; }
+    }
+  }catch(e){}
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(WEB_URL).then(function(){ toast('اللينك اتنسخ — ابعته لأى حد'); },
+        function(){ toast('انسخ اللينك من هنا: '+WEB_URL); });
+      return true;
+    }
+  }catch(e){}
+  toast('انسخ اللينك من هنا: '+WEB_URL);
+  return true;
+}
+function shareWeb(){
+  try{
+    if(window.Android && window.Android.shareText){
+      var r = String(window.Android.shareText(WEB_SHARE_MSG + WEB_URL, 'شارك نسخة الويب'));
+      if(r === 'ok') return true;
+    }
+  }catch(e){}
+  try{
+    if(navigator.share){
+      navigator.share({title:'ألمانى للممرضين', text:WEB_SHARE_MSG, url:WEB_URL})['catch'](function(){ copyWebLink(); });
+      return true;
+    }
+  }catch(e){}
+  return copyWebLink();
+}
+
 /* ================= قلاب الأحداث ================= */
 function learnAct(act, node){
   if(act==='srsopen'){ srsOpen = node.getAttribute('data-k'); render(); return true; }
@@ -510,6 +547,8 @@ function learnAct(act, node){
     save(); touch('srs'); render(); return true;
   }
   if(act==='cert'){ certShare(node.getAttribute('data-lv')); return true; }
+  if(act==='shareweb'){ shareWeb(); return true; }
+  if(act==='copyweb'){ copyWebLink(); return true; }
   if(act==='wcheck'){
     var el = document.getElementById('wtxt');
     var w = writingState();
