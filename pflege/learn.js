@@ -1,45 +1,103 @@
 /* ألمانى للممرضين — التكرار المتباعد، الحوارات، القاموس، الورديات، الشهادة، تمرين الكتابة */
 'use strict';
 
-/* ================= حزم المحتوى (Firestore + كاش) ================= */
+/* ================= حزم المحتوى: دمج تراكمى لا يمسح قديم ================= */
 var PACK_FS_URL = 'https://firestore.googleapis.com/v1/projects/deutsch-pflege/databases/(default)/documents/content/pack';
 var PACK_STATIC_URL = 'https://letsbebetterapp.github.io/pflege/pack.json';
+var PACK_KINDS = ['dict','phrases','dialogues','writing'];
 
-function packCached(){ return (S.pack && S.pack.data) ? S.pack.data : null; }
-function packItemCount(p){
-  if(!p) return 0;
-  return (p.dict?p.dict.length:0) + (p.phrases?p.phrases.length:0) + (p.dialogues?p.dialogues.length:0) + (p.writing?p.writing.length:0);
+function packKey(kind, item){
+  if(kind === 'dict' || kind === 'phrases'){
+    return String(item.de || '').toLowerCase()
+      .replace(/^(der|die|das)\s+/, '')
+      .replace(/[^a-zäöüß0-9 ]/g, '')
+      .replace(/\s+/g, ' ')
+      .replace(/^\s+|\s+$/g, '');
+  }
+  return String(item.id || '').replace(/^\s+|\s+$/g, '');
 }
-function activePack(){
-  var c = packCached();
-  if(c) return c;
-  return window.SEED_PACK || {dict:[], phrases:[], dialogues:[], writing:[]};
+function packStore(){
+  if(!S.packStore) S.packStore = {dict:{}, phrases:{}, dialogues:{}, writing:{}};
+  for(var i=0;i<PACK_KINDS.length;i++){ if(!S.packStore[PACK_KINDS[i]]) S.packStore[PACK_KINDS[i]] = {}; }
+  return S.packStore;
 }
-function applyPack(obj, src){
-  if(!obj) return 0;
-  var before = packItemCount(packCached() || window.SEED_PACK);
-  var after = packItemCount(obj);
-  S.pack = {version: obj.version||0, updated: obj.updated||'', data: obj, fetchedAt: (new Date()).getTime(), src: src||''};
-  S.packBadge = Math.max(0, after - before);
+function seedIntoStore(){
+  var st = packStore(), seed = window.SEED_PACK;
+  if(seed){
+    for(var i=0;i<PACK_KINDS.length;i++){
+      var kind = PACK_KINDS[i], arr = seed[kind] || [];
+      for(var j=0;j<arr.length;j++){
+        var k = packKey(kind, arr[j]);
+        if(k && !st[kind][k]) st[kind][k] = arr[j];
+      }
+    }
+  }
+  return st;
+}
+function mergePack(obj){
+  var st = seedIntoStore(), added = 0, updated = 0, seen = 0;
+  for(var i=0;i<PACK_KINDS.length;i++){
+    var kind = PACK_KINDS[i], arr = (obj && obj[kind]) || [];
+    for(var j=0;j<arr.length;j++){
+      var it = arr[j], k = packKey(kind, it);
+      if(!k) continue;
+      seen++;
+      var old = st[kind][k];
+      if(!old){ st[kind][k] = it; added++; }
+      else if(JSON.stringify(old) !== JSON.stringify(it)){ st[kind][k] = it; updated++; }
+    }
+  }
+  S.packMeta = {version: obj.version || 0, updated: obj.updated || '',
+                fetchedAt: (new Date()).getTime(), added: added, updated: updated, inPack: seen};
+  S.packBadge = added + updated;
   save();
-  return S.packBadge;
+  return {added: added, updated: updated};
 }
+function packCounts(){
+  var st = seedIntoStore(), o = {};
+  for(var i=0;i<PACK_KINDS.length;i++) o[PACK_KINDS[i]] = Object.keys(st[PACK_KINDS[i]]).length;
+  return o;
+}
+function activePackList(kind){
+  var st = seedIntoStore(), out = [];
+  for(var k in st[kind]) out.push(st[kind][k]);
+  return out;
+}
+function activeDict(){ return activePackList('dict'); }
+function activePhrases(){ return activePackList('phrases'); }
+function activeDialogues(){
+  var base = (window.DIALOGUES || []).slice();
+  var extra = activePackList('dialogues');
+  var seen = {};
+  for(var i=0;i<base.length;i++){ seen[base[i].id] = true; }
+  for(var j=0;j<extra.length;j++){ if(!seen[extra[j].id]){ base.push(extra[j]); seen[extra[j].id] = true; } }
+  return base;
+}
+function activeWriting(){
+  var base = (window.WRITING || []).slice();
+  var extra = activePackList('writing');
+  var seen = {};
+  for(var i=0;i<base.length;i++){ seen[base[i].id] = true; }
+  for(var j=0;j<extra.length;j++){ if(!seen[extra[j].id]){ base.push(extra[j]); seen[extra[j].id] = true; } }
+  return base;
+}
+
 function fetchPack(showMsg){
-  var finish = function(added, fromNet){
+  var finish = function(res, fromNet){
     if(showMsg){
       if(!fromNet) toast('مفيش نت — المحتوى المحفوظ شغال');
-      else if(added > 0) toast('وصل '+added+' عنصر جديد');
-      else toast('المحتوى محدّث');
+      else if(res && (res.added || res.updated)) toast('وصل '+(res.added+res.updated)+' عنصر جديد');
+      else toast('المحتوى محدّث — مفيش جديد');
     }
     try{ if(route.name==='settings' || route.name==='dict' || route.name==='phrases') render(); }catch(e){}
   };
   var fromStatic = function(){
     netRequest('GET', PACK_STATIC_URL + '?t=' + (new Date()).getTime(), '', {}, function(err, code, body){
-      if(err || code !== 200){ finish(0, false); return; }
+      if(err || code !== 200){ finish(null, false); return; }
       var o = null;
       try{ o = JSON.parse(body); }catch(e){}
-      if(!o || (!o.dict && !o.phrases)){ finish(0, false); return; }
-      finish(applyPack(o, 'static'), true);
+      if(!o || (!o.dict && !o.phrases && !o.dialogues && !o.writing)){ finish(null, false); return; }
+      finish(mergePack(o), true);
     });
   };
   if(cloudConfigured() && S.cloud && S.cloud.idToken){
@@ -50,8 +108,8 @@ function fetchPack(showMsg){
       var raw = o && o.fields && o.fields.json && o.fields.json.stringValue;
       var pk = null;
       try{ pk = raw ? JSON.parse(raw) : null; }catch(e){}
-      if(!pk || (!pk.dict && !pk.phrases)){ fromStatic(); return; }
-      finish(applyPack(pk, 'firestore'), true);
+      if(!pk || (!pk.dict && !pk.phrases && !pk.dialogues && !pk.writing)){ fromStatic(); return; }
+      finish(mergePack(pk), true);
     });
     return;
   }
@@ -225,9 +283,9 @@ function viewDialogue(id){
 
 /* ================= القاموس الطبى ================= */
 function dictAll(){
-  var pack = activePack();
-  if(pack && pack.dict && pack.dict.length){
-    return pack.dict.map(function(t){
+  var list = activeDict();
+  if(list && list.length){
+    return list.map(function(t){
       return {de:t.de, ar:t.ar, pr:t.pr||'', cat:t.cat||'', catId:t.catId||''};
     });
   }
@@ -243,29 +301,7 @@ function dictAll(){
   window.__dictAll = out;
   return out;
 }
-/* الحوارات والتمارين: المدمج + الجديد من الحزمة */
-function activeDialogues(){
-  var base = (window.DIALOGUES || []).slice();
-  var pack = activePack();
-  var add = (pack && pack.dialogues) ? pack.dialogues : [];
-  var seen = {};
-  for(var i=0;i<base.length;i++){ seen[base[i].id] = true; }
-  for(var j=0;j<add.length;j++){ if(!seen[add[j].id]) base.push(add[j]); }
-  return base;
-}
-function activeWriting(){
-  var base = (window.WRITING || []).slice();
-  var pack = activePack();
-  var add = (pack && pack.writing) ? pack.writing : [];
-  var seen = {};
-  for(var i=0;i<base.length;i++){ seen[base[i].id] = true; }
-  for(var j=0;j<add.length;j++){ if(!seen[add[j].id]) base.push(add[j]); }
-  return base;
-}
-function activePhrases(){
-  var pack = activePack();
-  return (pack && pack.phrases) ? pack.phrases : [];
-}
+
 function dictSearch(q){
   var all = dictAll(), out = [];
   var s = String(q||'').replace(/^\s+|\s+$/g,'').toLowerCase();
@@ -669,7 +705,7 @@ function learnAct(act, node){
   if(act==='cert'){ certShare(node.getAttribute('data-lv')); return true; }
   if(act==='shareweb'){ shareWeb(); return true; }
   if(act==='packrefresh'){ fetchPack(true); return true; }
-  if(act==='packclear'){ S.pack=null; S.packBadge=0; save(); toast('رجع للمحتوى المدمج'); render(); return true; }
+  if(act==='packclear'){ S.packStore=null; S.packMeta=null; S.packBadge=0; save(); seedIntoStore(); save(); toast('رجع للمحتوى المدمج'); render(); return true; }
   if(act==='copyweb'){ copyWebLink(); return true; }
   if(act==='wcheck'){
     var el = document.getElementById('wtxt');

@@ -334,14 +334,14 @@ function viewSettings(){
         '<div class="k">شهادة PDF لكل مستوى خلّصته</div></div><div style="color:#C9AE73;font-size:16px">‹</div></div>'+
     '</div>';
 
-  h += '<div class="sec"><h2>المحتوى</h2><span>'+(S.pack?('حزمة '+(S.pack.version||'')+(S.pack.updated?(' · '+esc(S.pack.updated)):'')):'المحتوى المدمج')+'</span></div>'+
+  h += '<div class="sec"><h2>المحتوى</h2><span>'+(S.packMeta?('حزمة '+(S.packMeta.version||'')+(S.packMeta.updated?(' · '+esc(S.packMeta.updated)):'')):'المحتوى المدمج')+'</span></div>'+
     '<div class="card" style="padding:4px 15px">'+
       '<div class="row tap" data-act="packrefresh"><div class="grow"><div class="v">تحديث المحتوى</div>'+
         '<div class="k">كلمات وجمل وحوارات جديدة من غير تحديث التطبيق</div></div>'+
         '<div class="small">'+((S.packBadge>0)?('+'+S.packBadge+' جديد'):'‹')+'</div></div>'+
       '<div class="row"><div class="grow"><div class="v">فى القاموس دلوقتى</div>'+
         '<div class="k">'+dictAll().length+' مصطلح · '+activePhrases().length+' جملة · '+activeDialogues().length+' حوار</div></div></div>'+
-      (S.pack?'<div class="row tap" data-act="packclear"><div class="grow"><div class="v">ارجع للمحتوى المدمج</div>'+
+      (S.packMeta?'<div class="row tap" data-act="packclear"><div class="grow"><div class="v">ارجع للمحتوى المدمج</div>'+
         '<div class="k">لو الحزمة عملت مشكلة</div></div><div class="small">‹</div></div>':'')+
     '</div>';
 
