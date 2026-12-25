@@ -1,7 +1,7 @@
 {
- "version": 3,
- "updated": "2026-12-24",
- "note": "حزمة المحتوى الموسّعة — قاموس ٤٠٠+ وجمل وحوارات وتمارين زيادة",
+ "version": 4,
+ "updated": "2026-12-25",
+ "note": "حزمة ٢٥ ديسمبر — السكر، الدمنس والتوهان، طوارئ زيادة، وجمل شفت جديدة",
  "dict": [
   {
    "de": "der Blutdruck",
@@ -3117,6 +3117,202 @@
    "pr": "دير بيرايتشافتسأرستست",
    "cat": "الطوارئ",
    "catId": "emergency"
+  },
+  {
+   "de": "der Diabetes",
+   "ar": "السكر (المرض)",
+   "pr": "دير ديابيتيس",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "die Unterzuckerung",
+   "ar": "هبوط السكر",
+   "pr": "دى أونتسرزوكرونج",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "die Überzuckerung",
+   "ar": "ارتفاع السكر",
+   "pr": "دى أوبيرتسوكرونج",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "das Blutzuckermessgerät",
+   "ar": "جهاز قياس السكر",
+   "pr": "داس بلوتسوكر-مِسجِريت",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "der Teststreifen",
+   "ar": "شريط التحليل",
+   "pr": "دير تيستشترايفِن",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "der Insulinpen",
+   "ar": "قلم الأنسولين",
+   "pr": "دير إنسولين-پِن",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "der Langzeitwert",
+   "ar": "التحليل التراكمى (سكر ٣ شهور)",
+   "pr": "دير لانجتسايت-فيرت",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "der Traubenzucker",
+   "ar": "سكر العنب",
+   "pr": "دير تراوبن-تسوكر",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "der Diabetikerfuß",
+   "ar": "قدم السكر",
+   "pr": "دير ديابيتيكر-فوس",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "die Kohlenhydrate",
+   "ar": "الكربوهيدرات",
+   "pr": "دى كولينهايدراتِ",
+   "cat": "السكر",
+   "catId": "diabetes"
+  },
+  {
+   "de": "die Demenz",
+   "ar": "الخرف",
+   "pr": "دى ديمنتس",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "der Demenzpatient",
+   "ar": "مريض خرف",
+   "pr": "دير ديمنتس-باتسيِنت",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "die Verwirrtheit",
+   "ar": "التوهان",
+   "pr": "دى فيرفيرتهايت",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "die Orientierung",
+   "ar": "الإدراك للمكان والزمان",
+   "pr": "دى أوريِنتيرونج",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "die Orientierungslosigkeit",
+   "ar": "فقدان الإدراك بالمكان والزمان",
+   "pr": "دى أوريِنتيرونجس-لوزيشكايت",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "das Delir",
+   "ar": "توهان حاد (دليريوم)",
+   "pr": "داس ديليا",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "die Weglauftendenz",
+   "ar": "ميل المريض إنه يمشى ويسيب المكان",
+   "pr": "دى ڤيجلاوف-تندنتس",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "die Fixierung",
+   "ar": "تثبيت المريض",
+   "pr": "دى فيكسيرونج",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "die Tagesstruktur",
+   "ar": "روتين اليوم",
+   "pr": "دى تاجِس-شتروكتور",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "die Beschäftigung",
+   "ar": "شغل/أنشطة للمريض",
+   "pr": "دى بيشِفتيجونج",
+   "cat": "الدمنس والتوهان",
+   "catId": "psyche"
+  },
+  {
+   "de": "der Schlaganfall",
+   "ar": "الجلطة الدماغية",
+   "pr": "دير شلاج-أنفال",
+   "cat": "الطوارئ",
+   "catId": "emergency"
+  },
+  {
+   "de": "der Herzinfarkt",
+   "ar": "جلطة القلب",
+   "pr": "دير هيرتس-إنفاركت",
+   "cat": "الطوارئ",
+   "catId": "emergency"
+  },
+  {
+   "de": "der Kreislaufstillstand",
+   "ar": "وقوف القلب والدورة",
+   "pr": "دير كرايسلاوف-شتيلمان",
+   "cat": "الطوارئ",
+   "catId": "emergency"
+  },
+  {
+   "de": "der Atemstillstand",
+   "ar": "وقوف التنفس",
+   "pr": "دير آتم-شتيلمان",
+   "cat": "الطوارئ",
+   "catId": "emergency"
+  },
+  {
+   "de": "die Notaufnahme",
+   "ar": "قسم الطوارئ",
+   "pr": "دى نوت-أوفناهمِ",
+   "cat": "الطوارئ",
+   "catId": "emergency"
+  },
+  {
+   "de": "die Sepsis",
+   "ar": "تسمم الدم",
+   "pr": "دى زيپسيس",
+   "cat": "الطوارئ",
+   "catId": "emergency"
+  },
+  {
+   "de": "der anaphylaktische Schock",
+   "ar": "صدمة تحسسية شديدة",
+   "pr": "دير أنافيلاكتيشه شوك",
+   "cat": "الطوارئ",
+   "catId": "emergency"
+  },
+  {
+   "de": "die Aspiration",
+   "ar": "شرق (حاجة داخلة مجرى التنفس)",
+   "pr": "دى أسبيراتسيون",
+   "cat": "الطوارئ",
+   "catId": "emergency"
   }
  ],
  "phrases": [
@@ -3469,6 +3665,56 @@
    "de": "Ich dokumentiere das im Bericht.",
    "ar": "أنا هسجل ده فى التقرير.",
    "tag": "الإجراءات"
+  },
+  {
+   "de": "Ich übernehme die Patienten von der Frühschicht.",
+   "ar": "أنا هستلم مرضى الشيفت الصبحى.",
+   "tag": "التبديل"
+  },
+  {
+   "de": "Der Patient in Zimmer drei ist neu, er ist heute Morgen gekommen.",
+   "ar": "المريض فى أوضة ٣ جديد، جه النهارده الصبح.",
+   "tag": "التبديل"
+  },
+  {
+   "de": "Haben Sie heute schon Stuhlgang gehabt?",
+   "ar": "عملت حمام النهارده؟",
+   "tag": "الإخراج"
+  },
+  {
+   "de": "Ich wechsle Ihnen jetzt die Vorlage.",
+   "ar": "أنا هغيرلك الوَطية دلوقتى.",
+   "tag": "الإخراج"
+  },
+  {
+   "de": "Können Sie mir sagen, wo Sie gerade sind?",
+   "ar": "تقدر تقولى إنت فين دلوقتى؟",
+   "tag": "سؤال المريض"
+  },
+  {
+   "de": "Der Blutzuckerwert ist niedrig, ich informiere die Ärztin.",
+   "ar": "القيمة واطية، أنا هبلغ الدكتور.",
+   "tag": "السكر"
+  },
+  {
+   "de": "Ich gebe Ihnen jetzt das Insulin, das die Ärztin verordnet hat.",
+   "ar": "أنا هديك الأنسولين دلوقتى اللى الدكتور كتبه.",
+   "tag": "السكر"
+  },
+  {
+   "de": "Ich bleibe bei Ihnen, Sie sind hier sicher.",
+   "ar": "أنا قاعد معاك، إنت فى أمان هنا.",
+   "tag": "الدمنس"
+  },
+  {
+   "de": "Wir gehen zusammen ein Stück, dann setzen wir uns wieder.",
+   "ar": "هنمشى شوية سوا وبعدين نقعد تانى.",
+   "tag": "الدمنس"
+  },
+  {
+   "de": "Ich habe den Arzt informiert, er kommt gleich.",
+   "ar": "أنا بلغت الدكتور، جاى حالاً.",
+   "tag": "الإجراءات"
   }
  ],
  "dialogues": [
@@ -3791,6 +4037,86 @@
     ],
     "a": 0
    }
+  },
+  {
+   "id": "hypo",
+   "t_ar": "السكر واطى",
+   "t_de": "Der niedrige Blutzucker",
+   "lines": [
+    {
+     "de": "Herr Weber, geht es Ihnen gut? Sie schwitzen so.",
+     "ar": "أستاذ ڤيبر، إنت كويس؟ إنت عرقان كده."
+    },
+    {
+     "de": "Mir ist schwindelig und ich zittere.",
+     "ar": "أنا دايس فى دماغى وبترعش."
+    },
+    {
+     "de": "Ich messe jetzt Ihren Blutzucker.",
+     "ar": "أنا هقيس السكر بتاعك دلوقتى."
+    },
+    {
+     "de": "Der Wert ist niedrig. Ich melde ihn sofort der Ärztin.",
+     "ar": "القيمة واطية. أنا هبلغ الدكتور حالاً."
+    },
+    {
+     "de": "Ich bleibe bei Ihnen, bis die Ärztin kommt.",
+     "ar": "أنا هقعد معاك لحد ما الدكتور ييجى."
+    },
+    {
+     "de": "Ich schreibe den Wert und die Uhrzeit in die Dokumentation.",
+     "ar": "أنا هكتب القيمة والوقت فى الأوراق."
+    }
+   ],
+   "q": {
+    "q": "الممرض عمل إيه لما عرف إن السكر واطى؟",
+    "o": [
+     "بلّغ الدكتور",
+     "غيّر الشاش",
+     "مشى من الأوضة"
+    ],
+    "a": 0
+   }
+  },
+  {
+   "id": "demenz",
+   "t_ar": "مريض تايه عايز يروح البيت",
+   "t_de": "Ein verwirrter Patient will nach Hause",
+   "lines": [
+    {
+     "de": "Ich will nach Hause, meine Mutter wartet auf mich.",
+     "ar": "أنا عايز أروح البيت، أمى مستنيانى."
+    },
+    {
+     "de": "Sie vermissen Ihre Mutter. Das verstehe ich.",
+     "ar": "إنت وحشتك أمك. أنا فاهم ده."
+    },
+    {
+     "de": "Nein, ich muss jetzt gehen. Wo ist meine Jacke?",
+     "ar": "لأ، أنا لازم أمشى دلوقتى. جاكيتى فين؟"
+    },
+    {
+     "de": "Bleiben Sie noch einen Moment bei mir. Erzählen Sie mir von Ihrer Mutter.",
+     "ar": "اقعد معايا شوية. احكيلى عن أمك."
+    },
+    {
+     "de": "Sie hat immer für mich gekocht.",
+     "ar": "هى كانت دايماً بتطبخلى."
+    },
+    {
+     "de": "Das klingt schön. Ich bleibe bei Ihnen und schreibe es in den Bericht.",
+     "ar": "ده كلام جميل. أنا هقعد معاك وهكتبه فى التقرير."
+    }
+   ],
+   "q": {
+    "q": "الممرض عمل إيه مع المريض؟",
+    "o": [
+     "قعد معاه وسمعه",
+     "سيبه لوحده",
+     "غيّر الموضوع"
+    ],
+    "a": 0
+   }
   }
  ],
  "writing": [
@@ -3865,6 +4191,18 @@
    "ask": "اكتب بالألمانى: «عندى وردية ليل النهارده.»",
    "hint": "Ich habe heute Nachtdienst.",
    "follow": "Wann ist die Übergabe?"
+  },
+  {
+   "id": "w19",
+   "ask": "اكتب بالألمانى: «السكر عندك واطى، أنا هبلغ الدكتور حالاً.»",
+   "hint": "Ihr Blutzucker ist niedrig, ich informiere sofort die Ärztin.",
+   "follow": "Seit wann fühlen Sie sich so schwach?"
+  },
+  {
+   "id": "w20",
+   "ask": "اكتب بالألمانى: «المريض تايه وعايز يروح البيت، أنا هقعد معاه.»",
+   "hint": "Der Patient ist verwirrt und will nach Hause, ich bleibe bei ihm.",
+   "follow": "Haben Sie das im Bericht dokumentiert?"
   }
  ]
 }
