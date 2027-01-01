@@ -1,7 +1,7 @@
 {
- "version": 4,
- "updated": "2026-12-25",
- "note": "حزمة ٢٥ ديسمبر — السكر، الدمنس والتوهان، طوارئ زيادة، وجمل شفت جديدة",
+ "version": 5,
+ "updated": "2027-01-01",
+ "note": "حزمة ١ يناير — العمليات، القلب، والرعاية التلطيفية، وجمل شفت جديدة",
  "dict": [
   {
    "de": "der Blutdruck",
@@ -3313,6 +3313,188 @@
    "pr": "دى أسبيراتسيون",
    "cat": "الطوارئ",
    "catId": "emergency"
+  },
+  {
+   "de": "die OP-Vorbereitung",
+   "ar": "تحضير العملية",
+   "pr": "دى أو-پى-فوربيرايتونج",
+   "cat": "العمليات",
+   "catId": "op"
+  },
+  {
+   "de": "die Nüchternheit",
+   "ar": "الصيام قبل العملية",
+   "pr": "دى نِوختِرنهايت",
+   "cat": "العمليات",
+   "catId": "op"
+  },
+  {
+   "de": "das OP-Hemd",
+   "ar": "قميص العملية",
+   "pr": "داس أو-پى-هيمت",
+   "cat": "العمليات",
+   "catId": "op"
+  },
+  {
+   "de": "der OP-Saal",
+   "ar": "غرفة العمليات",
+   "pr": "دير أو-پى-زال",
+   "cat": "العمليات",
+   "catId": "op"
+  },
+  {
+   "de": "der Aufwachraum",
+   "ar": "أوضة الإفاقة بعد العملية",
+   "pr": "دير أوفڤاخراوم",
+   "cat": "العمليات",
+   "catId": "op"
+  },
+  {
+   "de": "die Prämedikation",
+   "ar": "الدوا المهدى قبل العملية",
+   "pr": "دى پريميديكاتسيون",
+   "cat": "العمليات",
+   "catId": "op"
+  },
+  {
+   "de": "die Thromboseprophylaxe",
+   "ar": "الوقاية من الجلطات",
+   "pr": "دى ترومبوزِپروفيلاكسِ",
+   "cat": "العمليات",
+   "catId": "op"
+  },
+  {
+   "de": "die Kompressionsstrümpfe",
+   "ar": "الجوارب الضاغطة",
+   "pr": "دى كومپريسيونس-شترومپفِ",
+   "cat": "العمليات",
+   "catId": "op"
+  },
+  {
+   "de": "das Patientenarmband",
+   "ar": "إسورة المريض",
+   "pr": "داس باتسيِنتِن-آرمبانت",
+   "cat": "العمليات",
+   "catId": "op"
+  },
+  {
+   "de": "die Herzinsuffizienz",
+   "ar": "ضعف عضلة القلب",
+   "pr": "دى هيرتس-إنسوفيتسيِنتس",
+   "cat": "القلب",
+   "catId": "heart"
+  },
+  {
+   "de": "der Herzschrittmacher",
+   "ar": "منظم ضربات القلب",
+   "pr": "دير هيرتس-شريتْماخِر",
+   "cat": "القلب",
+   "catId": "heart"
+  },
+  {
+   "de": "die Angina pectoris",
+   "ar": "الذبحة الصدرية",
+   "pr": "دى أنجينا پِكتوريس",
+   "cat": "القلب",
+   "catId": "heart"
+  },
+  {
+   "de": "das Vorhofflimmern",
+   "ar": "الرجفة الأذينية",
+   "pr": "داس فور-هوف-ليمِرن",
+   "cat": "القلب",
+   "catId": "heart"
+  },
+  {
+   "de": "die Thrombose",
+   "ar": "جلطة الوريد",
+   "pr": "دى ترومبوزِ",
+   "cat": "القلب",
+   "catId": "heart"
+  },
+  {
+   "de": "die Embolie",
+   "ar": "انسداد بجلطة متنقلة",
+   "pr": "دى إمبولي",
+   "cat": "القلب",
+   "catId": "heart"
+  },
+  {
+   "de": "die Herzkatheteruntersuchung",
+   "ar": "قسطرة القلب",
+   "pr": "دى هيرتس-كاتيتِر-أونتِرشوخونج",
+   "cat": "القلب",
+   "catId": "heart"
+  },
+  {
+   "de": "das Ödem",
+   "ar": "تجمّع سوائل (وَرَم)",
+   "pr": "داس إيديم",
+   "cat": "القلب",
+   "catId": "heart"
+  },
+  {
+   "de": "die Palliativstation",
+   "ar": "قسم الرعاية التلطيفية",
+   "pr": "دى پاليَاتيڤ-شتاتسيون",
+   "cat": "الرعاية التلطيفية",
+   "catId": "palliativ"
+  },
+  {
+   "de": "die Sterbebegleitung",
+   "ar": "مرافقة المريض فى آخر أيامه",
+   "pr": "دى شتيربِبيجلايتونج",
+   "cat": "الرعاية التلطيفية",
+   "catId": "palliativ"
+  },
+  {
+   "de": "das Hospiz",
+   "ar": "دار رعاية فى آخر الحياة",
+   "pr": "داس هوسپيتس",
+   "cat": "الرعاية التلطيفية",
+   "catId": "palliativ"
+  },
+  {
+   "de": "der Sterbende",
+   "ar": "مريض فى آخر أيامه",
+   "pr": "دير شتيربِندِ",
+   "cat": "الرعاية التلطيفية",
+   "catId": "palliativ"
+  },
+  {
+   "de": "die palliative Versorgung",
+   "ar": "الرعاية التلطيفية",
+   "pr": "دى پاليَاتيڤِ فيرزورجونج",
+   "cat": "الرعاية التلطيفية",
+   "catId": "palliativ"
+  },
+  {
+   "de": "die Lebensendphase",
+   "ar": "المرحلة الأخيرة من الحياة",
+   "pr": "دى ليبِنس-إندفازِ",
+   "cat": "الرعاية التلطيفية",
+   "catId": "palliativ"
+  },
+  {
+   "de": "die Trauer",
+   "ar": "الحداد والحزن",
+   "pr": "دى تراور",
+   "cat": "الرعاية التلطيفية",
+   "catId": "palliativ"
+  },
+  {
+   "de": "der Abschied",
+   "ar": "الوداع",
+   "pr": "دير آپشيت",
+   "cat": "الرعاية التلطيفية",
+   "catId": "palliativ"
+  },
+  {
+   "de": "die Todesbescheinigung",
+   "ar": "شهادة الوفاة",
+   "pr": "دى تودِس-بِشاينيگونج",
+   "cat": "الرعاية التلطيفية",
+   "catId": "palliativ"
   }
  ],
  "phrases": [
@@ -3715,6 +3897,56 @@
    "de": "Ich habe den Arzt informiert, er kommt gleich.",
    "ar": "أنا بلغت الدكتور، جاى حالاً.",
    "tag": "الإجراءات"
+  },
+  {
+   "de": "Ich mache jetzt die Übergabe an die Spätschicht.",
+   "ar": "أنا هعمل التسليم لشيفت المسا دلوقتى.",
+   "tag": "التبديل"
+  },
+  {
+   "de": "Im Kurvenblatt steht alles, was heute passiert ist.",
+   "ar": "كل اللى حصل النهارده مكتوب فى الأوراق.",
+   "tag": "التبديل"
+  },
+  {
+   "de": "Sie werden morgen operiert. Ich bereite Sie heute Abend vor.",
+   "ar": "إنت هتتعمل لك عملية بكرة. أنا هجهزك النهارده بالليل.",
+   "tag": "الإجراءات"
+  },
+  {
+   "de": "Sie müssen ab Mitternacht nüchtern bleiben.",
+   "ar": "لازم تفضل صايم من نص الليل.",
+   "tag": "الإجراءات"
+  },
+  {
+   "de": "Die Wunde ist sauber, es gibt keine Rötung.",
+   "ar": "الجرح نضيف، مفيش حمرة.",
+   "tag": "الجرح"
+  },
+  {
+   "de": "Bitte sagen Sie mir sofort, wenn Sie Herzklopfen haben.",
+   "ar": "قولى حالاً لو حسيت بخفقان فى قلبك.",
+   "tag": "القلب"
+  },
+  {
+   "de": "Ihre Beine sind geschwollen, ich melde das der Ärztin.",
+   "ar": "رجليك وارمة، أنا هبلغ الدكتور.",
+   "tag": "القلب"
+  },
+  {
+   "de": "Was ist Ihnen jetzt wichtig?",
+   "ar": "إيه أهم حاجة ليك دلوقتى؟",
+   "tag": "الرعاية التلطيفية"
+  },
+  {
+   "de": "Möchten Sie, dass ich Ihre Angehörigen anrufe?",
+   "ar": "تحب أكلم أهلك؟",
+   "tag": "الرعاية التلطيفية"
+  },
+  {
+   "de": "Den Termin beim Hausarzt bekommen Sie beim Sozialdienst.",
+   "ar": "ميعاد دكتور البيت هتاخده من الخدمة الاجتماعية.",
+   "tag": "الخروج"
   }
  ],
  "dialogues": [
@@ -4117,6 +4349,94 @@
     ],
     "a": 0
    }
+  },
+  {
+   "id": "op",
+   "t_ar": "تحضير العملية",
+   "t_de": "Die OP-Vorbereitung",
+   "lines": [
+    {
+     "de": "Morgen früh werden Sie operiert.",
+     "ar": "بكرة الصبح هتتعمل لك عملية."
+    },
+    {
+     "de": "Was muss ich heute beachten?",
+     "ar": "لازم أعمل إيه النهارده؟"
+    },
+    {
+     "de": "Sie müssen ab Mitternacht nüchtern bleiben, also nichts essen und nichts trinken.",
+     "ar": "لازم تفضل صايم من نص الليل، مفيش أكل ولا شرب."
+    },
+    {
+     "de": "Darf ich meine Tabletten nehmen?",
+     "ar": "أقدر آخد حبابى؟"
+    },
+    {
+     "de": "Das klären wir mit der Ärztin, ich frage für Sie nach.",
+     "ar": "ده هنشوفه مع الدكتور، أنا هسأل عشانك."
+    },
+    {
+     "de": "Ich prüfe noch Ihr Armband und den Aufklärungsbogen.",
+     "ar": "أنا هتأكد من إسورتك والورقة بتاعة الموافقة."
+    },
+    {
+     "de": "Alles ist vorbereitet, ich schreibe es in die Dokumentation.",
+     "ar": "كل حاجة جاهزة، أنا هكتبها فى الأوراق."
+    }
+   ],
+   "q": {
+    "q": "المريض لازم يعمل إيه من نص الليل؟",
+    "o": [
+     "يفضل صايم",
+     "يشرب ماية كتير",
+     "ياكل عشا تقيل"
+    ],
+    "a": 0
+   }
+  },
+  {
+   "id": "palliativ",
+   "t_ar": "زيارة بنت لمريضة تعبانة جداً",
+   "t_de": "Ein Besuch bei einer schwerkranken Patientin",
+   "lines": [
+    {
+     "de": "Wie geht es meiner Mutter heute?",
+     "ar": "أمى عاملة إيه النهارده؟"
+    },
+    {
+     "de": "Sie ist sehr schwach und schläft viel.",
+     "ar": "هى تعبانة جداً وبتنام كتير."
+    },
+    {
+     "de": "Hat sie Schmerzen?",
+     "ar": "عندها وجع؟"
+    },
+    {
+     "de": "Wir beobachten sie genau und melden der Ärztin jede Veränderung.",
+     "ar": "إحنا بنتابعها بدقة وبنبلغ الدكتور بأى تغيير."
+    },
+    {
+     "de": "Kann ich bei ihr bleiben?",
+     "ar": "أقدر أقعد معاها؟"
+    },
+    {
+     "de": "Natürlich. Ich bringe Ihnen einen Stuhl und lasse Sie allein.",
+     "ar": "طبعاً. أنا هجيبلك كرسى وأسيبكم لوحدكم."
+    },
+    {
+     "de": "Danke. Bitte sagen Sie mir Bescheid, wenn sich etwas ändert.",
+     "ar": "شكراً. قولولى لو حصل أى تغيير."
+    }
+   ],
+   "q": {
+    "q": "البنت طلبت إيه؟",
+    "o": [
+     "تقعد مع أمها",
+     "تاخد أمها البيت",
+     "تكلم الدكتور"
+    ],
+    "a": 0
+   }
   }
  ],
  "writing": [
@@ -4202,6 +4522,18 @@
    "id": "w20",
    "ask": "اكتب بالألمانى: «المريض تايه وعايز يروح البيت، أنا هقعد معاه.»",
    "hint": "Der Patient ist verwirrt und will nach Hause, ich bleibe bei ihm.",
+   "follow": "Haben Sie das im Bericht dokumentiert?"
+  },
+  {
+   "id": "w21",
+   "ask": "اكتب بالألمانى: «أنا هجهز المريض للعملية بكرة الصبح.»",
+   "hint": "Ich bereite den Patienten für die Operation morgen früh vor.",
+   "follow": "Muss der Patient nüchtern sein?"
+  },
+  {
+   "id": "w22",
+   "ask": "اكتب بالألمانى: «البنت عايزة تقعد مع أمها، أنا هجيب كرسى.»",
+   "hint": "Die Tochter möchte bei ihrer Mutter bleiben, ich bringe einen Stuhl.",
    "follow": "Haben Sie das im Bericht dokumentiert?"
   }
  ]
