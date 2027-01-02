@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "updated": "2027-01-02",
+ "videos": {
+  "A1/1": {
+   "file": "videos/A1-1.mp4",
+   "title": "Begrüßungen",
+   "ar": "التحيات والتعريف بالنفس",
+   "sec": 38
+  }
+ }
+}
