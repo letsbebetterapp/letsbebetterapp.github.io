@@ -5,6 +5,54 @@ function iso(t){ return '<span class="num">'+t+'</span>'; }
 function money(n,c){ return iso(egp(n)+' '+c); }
 var quizState = {};
 
+/* ---------- فيديو الدرس ---------- */
+/* كل حلقة مربوطة بدرسها بالـ id فى videos.js — زوّد حلقة جديدة هناك من غير ما تلمس باقى الكود. */
+function lessonVideo(lv, L){
+  try{
+    var map = window.VIDEOS || {};
+    var v = map[lv + '/' + L.n];
+    if(!v) return null;
+    if(typeof v === 'string') v = {file:v};
+    if(!v.file) return null;
+    return v;
+  }catch(e){ return null; }
+}
+function lessonVideoCard(lv, L){
+  var v = lessonVideo(lv, L);
+  if(!v) return '';
+  var ttl = v.title ? esc(v.title) : 'حلقة الدرس';
+  var ar = v.ar ? esc(v.ar) : '';
+  return '<div class="card vidcard">'+
+    '<div class="sec" style="margin:0 0 8px"><h2>حلقة الدرس</h2><span>'+(v.sec ? (v.sec+' ثانية') : 'فيديو')+'</span></div>'+
+    '<div class="de" style="font-size:13px;color:#FBF5E6;font-weight:700;line-height:1.5">'+ttl+'</div>'+
+    (ar ? '<div class="small" style="margin-top:3px">'+ar+'</div>' : '')+
+    '<video class="lvid" controls playsinline preload="metadata" src="'+esc(v.file)+'"></video>'+
+    '<div class="note" style="margin-top:7px">ألمانى بطيء · الترجمة العربية على الشاشة</div>'+
+  '</div>';
+}
+/* الحلقات بتتزوّد من غير ما نعيد بناء البرنامج: بنقرا videos.json وقت الفتح لو إحنا أونلاين.
+   جوّه الأبلكيشن (file://) بنستخدم الملف المدمج videos.js بس. */
+function syncVideos(){
+  try{
+    if(!(location.protocol === 'http:' || location.protocol === 'https:')) return;
+    var x = new XMLHttpRequest();
+    x.open('GET', 'videos.json?v=' + (new Date().getTime()), true);
+    x.timeout = 8000;
+    x.onreadystatechange = function(){
+      if(x.readyState !== 4 || x.status !== 200) return;
+      try{
+        var o = JSON.parse(x.responseText);
+        var list = (o && o.videos) ? o.videos : o;
+        if(!list) return;
+        var n = 0;
+        for(var k in list){ if(list.hasOwnProperty(k)){ window.VIDEOS[k] = list[k]; n++; } }
+        if(n && route.name === 'lesson') render();
+      }catch(e){}
+    };
+    x.send();
+  }catch(e){}
+}
+
 function viewLesson(lv, n){
   try{ if(typeof srsSeedLesson === 'function') srsSeedLesson(lv, n); }catch(e){}
   var L = lessonOf(lv, n);
@@ -17,6 +65,7 @@ function viewLesson(lv, n){
   '</div>';
 
   if(lessonTab===0){
+    h += lessonVideoCard(lv, L);
     h += '<div class="card gold">'+
       '<div class="label">جملة الدرس</div>'+
       '<div class="de" style="font-size:17px;color:#FBF5E6;font-weight:700;margin-top:8px;line-height:1.5">'+esc(L.s_de)+'</div>'+
@@ -106,6 +155,7 @@ function viewSituation(n){
   var key='sit-'+s.n;
   var st = quizState[key] || {sel:-1};
   var h = header('موقف '+s.n, s.t_ar, '#/situations');
+  h += lessonVideoCard('SIT', {n:s.n});
   h += '<div class="card gold"><div class="label">الموقف</div>'+
     '<div style="font-size:12.5px;color:#C3CEDF;margin-top:6px;line-height:1.9">'+esc(s.ctx)+'</div>'+
     '<div style="border-top:1px dashed rgba(212,175,55,.25);margin:10px 0 8px"></div>'+
@@ -1069,6 +1119,6 @@ function init(){
     }
   }catch(e){}
   try{ if(typeof syncReminders === 'function') syncReminders(); }catch(e){}
-  if(S.logged){ refreshRate(false); syncContent(false); try{ fetchPack(false); }catch(e){} try{ updCheck(function(u){ if(u) render(); }); }catch(e){} }
+  if(S.logged){ refreshRate(false); syncContent(false); try{ syncVideos(); }catch(e){} try{ fetchPack(false); }catch(e){} try{ updCheck(function(u){ if(u) render(); }); }catch(e){} }
 }
 if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', init); } else { init(); }
