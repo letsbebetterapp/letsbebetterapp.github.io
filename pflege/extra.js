@@ -69,6 +69,17 @@ function authCall(path, payload, cb){
 function cloudSignUp(email, pass, cb){ authCall('signUp', {email:email, password:pass, returnSecureToken:true}, cb); }
 function cloudSignIn(email, pass, cb){ authCall('signInWithPassword', {email:email, password:pass, returnSecureToken:true}, cb); }
 
+/* إعادة تعيين كلمة المرور — Firebase بيبعت لينك على الإيميل نفسه */
+function cloudReset(email, cb){
+  if(!cloudConfigured()){ cb('الإعدادات الأونلاين مش متظبطة'); return; }
+  var url = 'https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=' + encodeURIComponent(cfg().apiKey);
+  netRequest('POST', url, JSON.stringify({requestType:'PASSWORD_RESET', email:email}), {'Content-Type':'application/json'}, function(err, code, body){
+    if(err){ cb('مفيش نت — جرّب لما النت يرجع'); return; }
+    if(code === 200){ cb(null); return; }
+    cb(authErrArabic(apiErrMsg(code, body)));
+  });
+}
+
 function cloudRefresh(cb){
   if(!cloudConfigured() || !S.cloud || !S.cloud.refreshToken){ cb('no-token'); return; }
   var url = 'https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(cfg().apiKey);

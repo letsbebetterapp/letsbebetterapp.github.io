@@ -370,6 +370,7 @@ function viewLogin(){
       '</div>'+
       '<div id="autherr" class="small" style="display:none;color:#F0A8A8;margin-top:9px;line-height:1.7"></div>'+
       '<div style="margin-top:14px"><div class="btn tap" data-act="login">'+(isIn?'دخول':'سجّل وابدأ')+'</div></div>'+
+      (isIn ? '<div class="center" style="margin-top:9px"><div class="tap" data-act="forgot" style="color:#C9AE73;font-size:11.5px;text-decoration:underline">نسيت كلمة المرور؟</div></div>' : '')+
       '<div class="small center" style="margin-top:10px">الإيميل بيخلّى تقدمك يفتح على أى موبايل. لو سيبته فاضى، البرنامج هيشتغل على الموبايل بس.</div>'+
     '</div>'+
     '<div class="center" style="margin-top:auto;padding:14px 0 16px"><div class="credit">صُنع بكل فخر بواسطة أحمد عزت</div></div>'+

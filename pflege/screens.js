@@ -794,6 +794,23 @@ function onClick(e){
     if(pw){ pw.type = (pw.type === 'password') ? 'text' : 'password'; }
     return;
   }
+  if(act==='forgot'){
+    var fem = $('inEmail');
+    var femail = fem ? String(fem.value).replace(/^\s+|\s+$/g,'') : '';
+    var fbox = $('autherr');
+    var fsay = function(msg, ok){
+      if(fbox){ fbox.textContent = msg; fbox.style.display='block'; fbox.style.color = ok ? '#8FE3C0' : '#F0A8A8'; }
+      else { toast(msg); }
+    };
+    if(!femail){ fsay('اكتب إيميلك فى الخانة الأول، وبعدها دوس تانى'); return; }
+    fsay('بنجهّز اللينك…', true);
+    cloudReset(femail, function(err){
+      if(err){ fsay(err); return; }
+      S.email = femail; save();
+      fsay('بعتنالك لينك إعادة التعيين على ' + femail + ' — افتح الإيميل، دوس اللينك، واكتب باسورد جديد. بعدها ارجع هنا ودوس «دخول».', true);
+    });
+    return;
+  }
   if(act==='login'){
     var nm=$('inName'), ph=$('inPhone'), em=$('inEmail'), pw2=$('inPass');
     if(nm && nm.value) S.name=nm.value;
