@@ -18,5 +18,23 @@ window.VIDEOS = {
   "title": "Das Verb sein",
   "ar": "فعل sein (أكون)",
   "sec": 46
+ },
+ "A1/4": {
+  "file": "videos/A1-4.mp4",
+  "title": "Die Wochentage",
+  "ar": "أيام الأسبوع",
+  "sec": 31
+ },
+ "A1/5": {
+  "file": "videos/A1-5.mp4",
+  "title": "Die Familie",
+  "ar": "الأسرة",
+  "sec": 29
+ },
+ "A1/6": {
+  "file": "videos/A1-6.mp4",
+  "title": "Krankenhaus und Station",
+  "ar": "المستشفى والأقسام",
+  "sec": 31
  }
 };
